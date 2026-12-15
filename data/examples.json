@@ -557,6 +557,312 @@
     "src": "kanban\n  New[New]\n    issue1[Login fails on Safari]\n    issue2[Export drops rows]\n  NeedsInfo[Needs info]\n    issue3[Which account?]\n  Fixing[Fixing]\n    issue4[Safari cookie bug]\n  Shipped[Shipped]"
   },
   {
+    "id": "flow-feature-flag-rollout",
+    "diagram": "flowchart-v2",
+    "title": {
+      "en": "Rolling a feature out",
+      "zh": "功能灰度发布"
+    },
+    "intent": {
+      "en": "Who gets the new code, and when do you stop it.",
+      "zh": "新代码放给谁,以及什么时候停下来。"
+    },
+    "tags": [
+      "release",
+      "feature-flag",
+      "decision"
+    ],
+    "src": "flowchart TD\n  deploy[Deploy behind a flag] --> pct{\"Percentage?\"}\n  pct -->|1%| canary[Internal users]\n  canary --> errs{\"Error rate up?\"}\n  errs -->|yes| rollback[Turn the flag off]\n  errs -->|no| bump[Raise to 10%]\n  bump --> wait[Wait 24h]\n  wait --> pct\n  pct -->|100%| all[Enable for everyone]\n  all --> watch[Watch for a week]\n  watch --> cleanup[Remove the old path]"
+  },
+  {
+    "id": "flow-password-reset",
+    "diagram": "flowchart-v2",
+    "title": {
+      "en": "Password reset, without the footguns",
+      "zh": "密码重置,别踩坑"
+    },
+    "intent": {
+      "en": "The flow where a token leak becomes an account takeover if you skip a step.",
+      "zh": "一个步骤没做对,令牌泄漏就变成账号被接管。"
+    },
+    "tags": [
+      "auth",
+      "security",
+      "flow"
+    ],
+    "src": "flowchart TD\n  forgot[User asks for a reset] --> email[Send a one-time link]\n  email --> open[User clicks the link]\n  open --> check{\"Token valid and unused?\"}\n  check -->|no| fail[Show an error, do not say which part failed]\n  check -->|yes| strength{\"Passes the password policy?\"}\n  strength -->|no| retry[Ask for another password]\n  strength -->|yes| set[Set the new password]\n  set --> invalidate[Invalidate every other session]\n  invalidate --> done[Tell the user it changed]"
+  },
+  {
+    "id": "flow-cdn-invalidation",
+    "diagram": "flowchart-v2",
+    "title": {
+      "en": "Cache invalidation",
+      "zh": "缓存失效"
+    },
+    "intent": {
+      "en": "The part of every deployment where the old copy is still being served.",
+      "zh": "每次发布里,旧的那份还在被发出去的那一段。"
+    },
+    "tags": [
+      "cdn",
+      "cache",
+      "infra"
+    ],
+    "src": "flowchart LR\n  write[Write to storage] --> emit[Emit an invalidation event]\n  emit --> purge[Purge the CDN edge]\n  purge --> verify{\"Old copy gone?\"}\n  verify -->|no| retry[Retry with backoff]\n  retry --> verify\n  verify -->|yes| done[Cache warm again]\n  write -.-> stale[Until the purge lands, the edge still serves the old copy]"
+  },
+  {
+    "id": "flow-api-gateway-routing",
+    "diagram": "flowchart-v2",
+    "title": {
+      "en": "How an API gateway routes a request",
+      "zh": "API 网关怎么路由一个请求"
+    },
+    "intent": {
+      "en": "Auth, rate limit, routing — in the order the gateway actually does them.",
+      "zh": "鉴权、限流、路由 —— 按网关真正的顺序。"
+    },
+    "tags": [
+      "api",
+      "gateway",
+      "infra"
+    ],
+    "src": "flowchart TD\n  in[Request arrives] --> tls[TLS terminated]\n  tls --> id[Identify the caller]\n  id --> quota{\"Within the rate limit?\"}\n  quota -->|no| throttled[429 with Retry-After]\n  quota -->|yes| auth{\"Token valid?\"}\n  auth -->|no| denied[401]\n  auth -->|yes| route[\"Route by path or header\"]\n  route --> v1[Version 1 service]\n  route --> v2[Version 2 service]\n  v1 --> out[Response]\n  v2 --> out"
+  },
+  {
+    "id": "seq-token-refresh",
+    "diagram": "sequence",
+    "title": {
+      "en": "Refreshing an access token",
+      "zh": "刷新访问令牌"
+    },
+    "intent": {
+      "en": "The dance that keeps a session alive without the user noticing.",
+      "zh": "让会话不断掉、用户又毫无察觉的那套动作。"
+    },
+    "tags": [
+      "auth",
+      "oauth",
+      "api"
+    ],
+    "src": "sequenceDiagram\n  participant App as App\n  participant API as API\n  participant IdP as IdP\n\n  App->>API: GET /data (access token)\n  API-->>App: 401 token expired\n  App->>IdP: POST /token (refresh token)\n  IdP-->>App: new access token + new refresh token\n  App->>API: GET /data (new access token)\n  API-->>App: 200 OK"
+  },
+  {
+    "id": "seq-grpc-stream",
+    "diagram": "sequence",
+    "title": {
+      "en": "A streaming RPC",
+      "zh": "流式 RPC"
+    },
+    "intent": {
+      "en": "Why streaming looks different on the wire: one call, many messages.",
+      "zh": "流式在网络上为什么不一样:一次调用,多条消息。"
+    },
+    "tags": [
+      "grpc",
+      "streaming",
+      "api"
+    ],
+    "src": "sequenceDiagram\n  participant C as Client\n  participant S as Server\n  C->>S: Subscribe (stream starts)\n  S-->>C: Event 1\n  S-->>C: Event 2\n  S-->>C: Event 3\n  C-->>S: Unsubscribe\n  S-->>C: (stream closed)"
+  },
+  {
+    "id": "seq-migration-lock",
+    "diagram": "sequence",
+    "title": {
+      "en": "A schema migration that takes a lock",
+      "zh": "会拿锁的表结构迁移"
+    },
+    "intent": {
+      "en": "The two minutes where nobody can write, and how you keep them from noticing.",
+      "zh": "那两分钟没人能写,以及怎么让人察觉不到。"
+    },
+    "tags": [
+      "database",
+      "migration",
+      "maintenance"
+    ],
+    "src": "sequenceDiagram\n  participant App as App\n  participant DB as Postgres\n  participant Replica as Read replica\n\n  App->>DB: CREATE INDEX CONCURRENTLY\n  Note over DB: takes no write lock, but waits\n  DB-->>App: index ready\n  App->>Replica: SELECT pg_reload_conf()\n  Replica-->>App: new plan visible\n  Note over App,Replica: writes never paused"
+  },
+  {
+    "id": "seq-payment-webhook",
+    "diagram": "sequence",
+    "title": {
+      "en": "A webhook that gets retried",
+      "zh": "会被重试的 webhook"
+    },
+    "intent": {
+      "en": "The same event arriving three times, and how to not charge three times.",
+      "zh": "同一个事件来三次,怎么不扣三次钱。"
+    },
+    "tags": [
+      "payments",
+      "webhook",
+      "idempotency"
+    ],
+    "src": "sequenceDiagram\n  participant Pay as Payment provider\n  participant API as Our API\n  participant DB as Database\n\n  Pay->>API: POST /webhook (event 42)\n  API->>DB: INSERT processed_events (42)\n  alt already processed\n    DB-->>API: duplicate key\n    API-->>Pay: 200 (ignored)\n  else first time\n    DB-->>API: inserted\n    API-->>Pay: 200 (handled)\n  end\n  Pay->>API: POST /webhook (event 42, retry)\n  API->>DB: INSERT processed_events (42)\n  DB-->>API: duplicate key\n  API-->>Pay: 200 (ignored)"
+  },
+  {
+    "id": "state-deployment",
+    "diagram": "stateDiagram",
+    "title": {
+      "en": "A deployment",
+      "zh": "一次部署"
+    },
+    "intent": {
+      "en": "Where a release is right now — including the half-finished states.",
+      "zh": "一个发布现在到哪了 —— 包括那些「一半」的状态。"
+    },
+    "tags": [
+      "deploy",
+      "ci-cd",
+      "state"
+    ],
+    "src": "stateDiagram-v2\n  [*] --> Building\n  Building --> Failed : build broke\n  Building --> Testing : image pushed\n  Failed --> Building : retry\n  Testing --> Staged : passed\n  Testing --> Failed : tests failed\n  Staged --> Rolling\n  Rolling --> Healthy\n  Rolling --> RolledBack : error rate spiked\n  Healthy --> [*]\n  RolledBack --> Building : new attempt"
+  },
+  {
+    "id": "state-subscription",
+    "diagram": "stateDiagram",
+    "title": {
+      "en": "A subscription",
+      "zh": "一份订阅"
+    },
+    "intent": {
+      "en": "The commercial states — and the one that decides whether money arrives.",
+      "zh": "商业上的那些状态 —— 以及决定钱到不到账的那一个。"
+    },
+    "tags": [
+      "billing",
+      "state",
+      "product"
+    ],
+    "src": "stateDiagram-v2\n  [*] --> Trialing\n  Trialing --> Active : converted\n  Trialing --> Cancelled : trial ended\n  Active --> PastDue : payment failed\n  PastDue --> Active : payment succeeded\n  PastDue --> Cancelled : gave up\n  Active --> Paused\n  Paused --> Active : resumed\n  Active --> Cancelled\n  Cancelled --> [*]"
+  },
+  {
+    "id": "state-document-review",
+    "diagram": "stateDiagram",
+    "title": {
+      "en": "A document going through review",
+      "zh": "一份文档走评审"
+    },
+    "intent": {
+      "en": "Who has it, and what it is waiting for.",
+      "zh": "它在谁手上,在等什么。"
+    },
+    "tags": [
+      "review",
+      "workflow",
+      "state"
+    ],
+    "src": "stateDiagram-v2\n  [*] --> Draft\n  Draft --> Submitted : sent for review\n  Submitted --> ChangesRequested : reviewer asked for edits\n  ChangesRequested --> Draft : author reworked it\n  Submitted --> Approved\n  Approved --> Published\n  Published --> Archived\n  Archived --> [*]"
+  },
+  {
+    "id": "c4-component",
+    "diagram": "c4",
+    "title": {
+      "en": "Component view: inside one container",
+      "zh": "组件视图:一个容器里面"
+    },
+    "intent": {
+      "en": "Zooming in one level further, into a single deployable unit.",
+      "zh": "再往里缩一级,进到一个可部署单元的内部。"
+    },
+    "tags": [
+      "architecture",
+      "c4",
+      "service"
+    ],
+    "src": "C4Component\n  title Component view for the API service\n\n  Person(dev, \"Developer\", \"Uses the public API\")\n  System_Boundary(api, \"API service\") {\n    Component(router, \"Router\", \"Routes by path\")\n    Component(auth, \"Auth\", \"Verifies tokens\")\n    Component(orders, \"Orders\", \"Order lifecycle\")\n    Component(billing, \"Billing\", \"Charges and invoices\")\n    Component(repo, \"Repository\", \"Reads and writes\")\n  }\n  System_Ext(mail, \"Email provider\")\n\n  Rel(dev, router, \"Calls\", \"HTTPS\")\n  Rel(router, auth, \"Checks the token\")\n  Rel(router, orders, \"Creates orders\")\n  Rel(orders, billing, \"Triggers billing\")\n  Rel(auth, repo, \"Reads users\")\n  Rel(orders, repo, \"Reads and writes orders\")\n  Rel(billing, mail, \"Sends invoices\")"
+  },
+  {
+    "id": "c4-dynamic",
+    "diagram": "c4",
+    "title": {
+      "en": "Dynamic view: one scenario through the system",
+      "zh": "动态视图:一个场景穿过系统"
+    },
+    "intent": {
+      "en": "Numbered steps through a real interaction, not the static parts.",
+      "zh": "一个真实交互的编号步骤,而不是系统的静态组成。"
+    },
+    "tags": [
+      "architecture",
+      "c4",
+      "sequence"
+    ],
+    "src": "C4Dynamic\n  title Dynamic view — placing an order\n\n  Person(cust, \"Customer\", \"Places the order\")\n  System(spa, \"Storefront\", \"Web app\")\n  System(orders, \"Order service\", \"Owns the order\")\n  System(pay, \"Payment provider\", \"Charges the card\")\n  System(mail, \"Email service\", \"Sends the receipt\")\n\n  Rel(cust, spa, \"Submits the order\", \"HTTPS\")\n  Rel(spa, orders, \"POST /orders\", \"HTTPS\")\n  Rel(orders, pay, \"Charge the card\", \"HTTPS\")\n  Rel(pay, orders, \"Charge result\", \"HTTPS\")\n  Rel(orders, mail, \"Send the receipt\", \"HTTPS\")"
+  },
+  {
+    "id": "block-event-pipeline",
+    "diagram": "block",
+    "title": {
+      "en": "An event pipeline, stage by stage",
+      "zh": "一条事件流水线,一段一段"
+    },
+    "intent": {
+      "en": "The stages of a streaming job, in the order the data moves.",
+      "zh": "一个流式作业的各个阶段,按数据流动的顺序。"
+    },
+    "tags": [
+      "data",
+      "pipeline",
+      "block"
+    ],
+    "src": "block-beta\n  columns 1\n  src((\"Source\")) --> ingest[\"Ingest\"] --> parse[\"Parse and validate\"] --> enrich[\"Enrich\"] --> sink((\"Sink\"))"
+  },
+  {
+    "id": "packet-udp-header",
+    "diagram": "packet",
+    "title": {
+      "en": "UDP header",
+      "zh": "UDP 头部"
+    },
+    "intent": {
+      "en": "The smallest transport header there is — eight bytes, four fields.",
+      "zh": "最小的传输层头部 —— 八个字节,四个字段。"
+    },
+    "tags": [
+      "network",
+      "protocol",
+      "udp"
+    ],
+    "src": "packet-beta\n  title \"UDP Header\"\n  0-15: \"Source Port\"\n  16-31: \"Destination Port\"\n  32-47: \"Length\"\n  48-63: \"Checksum\""
+  },
+  {
+    "id": "usecase-billing",
+    "diagram": "usecase",
+    "title": {
+      "en": "Billing use cases",
+      "zh": "计费用的例"
+    },
+    "intent": {
+      "en": "The money side of the product, with the actor who does each part.",
+      "zh": "产品里跟钱有关的部分,以及每件事由谁来做。"
+    },
+    "tags": [
+      "billing",
+      "usecase",
+      "requirements"
+    ],
+    "src": "usecase-beta\n  direction LR\n  actor Customer(\"Customer\")\n  actor Finance(\"Finance agent\")\n\n  systemBoundary \"Billing\"\n    ViewInvoices(\"View invoices\")\n    DownloadInvoice(\"Download PDF\")\n    Dispute(\"Dispute a charge\")\n    Refund(\"Issue a refund\")\n    Reconcile(\"Reconcile payments\")\n  end\n\n  Customer --> ViewInvoices\n  Customer --> DownloadInvoice\n  Customer --> Dispute\n  Finance --> Refund\n  Finance --> Reconcile"
+  },
+  {
+    "id": "swimlane-release",
+    "diagram": "swimlane",
+    "title": {
+      "en": "A release across four teams",
+      "zh": "跨四个团队的发布"
+    },
+    "intent": {
+      "en": "Who owns which step of shipping — and where the release actually waits.",
+      "zh": "发布的每一步归谁 —— 以及它到底在哪儿等着。"
+    },
+    "tags": [
+      "release",
+      "process",
+      "swimlane"
+    ],
+    "src": "swimlane-beta LR\n  subgraph Dev\n    Code[Merge the change]\n  end\n  subgraph QA\n    Test[Regression run]\n  end\n  subgraph SRE\n    Deploy[Deploy to staging]\n    Verify[Smoke test]\n  end\n  subgraph Product\n    Announce[Release notes]\n  end\n  Code --> Test\n  Test --> Deploy\n  Deploy --> Verify\n  Verify --> Announce"
+  },
+  {
     "id": "gantt-release-plan",
     "diagram": "gantt",
     "title": {
@@ -681,6 +987,78 @@
       "service"
     ],
     "src": "journey\n  title Getting a refund\n  section Contact\n    Find the help page: 4: Customer\n    Write the message: 3: Customer\n  section Wait\n    Wait for the first reply: 1: Customer\n    Get an automated reply: 2: Customer\n    Get a human reply: 4: Customer\n  section Resolve\n    Provide the order number: 2: Customer\n    Agent confirms the refund: 5: Customer\n    Money arrives: 5: Customer"
+  },
+  {
+    "id": "gantt-capacity-plan",
+    "diagram": "gantt",
+    "title": {
+      "en": "A quarter of hiring",
+      "zh": "一个季度的招人计划"
+    },
+    "intent": {
+      "en": "Who starts when, and which role unblocks the rest.",
+      "zh": "谁什么时候入职,哪个岗位卡着其他人。"
+    },
+    "tags": [
+      "hiring",
+      "planning",
+      "people"
+    ],
+    "src": "gantt\n  title Q1 hiring plan\n  dateFormat YYYY-MM-DD\n  section Backend\n  Backend engineer     :eng, 2026-01-05, 2026-04-05\n  Backend lead       :lead, 2026-01-05, 2026-02-01\n  section Frontend\n  Frontend engineer    :fe, after lead, 60d\n  section Design\n  Product designer     :design, 2026-01-19, 2026-04-19"
+  },
+  {
+    "id": "gantt-security-hardening",
+    "diagram": "gantt",
+    "title": {
+      "en": "A security hardening plan",
+      "zh": "一轮安全加固"
+    },
+    "intent": {
+      "en": "Findings have to be closed, not just filed. The order matters.",
+      "zh": "漏洞是要关掉的,不只是记一笔。顺序有讲究。"
+    },
+    "tags": [
+      "security",
+      "audit",
+      "planning"
+    ],
+    "src": "gantt\n  title Security hardening\n  dateFormat YYYY-MM-DD\n  section Triage\n  Inventory assets      :done, inv, 2026-02-02, 2026-02-13\n  Rank findings        :rank, after inv, 5d\n  section Fix\n  Critical findings    :critfix, after rank, 14d\n  High findings        :high, after critfix, 21d\n  section Verify\n  Re-scan              :scan, after high, 5d\n  Sign-off             :milestone, signoff, after scan, 0d"
+  },
+  {
+    "id": "timeline-incident-2024",
+    "diagram": "timeline",
+    "title": {
+      "en": "A service history",
+      "zh": "一个服务的历史"
+    },
+    "intent": {
+      "en": "The whole life of a service on one axis — the picture that explains a lot of odd code.",
+      "zh": "一个服务的整个生命史放在一根轴上 —— 这张图能解释很多莫名其妙的代码。"
+    },
+    "tags": [
+      "history",
+      "service",
+      "timeline"
+    ],
+    "src": "timeline\n  title The life of the notifications service\n  2021-02 : First version : a cron job\n  2021-09 : Moved to a queue\n  2022-06 : Added email channel\n  2023-03 : Retry policy rewritten\n  2024-01 : Split into its own service\n  2025-08 : Web push channel\n  2026-05 : Rate limits added"
+  },
+  {
+    "id": "journey-refund",
+    "diagram": "journey",
+    "title": {
+      "en": "Getting a refund",
+      "zh": "拿到退款"
+    },
+    "intent": {
+      "en": "Where trust is lost and regained — the score tells you which step to fix first.",
+      "zh": "信任在哪儿丢的、又在哪儿找回来 —— 分数告诉你先修哪一步。"
+    },
+    "tags": [
+      "support",
+      "ux",
+      "refund"
+    ],
+    "src": "journey\n  title Getting a refund\n  section Ask\n    Find the order: 3: Customer\n    Fill the form: 2: Customer\n    Attach a photo: 1: Customer\n  section Wait\n    Wait for the reply: 1: Customer\n  section Get\n    Money arrives: 5: Customer"
   },
   {
     "id": "pie-traffic-sources",
@@ -915,6 +1293,168 @@
       "rootcause"
     ],
     "src": "ishikawa-beta\n    Slow checkout\n    Code\n        N+1 queries in the order summary\n        Bundle grew to 1.8 MB\n    Data\n        Cart table missing an index\n        Product catalogue not cached\n    Infra\n        Database instance undersized\n        Connection pool exhausted\n    Third party\n        Payment provider slow to respond"
+  },
+  {
+    "id": "pie-support-tickets",
+    "diagram": "pie",
+    "title": {
+      "en": "What the tickets are about",
+      "zh": "工单都在问什么"
+    },
+    "intent": {
+      "en": "The quickest read on where support time actually goes.",
+      "zh": "支持的时间到底花在哪儿,一眼看出来。"
+    },
+    "tags": [
+      "support",
+      "product",
+      "share"
+    ],
+    "src": "pie title Open tickets by topic\n  \"How do I…\" : 412\n  \"It broke\" : 233\n  \"Feature request\" : 168\n  \"Refund\" : 96\n  \"Other\" : 54"
+  },
+  {
+    "id": "pie-revenue-split",
+    "diagram": "pie",
+    "title": {
+      "en": "Where the revenue comes from",
+      "zh": "收入从哪来"
+    },
+    "intent": {
+      "en": "One whole, split by who pays. The slide everyone asks for.",
+      "zh": "一个整体,按谁付的钱分开。所有人都要的那张幻灯片。"
+    },
+    "tags": [
+      "finance",
+      "revenue",
+      "share"
+    ],
+    "src": "pie title Revenue by segment\n  \"Enterprise\" : 4200000\n  \"Mid-market\" : 2600000\n  \"Self-serve\" : 900000\n  \"Services\" : 480000"
+  },
+  {
+    "id": "xy-deploy-frequency",
+    "diagram": "xychart",
+    "title": {
+      "en": "Deployments per week",
+      "zh": "每周发布次数"
+    },
+    "intent": {
+      "en": "A number over time, where the trend is the whole point.",
+      "zh": "随时间变化的数,趋势本身就是重点。"
+    },
+    "tags": [
+      "delivery",
+      "metrics",
+      "time"
+    ],
+    "src": "xychart-beta\n    title \"Deploys per week\"\n    x-axis [W1, W2, W3, W4, W5, W6, W7, W8, W9, W10, W11, W12]\n    y-axis \"Deploys\" 0 --> 60\n    bar [8, 12, 9, 15, 18, 14, 22, 26, 21, 30, 34, 38]\n    line [8, 12, 9, 15, 18, 14, 22, 26, 21, 30, 34, 38]"
+  },
+  {
+    "id": "xy-error-budget",
+    "diagram": "xychart",
+    "title": {
+      "en": "Error budget, quarter by quarter",
+      "zh": "错误预算,一个季度一个季度"
+    },
+    "intent": {
+      "en": "Two series on one axis: what you spent, and what you had.",
+      "zh": "一根轴上两条系列:花掉的,以及本来有的。"
+    },
+    "tags": [
+      "sre",
+      "reliability",
+      "budget"
+    ],
+    "src": "xychart-beta\n    title \"Error budget\"\n    x-axis [Q1, Q2, Q3, Q4]\n    y-axis \"Percent\" 0 --> 100\n    bar [42, 61, 28, 55]\n    line [100, 100, 100, 100]"
+  },
+  {
+    "id": "radar-product-areas",
+    "diagram": "radar",
+    "title": {
+      "en": "How four product areas score",
+      "zh": "四个产品方向的评分"
+    },
+    "intent": {
+      "en": "Four shapes on one frame — the gaps between them are the conversation.",
+      "zh": "一个框里四条轮廓 —— 它们之间的差距就是要谈的事。"
+    },
+    "tags": [
+      "product",
+      "comparison",
+      "profile"
+    ],
+    "src": "radar-beta\n  title Product area scores\n  axis reach[\"Reach\"], quality[\"Quality\"], speed[\"Speed\"], cost[\"Cost\"], retention[\"Retention\"]\n  curve search[\"Search\"]{72, 68, 55, 40, 61}\n  curve billing[\"Billing\"]{45, 88, 74, 62, 85}\n  curve mobile[\"Mobile\"]{66, 52, 48, 78, 44}\n  curve platform[\"Platform\"]{38, 74, 92, 55, 70}\n  max 100\n  min 0"
+  },
+  {
+    "id": "quadrant-risk-review",
+    "diagram": "quadrantChart",
+    "title": {
+      "en": "Risks worth a week of work",
+      "zh": "值得花一周处理的风险"
+    },
+    "intent": {
+      "en": "Impact against likelihood — the quadrant labels are the decision.",
+      "zh": "影响对可能性 —— 象限里那几句话就是决定。"
+    },
+    "tags": [
+      "risk",
+      "review",
+      "prioritisation"
+    ],
+    "src": "quadrantChart\n    title Risk review\n    x-axis Low impact --> High impact\n    y-axis Unlikely --> Likely\n    quadrant-1 Plan for it\n    quadrant-2 Deal with it now\n    quadrant-3 Accept\n    quadrant-4 Watch it\n    Data loss on deploy: [0.92, 0.55]\n    Slow CI: [0.35, 0.78]\n    Dependency outage: [0.70, 0.30]\n    Flaky test: [0.22, 0.66]"
+  },
+  {
+    "id": "treemap-dependency-weight",
+    "diagram": "treemap",
+    "title": {
+      "en": "Where the dependency weight sits",
+      "zh": "依赖的重量压在哪"
+    },
+    "intent": {
+      "en": "Hierarchy and magnitude together — which package is worth unpicking.",
+      "zh": "层级与量级放在一起 —— 哪个包值得先拆。"
+    },
+    "tags": [
+      "code",
+      "dependencies",
+      "hierarchy"
+    ],
+    "src": "treemap-beta\n\"node_modules\"\n    \"aws-sdk\": 480\n    \"lodash\": 210\n    \"typescript\": 190\n    \"rxjs\": 140\n    \"date-fns\": 70\n\"src\"\n    \"core\": 320\n    \"ui\": 260\n    \"api\": 180"
+  },
+  {
+    "id": "venn-team-overlap",
+    "diagram": "venn",
+    "title": {
+      "en": "Where the skills overlap",
+      "zh": "技能重叠在哪"
+    },
+    "intent": {
+      "en": "Sets of people, and the part that belongs to two teams at once.",
+      "zh": "人的集合,以及同时属于两个团队的那一块。"
+    },
+    "tags": [
+      "team",
+      "skills",
+      "hiring"
+    ],
+    "src": "venn-beta\n  title Who can do what\n  set Backend\n  set Frontend\n  set Infra\n  union Backend,Frontend[\"Full stack\"]\n  union Backend,Infra[\"Platform\"]\n  union Frontend,Infra[\"SRE\"]\n  union Backend,Frontend,Infra[\"All three\"]"
+  },
+  {
+    "id": "ishikawa-failed-release",
+    "diagram": "ishikawa",
+    "title": {
+      "en": "Why did the release fail?",
+      "zh": "发布为什么挂了"
+    },
+    "intent": {
+      "en": "One bad outcome, grouped candidate causes.",
+      "zh": "一个坏结果,按类别分开的候选原因。"
+    },
+    "tags": [
+      "incident",
+      "analysis",
+      "release"
+    ],
+    "src": "ishikawa-beta\n    Release failed\n    Code\n        Unreviewed migration\n        Flaky test retried into a pass\n    Process\n        No canary window\n        Rollback plan not rehearsed\n    Environment\n        Staging differs from production\n        Certificate expired"
   },
   {
     "id": "er-commerce",
@@ -1222,6 +1762,186 @@
     "src": "railroad-peg-beta\ntitle \"Config file\"\n\nConfig <- Entries ;\nEntries <- Entry* ;\nEntry <- Key \"=\" Value NEWLINE ;\nKey <- Identifier ;\nValue <- String / Number / Boolean ;\nIdentifier <- Letter ( Letter / Digit )* ;\nLetter <- \"a\" / \"b\" / \"c\" / \"z\" / \"_\" ;\nDigit <- \"0\" / \"1\" / \"2\" / \"3\" / \"9\" ;\nString <- '\"' char* '\"' ;\nNumber <- \"-\"? Digits (\".\" Digits)? ;\nDigits <- Digit+ ;\nBoolean <- \"true\" / \"false\" ;"
   },
   {
+    "id": "er-event-store",
+    "diagram": "er",
+    "title": {
+      "en": "An event store schema",
+      "zh": "事件存储的表结构"
+    },
+    "intent": {
+      "en": "Append-only data and the projections read from it.",
+      "zh": "只追加的数据,以及从它读出来的投影。"
+    },
+    "tags": [
+      "database",
+      "events",
+      "architecture"
+    ],
+    "src": "erDiagram\n  STREAM ||--o{ EVENT : contains\n  PROJECTION ||--o{ PROJECTED_EVENT : produces\n  EVENT ||--o{ PROJECTED_EVENT : feeds\n\n  STREAM {\n    uuid id PK\n    string type\n    int version\n  }\n  EVENT {\n    uuid id PK\n    uuid stream_id FK\n    string type\n    jsonb payload\n    timestamptz recorded_at\n  }\n  PROJECTION {\n    uuid id PK\n    string name\n    string state\n  }\n  PROJECTED_EVENT {\n    uuid id PK\n    uuid projection_id FK\n    uuid event_id FK\n  }"
+  },
+  {
+    "id": "er-content-platform",
+    "diagram": "er",
+    "title": {
+      "en": "A publishing platform",
+      "zh": "一个内容平台"
+    },
+    "intent": {
+      "en": "The content model, with the many-to-many that every publishing site has.",
+      "zh": "内容模型,以及每个内容站都有的那个多对多。"
+    },
+    "tags": [
+      "database",
+      "content",
+      "schema"
+    ],
+    "src": "erDiagram\n  AUTHOR ||--o{ ARTICLE : writes\n  ARTICLE }o--o{ TAG : \"tagged with\"\n  ARTICLE ||--o{ REVISION : has\n  ARTICLE ||--o{ COMMENT : receives\n  USER ||--o{ COMMENT : writes\n\n  AUTHOR {\n    uuid id PK\n    string name\n  }\n  ARTICLE {\n    uuid id PK\n    uuid author_id FK\n    string title\n    string status\n    timestamptz published_at\n  }\n  TAG {\n    uuid id PK\n    string name\n  }\n  REVISION {\n    uuid id PK\n    uuid article_id FK\n    int version\n    text body\n  }\n  COMMENT {\n    uuid id PK\n    uuid article_id FK\n    uuid user_id FK\n    text body\n  }"
+  },
+  {
+    "id": "class-pricing-engine",
+    "diagram": "classDiagram",
+    "title": {
+      "en": "A pricing engine",
+      "zh": "一套定价引擎"
+    },
+    "intent": {
+      "en": "The strategy pattern in the wild: one interface, many rules.",
+      "zh": "现实里的策略模式:一个接口,很多条规则。"
+    },
+    "tags": [
+      "design",
+      "billing",
+      "strategy"
+    ],
+    "src": "classDiagram\n  class Pricer {\n    <<interface>>\n    +price(Order) Money\n  }\n  class VolumePricer {\n    +int freeUnits\n    +price(Order) Money\n  }\n  class TierPricer {\n    +Map tiers\n    +price(Order) Money\n  }\n  class PricingContext {\n    +Date at\n    +String region\n  }\n  class Order {\n    +int units\n    +String sku\n  }\n  class Money {\n    +int minorUnits\n    +String currency\n  }\n\n  Pricer <|.. VolumePricer\n  Pricer <|.. TierPricer\n  VolumePricer ..> PricingContext\n  TierPricer ..> PricingContext\n  Pricer ..> Order\n  Pricer ..> Money"
+  },
+  {
+    "id": "req-compliance",
+    "diagram": "requirement",
+    "title": {
+      "en": "Compliance requirements and their controls",
+      "zh": "合规需求与它的控制措施"
+    },
+    "intent": {
+      "en": "What the auditor asked for, and what satisfies it.",
+      "zh": "审计要的东西,以及拿什么去满足它。"
+    },
+    "tags": [
+      "compliance",
+      "requirements",
+      "audit"
+    ],
+    "src": "requirementDiagram\n  requirement req_encrypt {\n    id: 101\n    text: Personal data at rest shall be encrypted.\n    risk: high\n    verifymethod: test\n  }\n  requirement req_retention {\n    id: 102\n    text: Logs shall be deleted after 90 days.\n    risk: medium\n    verifymethod: inspection\n  }\n  requirement req_audit {\n    id: 103\n    text: Every access shall be logged.\n    risk: high\n    verifymethod: test\n  }\n\n  element control_kms {\n    type: service\n  }\n  element control_job {\n    type: service\n  }\n  element control_log {\n    type: service\n  }\n\n  control_kms - satisfies -> req_encrypt\n  control_job - satisfies -> req_retention\n  control_log - satisfies -> req_audit"
+  },
+  {
+    "id": "sankey-energy-home",
+    "diagram": "sankey",
+    "title": {
+      "en": "Where the energy goes in a house",
+      "zh": "家里的能量去哪了"
+    },
+    "intent": {
+      "en": "The same shape for physical quantities — always say the unit.",
+      "zh": "同样的形状用在物理量上 —— 记得说清单位。"
+    },
+    "tags": [
+      "energy",
+      "analysis",
+      "flow"
+    ],
+    "src": "sankey-beta\n  Gas,Boiler,100\n  Electricity,Heat pump,60\n  Electricity,EV charger,40\n  Boiler,Space heating,70\n  Boiler,Hot water,25\n  Heat pump,Space heating,45\n  Space heating,Losses,25\n  Hot water,Losses,20"
+  },
+  {
+    "id": "git-hotfix",
+    "diagram": "gitGraph",
+    "title": {
+      "en": "A hotfix on a release branch",
+      "zh": "在发布分支上打热修"
+    },
+    "intent": {
+      "en": "The branch dance when a fix cannot wait for the next release.",
+      "zh": "等不到下个版本时的分支操作。"
+    },
+    "tags": [
+      "git",
+      "release",
+      "hotfix"
+    ],
+    "src": "gitGraph\n  commit id: \"v2.3.0\"\n  branch release/2.3\n  commit id: \"hotfix: null deref\"\n  checkout main\n  commit id: \"unrelated work\"\n  merge release/2.3 id: \"cherry-pick hotfix\""
+  },
+  {
+    "id": "treeview-service",
+    "diagram": "treeView",
+    "title": {
+      "en": "A service tree",
+      "zh": "一棵服务目录树"
+    },
+    "intent": {
+      "en": "What a service owns, as a tree — the shape of a catalogue.",
+      "zh": "一个服务拥有什么,画成树 —— 目录页的形状。"
+    },
+    "tags": [
+      "structure",
+      "catalogue",
+      "hierarchy"
+    ],
+    "src": "treeView-beta\n├── platform/\n│   ├── api-gateway/\n│   ├── auth/\n│   └── billing/\n├── data/\n│   ├── ingest/\n│   ├── warehouse/\n│   └── reporting/\n└── apps/\n    ├── web/\n    └── mobile/"
+  },
+  {
+    "id": "railroad-ebnf-env",
+    "diagram": "railroadEbnf",
+    "title": {
+      "en": "A .env file grammar",
+      "zh": "一份 .env 文件的文法"
+    },
+    "intent": {
+      "en": "Syntax you can hand to someone who will not read the spec.",
+      "zh": "一份不用读规范就能看懂的语法。"
+    },
+    "tags": [
+      "grammar",
+      "config",
+      "syntax"
+    ],
+    "src": "railroad-ebnf-beta\ntitle \"Environment file\"\n\nenv = { entry } ;\nentry = key \"=\" value ;\nkey = name ;\nname = ( letter | \"_\" ) { letter | digit | \"_\" | \"-\" } ;\nvalue = quoted | bare ;\nquoted = \"'\" { char } \"'\" ;\nbare = { char } ;\nchar = letter | digit | \"-\" | \"_\" | \".\" ;\nletter = \"a\" | \"b\" | \"c\" | \"x\" | \"y\" | \"z\" ;\ndigit = \"0\" | \"1\" | \"2\" | \"9\" ;"
+  },
+  {
+    "id": "railroad-abnf-smtp",
+    "diagram": "railroadAbnf",
+    "title": {
+      "en": "An SMTP reply grammar",
+      "zh": "SMTP 应答的文法"
+    },
+    "intent": {
+      "en": "The replies of a protocol, as a picture.",
+      "zh": "一个协议的回包,画成图。"
+    },
+    "tags": [
+      "grammar",
+      "protocol",
+      "rfc"
+    ],
+    "src": "railroad-abnf-beta\ntitle \"SMTP reply\"\n\nreply = *( multiline ) final ;\nmultiline = code \"-\" text CRLF ;\nfinal = code SP text CRLF ;\ncode = 2DIGIT ;\ntext = 1*CHAR ;"
+  },
+  {
+    "id": "railroad-peg-css",
+    "diagram": "railroadPeg",
+    "title": {
+      "en": "A CSS selector grammar",
+      "zh": "CSS 选择器的文法"
+    },
+    "intent": {
+      "en": "Ordered choice and lookahead — the notation parsers are actually written in.",
+      "zh": "有序选择与前瞻 —— 解析器真正在写的那种记法。"
+    },
+    "tags": [
+      "grammar",
+      "css",
+      "parsing"
+    ],
+    "src": "railroad-peg-beta\ntitle \"CSS selector\"\n\nSelector <- Compound ( Combinator Compound )* ;\nCombinator <- \">\" / \"+\" / \"~\" / Space ;\nCompound <- Simple ( Pseudo / Attribute )* ;\nSimple <- \"*\" / Tag / \"#\" Identifier ;\nTag <- Identifier ;\nIdentifier <- Letter ( Letter / Digit / \"-\" / \"_\" )* ;\nLetter <- \"a\" / \"b\" / \"z\" / \"A\" / \"B\" / \"Z\" ;\nDigit <- \"0\" / \"1\" / \"9\" ;\nAttribute <- \"[\" Identifier \"]\" ;\nPseudo <- \":\" Identifier ;"
+  },
+  {
     "id": "mindmap-learning-topic",
     "diagram": "mindmap",
     "title": {
@@ -1292,5 +2012,59 @@
       "incident"
     ],
     "src": "cynefin-beta\n  title Incident response\n\n  complex\n    \"Investigate root cause\"\n    \"Run a chaos experiment\"\n\n  complicated\n    \"Analyse performance data\"\n    \"Ask the domain expert\"\n\n  clear\n    \"Restart the service\"\n    \"Apply the known fix\"\n\n  chaotic\n    \"Page the on-call immediately\"\n\n  confusion\n    \"Unknown failure mode — stop and think\""
+  },
+  {
+    "id": "mindmap-reading-list",
+    "diagram": "mindmap",
+    "title": {
+      "en": "A reading list as a tree",
+      "zh": "一份读书清单,画成树"
+    },
+    "intent": {
+      "en": "A body of work organised by what you want from it, not by when you read it.",
+      "zh": "一堆书按「你想从它得到什么」组织,而不是按读的顺序。"
+    },
+    "tags": [
+      "notes",
+      "learning",
+      "structure"
+    ],
+    "src": "mindmap\n  root((Reading list))\n    Foundations\n      Distributed systems\n      Type theory\n    Practice\n      Refactoring\n      Testing\n    Craft\n      Writing clearly\n      Reviewing well"
+  },
+  {
+    "id": "wardley-team-topography",
+    "diagram": "wardley",
+    "title": {
+      "en": "Where our team sits on the map",
+      "zh": "我们团队在图上的位置"
+    },
+    "intent": {
+      "en": "Evolution against control, with you marked. The argument starts here.",
+      "zh": "演进对控制,把自己标上去。争论从这儿开始。"
+    },
+    "tags": [
+      "strategy",
+      "team",
+      "landscape"
+    ],
+    "src": "wardley-beta\ntitle Where our team sits\n\nanchor Our team [0.78, 0.58]\ncomponent Product [0.88, 0.42]\ncomponent Platform [0.62, 0.30]\ncomponent Payments [0.55, 0.72]\ncomponent Search [0.86, 0.70]\ncomponent Infrastructure [0.35, 0.45]\n\nOur team -> Product\nOur team -> Platform\nOur team -> Payments\nOur team -> Search\nPlatform -> Infrastructure\n\nevolve Platform 0.88\nevolve Infrastructure 0.30\nevolve Payments 0.35\n\nnote \"We own the parts that are evolving fast\" [0.45, 0.62]"
+  },
+  {
+    "id": "cynefin-product-decisions",
+    "diagram": "cynefin",
+    "title": {
+      "en": "Which kind of problem is this?",
+      "zh": "这是哪一类问题"
+    },
+    "intent": {
+      "en": "Before you pick a process, work out which context you are in.",
+      "zh": "在挑方法之前,先弄清楚你处在哪种情境里。"
+    },
+    "tags": [
+      "decision",
+      "framework",
+      "product"
+    ],
+    "src": "cynefin-beta\n  title Choosing a method\n\n  complex\n    \"Run experiments\"\n    \"Empathise with users\"\n\n  complicated\n    \"Analyse the data\"\n    \"Apply the known best practice\"\n\n  clear\n    \"Follow the runbook\"\n    \"Apply the same fix\"\n\n  chaotic\n    \"Act, then stabilise\"\n\n  confusion\n    \"Not a problem yet — figure out what it is\""
   }
 ]

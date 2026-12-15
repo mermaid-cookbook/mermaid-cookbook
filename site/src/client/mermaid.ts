@@ -30,12 +30,62 @@ export function loadMermaid(): Promise<MermaidApi> {
 
 let seq = 0;
 
+/**
+ * 渲染是串行的,而且可以插队。
+ *
+ * mermaid.render 不是可重入的 —— 它往文档里塞一个临时元素再取出来,
+ * 两个渲染撞在一起就会互相踩(表现为 promise 永远不 resolve)。
+ * 一屏有几十张图,再点开一个面板,必然并发 —— 所以排成一条队。
+ *
+ * 面板那一次渲染要插到队首:用户点了卡片,不能让他等着前面十几张图画完。
+ */
+interface Job {
+  run: () => Promise<void>;
+}
+
+const queue: Job[] = [];
+let draining = false;
+
+async function drain(): Promise<void> {
+  if (draining) return;
+  draining = true;
+  while (queue.length) {
+    const job = queue.shift();
+    if (!job) break;
+    try {
+      await job.run();
+    } catch {
+      /* 一张图画不出来,不该挡住后面的 */
+    }
+  }
+  draining = false;
+}
+
+function enqueue<T>(fn: () => Promise<T>, priority = false): Promise<T> {
+  return new Promise<T>((resolve, reject) => {
+    const job: Job = {
+      run: async () => {
+        try {
+          resolve(await fn());
+        } catch (e) {
+          reject(e);
+        }
+      },
+    };
+    if (priority) queue.unshift(job);
+    else queue.push(job);
+    void drain();
+  });
+}
+
 /** 渲染成 SVG 字符串。theme 每次渲染前重设 —— mermaid 的配置是全局的。 */
-export async function renderSvg(src: string, theme: string): Promise<string> {
+export async function renderSvg(src: string, theme: string, priority = false): Promise<string> {
   const m = await loadMermaid();
-  m.initialize({ startOnLoad: false, securityLevel: 'strict', theme, flowchart: { htmlLabels: true } });
-  const { svg } = await m.render(`mmd-${Date.now().toString(36)}-${seq++}`, src);
-  return svg;
+  return enqueue(async () => {
+    m.initialize({ startOnLoad: false, securityLevel: 'strict', theme, flowchart: { htmlLabels: true } });
+    const { svg } = await m.render(`mmd-${Date.now().toString(36)}-${seq++}`, src);
+    return svg;
+  }, priority);
 }
 
 /** 图种 id(检测不出来时返回 null) */

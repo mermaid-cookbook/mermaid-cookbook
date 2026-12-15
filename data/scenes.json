@@ -15,7 +15,9 @@
     ],
     "examples": [
       "seq-http-request",
-      "seq-oauth-authorization-code"
+      "seq-oauth-authorization-code",
+      "seq-grpc-stream",
+      "flow-api-gateway-routing"
     ]
   },
   {
@@ -36,7 +38,9 @@
     "examples": [
       "flow-login-auth",
       "state-session",
-      "seq-oauth-authorization-code"
+      "seq-oauth-authorization-code",
+      "seq-token-refresh",
+      "flow-password-reset"
     ]
   },
   {
@@ -75,7 +79,9 @@
     "examples": [
       "er-commerce",
       "er-multitenant",
-      "er-orders-inventory"
+      "er-orders-inventory",
+      "er-event-store",
+      "er-content-platform"
     ]
   },
   {
@@ -97,7 +103,9 @@
       "c4-context",
       "c4-container",
       "c4-deployment",
-      "arch-service-groups"
+      "arch-service-groups",
+      "c4-component",
+      "c4-dynamic"
     ]
   },
   {
@@ -118,7 +126,8 @@
     "examples": [
       "flow-cicd-pipeline",
       "state-ci-pipeline",
-      "gantt-release-plan"
+      "gantt-release-plan",
+      "flow-feature-flag-rollout"
     ]
   },
   {
@@ -139,7 +148,9 @@
     "examples": [
       "timeline-incident",
       "swimlane-incident",
-      "state-ticket-lifecycle"
+      "state-ticket-lifecycle",
+      "seq-payment-webhook",
+      "gantt-security-hardening"
     ]
   },
   {
@@ -157,7 +168,8 @@
       "flowchart-v2"
     ],
     "examples": [
-      "ishikawa-latency"
+      "ishikawa-latency",
+      "ishikawa-failed-release"
     ]
   },
   {
@@ -199,7 +211,8 @@
     ],
     "examples": [
       "swimlane-expense-approval",
-      "flow-order-payment"
+      "flow-order-payment",
+      "swimlane-release"
     ]
   },
   {
@@ -240,7 +253,8 @@
     "examples": [
       "journey-signup",
       "journey-support",
-      "sankey-signup-funnel"
+      "sankey-signup-funnel",
+      "journey-refund"
     ]
   },
   {
@@ -260,7 +274,9 @@
     "examples": [
       "xy-latency-trend",
       "xy-budget-vs-actual",
-      "radar-build-profile"
+      "radar-build-profile",
+      "xy-deploy-frequency",
+      "xy-error-budget"
     ]
   },
   {
@@ -280,7 +296,8 @@
     "examples": [
       "pie-traffic-sources",
       "pie-error-budget",
-      "treemap-repo-size"
+      "treemap-repo-size",
+      "pie-revenue-split"
     ]
   },
   {
@@ -299,7 +316,8 @@
     ],
     "examples": [
       "quadrant-roadmap-priorities",
-      "quadrant-channel-matrix"
+      "quadrant-channel-matrix",
+      "quadrant-risk-review"
     ]
   },
   {
@@ -318,7 +336,8 @@
     ],
     "examples": [
       "radar-team-skills",
-      "venn-feature-criteria"
+      "venn-feature-criteria",
+      "radar-product-areas"
     ]
   },
   {
@@ -336,7 +355,9 @@
     ],
     "examples": [
       "packet-tcp-header",
-      "packet-custom-binary"
+      "packet-custom-binary",
+      "packet-udp-header",
+      "block-event-pipeline"
     ]
   },
   {
@@ -359,7 +380,10 @@
       "railroad-ebnf-json",
       "railroad-abnf-url",
       "railroad-peg-config",
-      "railroad-ir-expression"
+      "railroad-ir-expression",
+      "railroad-ebnf-env",
+      "railroad-abnf-smtp",
+      "railroad-peg-css"
     ]
   },
   {
@@ -379,7 +403,8 @@
     "examples": [
       "req-traceability",
       "req-risk-trace",
-      "usecase-checkout"
+      "usecase-checkout",
+      "req-compliance"
     ]
   },
   {
@@ -399,7 +424,8 @@
     "examples": [
       "usecase-checkout",
       "usecase-admin",
-      "mindmap-learning-topic"
+      "mindmap-learning-topic",
+      "usecase-billing"
     ]
   },
   {
@@ -420,7 +446,9 @@
     "examples": [
       "treeview-project",
       "class-plugin-system",
-      "pie-language-breakdown"
+      "pie-language-breakdown",
+      "treemap-dependency-weight",
+      "class-pricing-engine"
     ]
   },
   {
@@ -441,7 +469,8 @@
       "seq-queue-async",
       "seq-saga-compensation",
       "seq-db-transaction",
-      "flow-retry-backoff"
+      "flow-retry-backoff",
+      "seq-payment-webhook"
     ]
   },
   {
@@ -462,7 +491,8 @@
     "examples": [
       "flow-etl-pipeline",
       "sankey-energy-flow",
-      "c4-deployment"
+      "c4-deployment",
+      "flow-cdn-invalidation"
     ]
   },
   {
@@ -480,7 +510,8 @@
     ],
     "examples": [
       "git-branch-strategy",
-      "git-release-branch"
+      "git-release-branch",
+      "git-hotfix"
     ]
   },
   {
@@ -521,7 +552,9 @@
     "examples": [
       "wardley-build-vs-buy",
       "cynefin-incident",
-      "mindmap-oncall-checklist"
+      "mindmap-oncall-checklist",
+      "wardley-team-topography",
+      "cynefin-product-decisions"
     ]
   },
   {

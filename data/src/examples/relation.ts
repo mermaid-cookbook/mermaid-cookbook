@@ -595,4 +595,294 @@ Number <- "-"? Digits ("." Digits)? ;
 Digits <- Digit+ ;
 Boolean <- "true" / "false" ;`,
   },
+
+  // ── 更多关系图 ─────────────────────────────────────────────────────────
+  {
+    id: 'er-event-store',
+    diagram: 'er',
+    title: { en: 'An event store schema', zh: '事件存储的表结构' },
+    intent: {
+      en: 'Append-only data and the projections read from it.',
+      zh: '只追加的数据,以及从它读出来的投影。',
+    },
+    tags: ['database', 'events', 'architecture'],
+    src: `erDiagram
+  STREAM ||--o{ EVENT : contains
+  PROJECTION ||--o{ PROJECTED_EVENT : produces
+  EVENT ||--o{ PROJECTED_EVENT : feeds
+
+  STREAM {
+    uuid id PK
+    string type
+    int version
+  }
+  EVENT {
+    uuid id PK
+    uuid stream_id FK
+    string type
+    jsonb payload
+    timestamptz recorded_at
+  }
+  PROJECTION {
+    uuid id PK
+    string name
+    string state
+  }
+  PROJECTED_EVENT {
+    uuid id PK
+    uuid projection_id FK
+    uuid event_id FK
+  }`,
+  },
+  {
+    id: 'er-content-platform',
+    diagram: 'er',
+    title: { en: 'A publishing platform', zh: '一个内容平台' },
+    intent: {
+      en: 'The content model, with the many-to-many that every publishing site has.',
+      zh: '内容模型,以及每个内容站都有的那个多对多。',
+    },
+    tags: ['database', 'content', 'schema'],
+    src: `erDiagram
+  AUTHOR ||--o{ ARTICLE : writes
+  ARTICLE }o--o{ TAG : "tagged with"
+  ARTICLE ||--o{ REVISION : has
+  ARTICLE ||--o{ COMMENT : receives
+  USER ||--o{ COMMENT : writes
+
+  AUTHOR {
+    uuid id PK
+    string name
+  }
+  ARTICLE {
+    uuid id PK
+    uuid author_id FK
+    string title
+    string status
+    timestamptz published_at
+  }
+  TAG {
+    uuid id PK
+    string name
+  }
+  REVISION {
+    uuid id PK
+    uuid article_id FK
+    int version
+    text body
+  }
+  COMMENT {
+    uuid id PK
+    uuid article_id FK
+    uuid user_id FK
+    text body
+  }`,
+  },
+  {
+    id: 'class-pricing-engine',
+    diagram: 'classDiagram',
+    title: { en: 'A pricing engine', zh: '一套定价引擎' },
+    intent: {
+      en: 'The strategy pattern in the wild: one interface, many rules.',
+      zh: '现实里的策略模式:一个接口,很多条规则。',
+    },
+    tags: ['design', 'billing', 'strategy'],
+    src: `classDiagram
+  class Pricer {
+    <<interface>>
+    +price(Order) Money
+  }
+  class VolumePricer {
+    +int freeUnits
+    +price(Order) Money
+  }
+  class TierPricer {
+    +Map tiers
+    +price(Order) Money
+  }
+  class PricingContext {
+    +Date at
+    +String region
+  }
+  class Order {
+    +int units
+    +String sku
+  }
+  class Money {
+    +int minorUnits
+    +String currency
+  }
+
+  Pricer <|.. VolumePricer
+  Pricer <|.. TierPricer
+  VolumePricer ..> PricingContext
+  TierPricer ..> PricingContext
+  Pricer ..> Order
+  Pricer ..> Money`,
+  },
+  {
+    id: 'req-compliance',
+    diagram: 'requirement',
+    title: { en: 'Compliance requirements and their controls', zh: '合规需求与它的控制措施' },
+    intent: {
+      en: 'What the auditor asked for, and what satisfies it.',
+      zh: '审计要的东西,以及拿什么去满足它。',
+    },
+    tags: ['compliance', 'requirements', 'audit'],
+    src: `requirementDiagram
+  requirement req_encrypt {
+    id: 101
+    text: Personal data at rest shall be encrypted.
+    risk: high
+    verifymethod: test
+  }
+  requirement req_retention {
+    id: 102
+    text: Logs shall be deleted after 90 days.
+    risk: medium
+    verifymethod: inspection
+  }
+  requirement req_audit {
+    id: 103
+    text: Every access shall be logged.
+    risk: high
+    verifymethod: test
+  }
+
+  element control_kms {
+    type: service
+  }
+  element control_job {
+    type: service
+  }
+  element control_log {
+    type: service
+  }
+
+  control_kms - satisfies -> req_encrypt
+  control_job - satisfies -> req_retention
+  control_log - satisfies -> req_audit`,
+  },
+  {
+    id: 'sankey-energy-home',
+    diagram: 'sankey',
+    title: { en: 'Where the energy goes in a house', zh: '家里的能量去哪了' },
+    intent: {
+      en: 'The same shape for physical quantities — always say the unit.',
+      zh: '同样的形状用在物理量上 —— 记得说清单位。',
+    },
+    tags: ['energy', 'analysis', 'flow'],
+    src: `sankey-beta
+  Gas,Boiler,100
+  Electricity,Heat pump,60
+  Electricity,EV charger,40
+  Boiler,Space heating,70
+  Boiler,Hot water,25
+  Heat pump,Space heating,45
+  Space heating,Losses,25
+  Hot water,Losses,20`,
+  },
+  {
+    id: 'git-hotfix',
+    diagram: 'gitGraph',
+    title: { en: 'A hotfix on a release branch', zh: '在发布分支上打热修' },
+    intent: {
+      en: 'The branch dance when a fix cannot wait for the next release.',
+      zh: '等不到下个版本时的分支操作。',
+    },
+    tags: ['git', 'release', 'hotfix'],
+    src: `gitGraph
+  commit id: "v2.3.0"
+  branch release/2.3
+  commit id: "hotfix: null deref"
+  checkout main
+  commit id: "unrelated work"
+  merge release/2.3 id: "cherry-pick hotfix"`,
+  },
+  {
+    id: 'treeview-service',
+    diagram: 'treeView',
+    title: { en: 'A service tree', zh: '一棵服务目录树' },
+    intent: {
+      en: 'What a service owns, as a tree — the shape of a catalogue.',
+      zh: '一个服务拥有什么,画成树 —— 目录页的形状。',
+    },
+    tags: ['structure', 'catalogue', 'hierarchy'],
+    src: `treeView-beta
+├── platform/
+│   ├── api-gateway/
+│   ├── auth/
+│   └── billing/
+├── data/
+│   ├── ingest/
+│   ├── warehouse/
+│   └── reporting/
+└── apps/
+    ├── web/
+    └── mobile/`,
+  },
+  {
+    id: 'railroad-ebnf-env',
+    diagram: 'railroadEbnf',
+    title: { en: 'A .env file grammar', zh: '一份 .env 文件的文法' },
+    intent: {
+      en: 'Syntax you can hand to someone who will not read the spec.',
+      zh: '一份不用读规范就能看懂的语法。',
+    },
+    tags: ['grammar', 'config', 'syntax'],
+    src: `railroad-ebnf-beta
+title "Environment file"
+
+env = { entry } ;
+entry = key "=" value ;
+key = name ;
+name = ( letter | "_" ) { letter | digit | "_" | "-" } ;
+value = quoted | bare ;
+quoted = "'" { char } "'" ;
+bare = { char } ;
+char = letter | digit | "-" | "_" | "." ;
+letter = "a" | "b" | "c" | "x" | "y" | "z" ;
+digit = "0" | "1" | "2" | "9" ;`,
+  },
+  {
+    id: 'railroad-abnf-smtp',
+    diagram: 'railroadAbnf',
+    title: { en: 'An SMTP reply grammar', zh: 'SMTP 应答的文法' },
+    intent: {
+      en: 'The replies of a protocol, as a picture.',
+      zh: '一个协议的回包,画成图。',
+    },
+    tags: ['grammar', 'protocol', 'rfc'],
+    src: `railroad-abnf-beta
+title "SMTP reply"
+
+reply = *( multiline ) final ;
+multiline = code "-" text CRLF ;
+final = code SP text CRLF ;
+code = 2DIGIT ;
+text = 1*CHAR ;`,
+  },
+  {
+    id: 'railroad-peg-css',
+    diagram: 'railroadPeg',
+    title: { en: 'A CSS selector grammar', zh: 'CSS 选择器的文法' },
+    intent: {
+      en: 'Ordered choice and lookahead — the notation parsers are actually written in.',
+      zh: '有序选择与前瞻 —— 解析器真正在写的那种记法。',
+    },
+    tags: ['grammar', 'css', 'parsing'],
+    src: `railroad-peg-beta
+title "CSS selector"
+
+Selector <- Compound ( Combinator Compound )* ;
+Combinator <- ">" / "+" / "~" / Space ;
+Compound <- Simple ( Pseudo / Attribute )* ;
+Simple <- "*" / Tag / "#" Identifier ;
+Tag <- Identifier ;
+Identifier <- Letter ( Letter / Digit / "-" / "_" )* ;
+Letter <- "a" / "b" / "z" / "A" / "B" / "Z" ;
+Digit <- "0" / "1" / "9" ;
+Attribute <- "[" Identifier "]" ;
+Pseudo <- ":" Identifier ;`,
+  },
 ];

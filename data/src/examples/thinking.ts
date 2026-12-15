@@ -122,4 +122,88 @@ note "Billing is a commodity — buy it" [0.62, 0.85]`,
   confusion
     "Unknown failure mode — stop and think"`,
   },
+
+  // ── 更多思考类 ─────────────────────────────────────────────────────────
+  {
+    id: 'mindmap-reading-list',
+    diagram: 'mindmap',
+    title: { en: 'A reading list as a tree', zh: '一份读书清单,画成树' },
+    intent: {
+      en: 'A body of work organised by what you want from it, not by when you read it.',
+      zh: '一堆书按「你想从它得到什么」组织,而不是按读的顺序。',
+    },
+    tags: ['notes', 'learning', 'structure'],
+    src: `mindmap
+  root((Reading list))
+    Foundations
+      Distributed systems
+      Type theory
+    Practice
+      Refactoring
+      Testing
+    Craft
+      Writing clearly
+      Reviewing well`,
+  },
+  {
+    id: 'wardley-team-topography',
+    diagram: 'wardley',
+    title: { en: 'Where our team sits on the map', zh: '我们团队在图上的位置' },
+    intent: {
+      en: 'Evolution against control, with you marked. The argument starts here.',
+      zh: '演进对控制,把自己标上去。争论从这儿开始。',
+    },
+    tags: ['strategy', 'team', 'landscape'],
+    src: `wardley-beta
+title Where our team sits
+
+anchor Our team [0.78, 0.58]
+component Product [0.88, 0.42]
+component Platform [0.62, 0.30]
+component Payments [0.55, 0.72]
+component Search [0.86, 0.70]
+component Infrastructure [0.35, 0.45]
+
+Our team -> Product
+Our team -> Platform
+Our team -> Payments
+Our team -> Search
+Platform -> Infrastructure
+
+evolve Platform 0.88
+evolve Infrastructure 0.30
+evolve Payments 0.35
+
+note "We own the parts that are evolving fast" [0.45, 0.62]`,
+  },
+  {
+    id: 'cynefin-product-decisions',
+    diagram: 'cynefin',
+    title: { en: 'Which kind of problem is this?', zh: '这是哪一类问题' },
+    intent: {
+      en: 'Before you pick a process, work out which context you are in.',
+      zh: '在挑方法之前,先弄清楚你处在哪种情境里。',
+    },
+    tags: ['decision', 'framework', 'product'],
+    src: `cynefin-beta
+  title Choosing a method
+
+  complex
+    "Run experiments"
+    "Empathise with users"
+
+  complicated
+    "Analyse the data"
+    "Apply the known best practice"
+
+  clear
+    "Follow the runbook"
+    "Apply the same fix"
+
+  chaotic
+    "Act, then stabilise"
+
+  confusion
+    "Not a problem yet — figure out what it is"`,
+  },
 ];

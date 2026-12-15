@@ -21,6 +21,7 @@ mkdirSync(join(dist, 'js'), { recursive: true });
 for (const [entry, out] of [
   ['src/client/editor.ts', 'editor.js'],
   ['src/client/gallery.ts', 'gallery.js'],
+  ['src/client/search.ts', 'search.js'],
 ]) {
   await build({
     entryPoints: [join(root, 'site', entry)],

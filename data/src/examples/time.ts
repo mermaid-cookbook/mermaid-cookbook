@@ -160,4 +160,87 @@ export const TIME_EXAMPLES: Example[] = [
     Agent confirms the refund: 5: Customer
     Money arrives: 5: Customer`,
   },
+
+  // ── 更多甘特图 / 时间线 / 旅程 ─────────────────────────────────────────
+  {
+    id: 'gantt-capacity-plan',
+    diagram: 'gantt',
+    title: { en: 'A quarter of hiring', zh: '一个季度的招人计划' },
+    intent: {
+      en: 'Who starts when, and which role unblocks the rest.',
+      zh: '谁什么时候入职,哪个岗位卡着其他人。',
+    },
+    tags: ['hiring', 'planning', 'people'],
+    src: `gantt
+  title Q1 hiring plan
+  dateFormat YYYY-MM-DD
+  section Backend
+  Backend engineer     :eng, 2026-01-05, 2026-04-05
+  Backend lead       :lead, 2026-01-05, 2026-02-01
+  section Frontend
+  Frontend engineer    :fe, after lead, 60d
+  section Design
+  Product designer     :design, 2026-01-19, 2026-04-19`,
+  },
+  {
+    id: 'gantt-security-hardening',
+    diagram: 'gantt',
+    title: { en: 'A security hardening plan', zh: '一轮安全加固' },
+    intent: {
+      en: 'Findings have to be closed, not just filed. The order matters.',
+      zh: '漏洞是要关掉的,不只是记一笔。顺序有讲究。',
+    },
+    tags: ['security', 'audit', 'planning'],
+    src: `gantt
+  title Security hardening
+  dateFormat YYYY-MM-DD
+  section Triage
+  Inventory assets      :done, inv, 2026-02-02, 2026-02-13
+  Rank findings        :rank, after inv, 5d
+  section Fix
+  Critical findings    :critfix, after rank, 14d
+  High findings        :high, after critfix, 21d
+  section Verify
+  Re-scan              :scan, after high, 5d
+  Sign-off             :milestone, signoff, after scan, 0d`,
+  },
+  {
+    id: 'timeline-incident-2024',
+    diagram: 'timeline',
+    title: { en: 'A service history', zh: '一个服务的历史' },
+    intent: {
+      en: 'The whole life of a service on one axis — the picture that explains a lot of odd code.',
+      zh: '一个服务的整个生命史放在一根轴上 —— 这张图能解释很多莫名其妙的代码。',
+    },
+    tags: ['history', 'service', 'timeline'],
+    src: `timeline
+  title The life of the notifications service
+  2021-02 : First version : a cron job
+  2021-09 : Moved to a queue
+  2022-06 : Added email channel
+  2023-03 : Retry policy rewritten
+  2024-01 : Split into its own service
+  2025-08 : Web push channel
+  2026-05 : Rate limits added`,
+  },
+  {
+    id: 'journey-refund',
+    diagram: 'journey',
+    title: { en: 'Getting a refund', zh: '拿到退款' },
+    intent: {
+      en: 'Where trust is lost and regained — the score tells you which step to fix first.',
+      zh: '信任在哪儿丢的、又在哪儿找回来 —— 分数告诉你先修哪一步。',
+    },
+    tags: ['support', 'ux', 'refund'],
+    src: `journey
+  title Getting a refund
+  section Ask
+    Find the order: 3: Customer
+    Fill the form: 2: Customer
+    Attach a photo: 1: Customer
+  section Wait
+    Wait for the reply: 1: Customer
+  section Get
+    Money arrives: 5: Customer`,
+  },
 ];

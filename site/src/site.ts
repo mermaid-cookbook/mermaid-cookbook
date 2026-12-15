@@ -30,7 +30,7 @@ export function icon(name: string, size = 16): string {
     `stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
 }
 
-export type NavKey = 'home' | 'gallery' | 'editor' | 'docs' | 'contrast' | 'views';
+export type NavKey = 'home' | 'gallery' | 'editor' | 'docs' | 'contrast' | 'views' | 'ssr' | 'echarts' | 'gaps';
 
 /** 顶栏。文案按当前语言给;语言切换是一个链接。 */
 export function siteHeader(active: NavKey, lang: Lang, path: string): string {
@@ -42,20 +42,21 @@ export function siteHeader(active: NavKey, lang: Lang, path: string): string {
 <header class="nav wrap">
 <div class="nav-left">
   <div class="brand">
-    <a href="https://www.x-cmd.com" data-xcmd-home>X-CMD</a>
-    <span class="slash" aria-hidden="true">/</span>
     <a class="product" href="/">Mermaid Cookbook</a>
   </div>
   <nav class="nav-links" aria-label="Navigation">
-    <a href="/gallery"${cur('gallery')}>${t('Gallery', '案例库')}</a>
+    <a href="/"${cur('home')}>${t('Examples', '样例')}</a>
     <a href="/views"${cur('views')}>${t('Views', '多角度')}</a>
+    <a href="/ssr"${cur('ssr')}>SSR</a>
+    <a href="/echarts"${cur('echarts')}>ECharts</a>
     <a href="/gallery/contrast"${cur('contrast')}>${t('Deep cases', '深度场景')}</a>
+    <a href="/gaps"${cur('gaps')}>${t('Gaps', '缺口')}</a>
     <a href="/docs"${cur('docs')}>${t('Docs', '文档')}</a>
     <a href="/editor"${cur('editor')}>${t('Editor', '编辑器')}</a>
   </nav>
 </div>
 <div class="nav-actions">
-  <a class="btn small" href="https://www.x-cmd.com/draw/">${t('Draw', 'Draw')}</a>
+  <button class="side-toggle" id="side-toggle" type="button" aria-label="Toggle categories">${icon('split', 15)}</button>
   <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle theme">${icon('sun', 15)}</button>
   <a class="lang-toggle" id="lang-toggle" href="${esc(other)}" hreflang="${lang === 'zh' ? 'en' : 'zh-CN'}" aria-label="Switch language">${icon('languages', 15)}<span>${esc(otherLabel)}</span></a>
 </div>
@@ -66,11 +67,11 @@ export function siteHeader(active: NavKey, lang: Lang, path: string): string {
 export function siteFooter(lang: Lang): string {
   const t = (en: string, zh: string) => esc(lang === 'zh' ? zh : en);
   return `<div class="wrap"><footer class="site-footer"><div class="inner">
-<div class="brand"><a href="https://www.x-cmd.com">X-CMD</a><span class="slash">/</span><span class="product">Mermaid Cookbook</span></div>
+<div class="brand"><span class="product">Mermaid Cookbook</span></div>
 <nav aria-label="Links">
-  <a href="https://github.com/mermaid-cookbook/mermaid-cookbook" target="_blank" rel="noopener">GitHub</a>
+  <a href="/docs">${t('Docs', '文档')}</a>
   <a href="/llms.txt">llms.txt</a>
-  <a href="https://www.x-cmd.com/draw/">${t('Draw', 'Draw')}</a>
+  <a href="https://github.com/mermaid-cookbook/mermaid-cookbook" target="_blank" rel="noopener">GitHub</a>
 </nav>
 </div></footer></div>`;
 }
@@ -104,10 +105,21 @@ export const SITE_SCRIPT = `<script>
   }
   paintTheme();
 
+  // 侧栏的开合状态存在 cookie 里 —— 这段脚本在 <head> 里,body 那时还不存在,得等
+  var SIDE_KEY = 'x_side';
+  var sideOff = readCookie(SIDE_KEY) === 'off';
+  function paintSide() { document.body.classList.toggle('side-off', sideOff); }
+  if (document.body) paintSide();
+  else document.addEventListener('DOMContentLoaded', paintSide);
+
   document.addEventListener('click', function (e) {
     var t = e.target;
     if (!(t instanceof Element)) return;
-    if (t.closest('#theme-toggle')) {
+    if (t.closest('#side-toggle')) {
+      sideOff = !sideOff;
+      paintSide();
+      writeCookie(SIDE_KEY, sideOff ? 'off' : 'on');
+    } else if (t.closest('#theme-toggle')) {
       var next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
       document.documentElement.setAttribute('data-theme', next);
       writeCookie(THEME_KEY, next);

@@ -251,4 +251,171 @@ export const DATA_EXAMPLES: Example[] = [
     Third party
         Payment provider slow to respond`,
   },
+
+  // ── 更多数据图 ─────────────────────────────────────────────────────────
+  {
+    id: 'pie-support-tickets',
+    diagram: 'pie',
+    title: { en: 'What the tickets are about', zh: '工单都在问什么' },
+    intent: {
+      en: 'The quickest read on where support time actually goes.',
+      zh: '支持的时间到底花在哪儿,一眼看出来。',
+    },
+    tags: ['support', 'product', 'share'],
+    src: `pie title Open tickets by topic
+  "How do I…" : 412
+  "It broke" : 233
+  "Feature request" : 168
+  "Refund" : 96
+  "Other" : 54`,
+  },
+  {
+    id: 'pie-revenue-split',
+    diagram: 'pie',
+    title: { en: 'Where the revenue comes from', zh: '收入从哪来' },
+    intent: {
+      en: 'One whole, split by who pays. The slide everyone asks for.',
+      zh: '一个整体,按谁付的钱分开。所有人都要的那张幻灯片。',
+    },
+    tags: ['finance', 'revenue', 'share'],
+    src: `pie title Revenue by segment
+  "Enterprise" : 4200000
+  "Mid-market" : 2600000
+  "Self-serve" : 900000
+  "Services" : 480000`,
+  },
+  {
+    id: 'xy-deploy-frequency',
+    diagram: 'xychart',
+    title: { en: 'Deployments per week', zh: '每周发布次数' },
+    intent: {
+      en: 'A number over time, where the trend is the whole point.',
+      zh: '随时间变化的数,趋势本身就是重点。',
+    },
+    tags: ['delivery', 'metrics', 'time'],
+    src: `xychart-beta
+    title "Deploys per week"
+    x-axis [W1, W2, W3, W4, W5, W6, W7, W8, W9, W10, W11, W12]
+    y-axis "Deploys" 0 --> 60
+    bar [8, 12, 9, 15, 18, 14, 22, 26, 21, 30, 34, 38]
+    line [8, 12, 9, 15, 18, 14, 22, 26, 21, 30, 34, 38]`,
+  },
+  {
+    id: 'xy-error-budget',
+    diagram: 'xychart',
+    title: { en: 'Error budget, quarter by quarter', zh: '错误预算,一个季度一个季度' },
+    intent: {
+      en: 'Two series on one axis: what you spent, and what you had.',
+      zh: '一根轴上两条系列:花掉的,以及本来有的。',
+    },
+    tags: ['sre', 'reliability', 'budget'],
+    src: `xychart-beta
+    title "Error budget"
+    x-axis [Q1, Q2, Q3, Q4]
+    y-axis "Percent" 0 --> 100
+    bar [42, 61, 28, 55]
+    line [100, 100, 100, 100]`,
+  },
+  {
+    id: 'radar-product-areas',
+    diagram: 'radar',
+    title: { en: 'How four product areas score', zh: '四个产品方向的评分' },
+    intent: {
+      en: 'Four shapes on one frame — the gaps between them are the conversation.',
+      zh: '一个框里四条轮廓 —— 它们之间的差距就是要谈的事。',
+    },
+    tags: ['product', 'comparison', 'profile'],
+    src: `radar-beta
+  title Product area scores
+  axis reach["Reach"], quality["Quality"], speed["Speed"], cost["Cost"], retention["Retention"]
+  curve search["Search"]{72, 68, 55, 40, 61}
+  curve billing["Billing"]{45, 88, 74, 62, 85}
+  curve mobile["Mobile"]{66, 52, 48, 78, 44}
+  curve platform["Platform"]{38, 74, 92, 55, 70}
+  max 100
+  min 0`,
+  },
+  {
+    id: 'quadrant-risk-review',
+    diagram: 'quadrantChart',
+    title: { en: 'Risks worth a week of work', zh: '值得花一周处理的风险' },
+    intent: {
+      en: 'Impact against likelihood — the quadrant labels are the decision.',
+      zh: '影响对可能性 —— 象限里那几句话就是决定。',
+    },
+    tags: ['risk', 'review', 'prioritisation'],
+    src: `quadrantChart
+    title Risk review
+    x-axis Low impact --> High impact
+    y-axis Unlikely --> Likely
+    quadrant-1 Plan for it
+    quadrant-2 Deal with it now
+    quadrant-3 Accept
+    quadrant-4 Watch it
+    Data loss on deploy: [0.92, 0.55]
+    Slow CI: [0.35, 0.78]
+    Dependency outage: [0.70, 0.30]
+    Flaky test: [0.22, 0.66]`,
+  },
+  {
+    id: 'treemap-dependency-weight',
+    diagram: 'treemap',
+    title: { en: 'Where the dependency weight sits', zh: '依赖的重量压在哪' },
+    intent: {
+      en: 'Hierarchy and magnitude together — which package is worth unpicking.',
+      zh: '层级与量级放在一起 —— 哪个包值得先拆。',
+    },
+    tags: ['code', 'dependencies', 'hierarchy'],
+    src: `treemap-beta
+"node_modules"
+    "aws-sdk": 480
+    "lodash": 210
+    "typescript": 190
+    "rxjs": 140
+    "date-fns": 70
+"src"
+    "core": 320
+    "ui": 260
+    "api": 180`,
+  },
+  {
+    id: 'venn-team-overlap',
+    diagram: 'venn',
+    title: { en: 'Where the skills overlap', zh: '技能重叠在哪' },
+    intent: {
+      en: 'Sets of people, and the part that belongs to two teams at once.',
+      zh: '人的集合,以及同时属于两个团队的那一块。',
+    },
+    tags: ['team', 'skills', 'hiring'],
+    src: `venn-beta
+  title Who can do what
+  set Backend
+  set Frontend
+  set Infra
+  union Backend,Frontend["Full stack"]
+  union Backend,Infra["Platform"]
+  union Frontend,Infra["SRE"]
+  union Backend,Frontend,Infra["All three"]`,
+  },
+  {
+    id: 'ishikawa-failed-release',
+    diagram: 'ishikawa',
+    title: { en: 'Why did the release fail?', zh: '发布为什么挂了' },
+    intent: {
+      en: 'One bad outcome, grouped candidate causes.',
+      zh: '一个坏结果,按类别分开的候选原因。',
+    },
+    tags: ['incident', 'analysis', 'release'],
+    src: `ishikawa-beta
+    Release failed
+    Code
+        Unreviewed migration
+        Flaky test retried into a pass
+    Process
+        No canary window
+        Rollback plan not rehearsed
+    Environment
+        Staging differs from production
+        Certificate expired`,
+  },
 ];

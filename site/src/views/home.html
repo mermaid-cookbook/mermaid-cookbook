@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="{{htmlLang}}" data-theme="dark" data-lang="{{langKey}}">
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{pageTitle}}</title>
+  <meta name="description" content="{{pageDesc}}">
+  <link rel="canonical" href="{{canonical}}">
+  <link rel="alternate" hreflang="{{hreflang}}" href="{{canonical}}">
+  <link rel="alternate" hreflang="{{altHreflang}}" href="{{altCanonical}}">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{pageTitle}}">
+  <meta property="og:description" content="{{pageDesc}}">
+  <meta property="og:url" content="{{canonical}}">
+  <meta property="og:locale" content="{{ogLocale}}">
+  <meta property="og:locale:alternate" content="{{ogLocaleAlt}}">
+  {{css}}
+  {{siteScript}}
+</head>
+<body>
+  {{header}}
+  <div class="shell">
+    <aside class="side" id="side">
+      <div class="side-head">{{navHead}}</div>
+      <nav id="filters" class="side-list">{{nav}}</nav>
+    </aside>
+    <main id="main">
+      <div class="content">
+        <div class="hero">
+          <div class="search-box">
+            <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="{{placeholder}}" aria-label="{{searchLabel}}">
+            <button id="clear" type="button" class="search-clear" hidden aria-label="{{clearLabel}}">×</button>
+            <span class="search-count" id="q-count"></span>
+          </div>
+        </div>
+        <div class="gallery-grid" id="gallery">{{cards}}</div>
+        <p class="empty-note" id="empty-note" hidden>{{emptyText}}</p>
+
+      </div>
+    </main>
+  </div>
+
+  <div id="scrim" class="scrim" hidden></div>
+  <aside id="panel" class="panel" hidden aria-label="{{panelLabel}}">
+    <div class="panel-head">
+      <div class="panel-head-text">
+        <h2 class="panel-title" id="p-title"></h2>
+        <p class="panel-sub" id="p-sub"></p>
+      </div>
+      <button type="button" class="panel-close" id="p-close" aria-label="{{closeLabel}}">×</button>
+    </div>
+    <div class="panel-body">
+      <div class="panel-fig" id="p-fig"></div>
+      <div class="panel-actions" id="p-actions"></div>
+      <div class="panel-src" id="p-src"></div>
+    </div>
+  </aside>
+
+  {{footer}}
+  <script type="application/json" id="ex-data">{{exData}}</script>
+  <script src="/js/search.js" defer></script>
+</body>
+</html>

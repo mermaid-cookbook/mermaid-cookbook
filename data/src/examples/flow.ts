@@ -795,4 +795,385 @@ export const FLOW_EXAMPLES: Example[] = [
     issue4[Safari cookie bug]
   Shipped[Shipped]`,
   },
+
+  // ── 更多流程图 ──────────────────────────────────────────────────────────
+  {
+    id: 'flow-feature-flag-rollout',
+    diagram: 'flowchart-v2',
+    title: { en: 'Rolling a feature out', zh: '功能灰度发布' },
+    intent: {
+      en: 'Who gets the new code, and when do you stop it.',
+      zh: '新代码放给谁,以及什么时候停下来。',
+    },
+    tags: ['release', 'feature-flag', 'decision'],
+    src: `flowchart TD
+  deploy[Deploy behind a flag] --> pct{"Percentage?"}
+  pct -->|1%| canary[Internal users]
+  canary --> errs{"Error rate up?"}
+  errs -->|yes| rollback[Turn the flag off]
+  errs -->|no| bump[Raise to 10%]
+  bump --> wait[Wait 24h]
+  wait --> pct
+  pct -->|100%| all[Enable for everyone]
+  all --> watch[Watch for a week]
+  watch --> cleanup[Remove the old path]`,
+  },
+  {
+    id: 'flow-password-reset',
+    diagram: 'flowchart-v2',
+    title: { en: 'Password reset, without the footguns', zh: '密码重置,别踩坑' },
+    intent: {
+      en: 'The flow where a token leak becomes an account takeover if you skip a step.',
+      zh: '一个步骤没做对,令牌泄漏就变成账号被接管。',
+    },
+    tags: ['auth', 'security', 'flow'],
+    src: `flowchart TD
+  forgot[User asks for a reset] --> email[Send a one-time link]
+  email --> open[User clicks the link]
+  open --> check{"Token valid and unused?"}
+  check -->|no| fail[Show an error, do not say which part failed]
+  check -->|yes| strength{"Passes the password policy?"}
+  strength -->|no| retry[Ask for another password]
+  strength -->|yes| set[Set the new password]
+  set --> invalidate[Invalidate every other session]
+  invalidate --> done[Tell the user it changed]`,
+  },
+  {
+    id: 'flow-cdn-invalidation',
+    diagram: 'flowchart-v2',
+    title: { en: 'Cache invalidation', zh: '缓存失效' },
+    intent: {
+      en: 'The part of every deployment where the old copy is still being served.',
+      zh: '每次发布里,旧的那份还在被发出去的那一段。',
+    },
+    tags: ['cdn', 'cache', 'infra'],
+    src: `flowchart LR
+  write[Write to storage] --> emit[Emit an invalidation event]
+  emit --> purge[Purge the CDN edge]
+  purge --> verify{"Old copy gone?"}
+  verify -->|no| retry[Retry with backoff]
+  retry --> verify
+  verify -->|yes| done[Cache warm again]
+  write -.-> stale[Until the purge lands, the edge still serves the old copy]`,
+  },
+  {
+    id: 'flow-api-gateway-routing',
+    diagram: 'flowchart-v2',
+    title: { en: 'How an API gateway routes a request', zh: 'API 网关怎么路由一个请求' },
+    intent: {
+      en: 'Auth, rate limit, routing — in the order the gateway actually does them.',
+      zh: '鉴权、限流、路由 —— 按网关真正的顺序。',
+    },
+    tags: ['api', 'gateway', 'infra'],
+    src: `flowchart TD
+  in[Request arrives] --> tls[TLS terminated]
+  tls --> id[Identify the caller]
+  id --> quota{"Within the rate limit?"}
+  quota -->|no| throttled[429 with Retry-After]
+  quota -->|yes| auth{"Token valid?"}
+  auth -->|no| denied[401]
+  auth -->|yes| route["Route by path or header"]
+  route --> v1[Version 1 service]
+  route --> v2[Version 2 service]
+  v1 --> out[Response]
+  v2 --> out`,
+  },
+
+  // ── 更多时序图 ──────────────────────────────────────────────────────────
+  {
+    id: 'seq-token-refresh',
+    diagram: 'sequence',
+    title: { en: 'Refreshing an access token', zh: '刷新访问令牌' },
+    intent: {
+      en: 'The dance that keeps a session alive without the user noticing.',
+      zh: '让会话不断掉、用户又毫无察觉的那套动作。',
+    },
+    tags: ['auth', 'oauth', 'api'],
+    src: `sequenceDiagram
+  participant App as App
+  participant API as API
+  participant IdP as IdP
+
+  App->>API: GET /data (access token)
+  API-->>App: 401 token expired
+  App->>IdP: POST /token (refresh token)
+  IdP-->>App: new access token + new refresh token
+  App->>API: GET /data (new access token)
+  API-->>App: 200 OK`,
+  },
+  {
+    id: 'seq-grpc-stream',
+    diagram: 'sequence',
+    title: { en: 'A streaming RPC', zh: '流式 RPC' },
+    intent: {
+      en: 'Why streaming looks different on the wire: one call, many messages.',
+      zh: '流式在网络上为什么不一样:一次调用,多条消息。',
+    },
+    tags: ['grpc', 'streaming', 'api'],
+    src: `sequenceDiagram
+  participant C as Client
+  participant S as Server
+  C->>S: Subscribe (stream starts)
+  S-->>C: Event 1
+  S-->>C: Event 2
+  S-->>C: Event 3
+  C-->>S: Unsubscribe
+  S-->>C: (stream closed)`,
+  },
+  {
+    id: 'seq-migration-lock',
+    diagram: 'sequence',
+    title: { en: 'A schema migration that takes a lock', zh: '会拿锁的表结构迁移' },
+    intent: {
+      en: 'The two minutes where nobody can write, and how you keep them from noticing.',
+      zh: '那两分钟没人能写,以及怎么让人察觉不到。',
+    },
+    tags: ['database', 'migration', 'maintenance'],
+    src: `sequenceDiagram
+  participant App as App
+  participant DB as Postgres
+  participant Replica as Read replica
+
+  App->>DB: CREATE INDEX CONCURRENTLY
+  Note over DB: takes no write lock, but waits
+  DB-->>App: index ready
+  App->>Replica: SELECT pg_reload_conf()
+  Replica-->>App: new plan visible
+  Note over App,Replica: writes never paused`,
+  },
+  {
+    id: 'seq-payment-webhook',
+    diagram: 'sequence',
+    title: { en: 'A webhook that gets retried', zh: '会被重试的 webhook' },
+    intent: {
+      en: 'The same event arriving three times, and how to not charge three times.',
+      zh: '同一个事件来三次,怎么不扣三次钱。',
+    },
+    tags: ['payments', 'webhook', 'idempotency'],
+    src: `sequenceDiagram
+  participant Pay as Payment provider
+  participant API as Our API
+  participant DB as Database
+
+  Pay->>API: POST /webhook (event 42)
+  API->>DB: INSERT processed_events (42)
+  alt already processed
+    DB-->>API: duplicate key
+    API-->>Pay: 200 (ignored)
+  else first time
+    DB-->>API: inserted
+    API-->>Pay: 200 (handled)
+  end
+  Pay->>API: POST /webhook (event 42, retry)
+  API->>DB: INSERT processed_events (42)
+  DB-->>API: duplicate key
+  API-->>Pay: 200 (ignored)`,
+  },
+
+  // ── 更多状态图 ──────────────────────────────────────────────────────────
+  {
+    id: 'state-deployment',
+    diagram: 'stateDiagram',
+    title: { en: 'A deployment', zh: '一次部署' },
+    intent: {
+      en: 'Where a release is right now — including the half-finished states.',
+      zh: '一个发布现在到哪了 —— 包括那些「一半」的状态。',
+    },
+    tags: ['deploy', 'ci-cd', 'state'],
+    src: `stateDiagram-v2
+  [*] --> Building
+  Building --> Failed : build broke
+  Building --> Testing : image pushed
+  Failed --> Building : retry
+  Testing --> Staged : passed
+  Testing --> Failed : tests failed
+  Staged --> Rolling
+  Rolling --> Healthy
+  Rolling --> RolledBack : error rate spiked
+  Healthy --> [*]
+  RolledBack --> Building : new attempt`,
+  },
+  {
+    id: 'state-subscription',
+    diagram: 'stateDiagram',
+    title: { en: 'A subscription', zh: '一份订阅' },
+    intent: {
+      en: 'The commercial states — and the one that decides whether money arrives.',
+      zh: '商业上的那些状态 —— 以及决定钱到不到账的那一个。',
+    },
+    tags: ['billing', 'state', 'product'],
+    src: `stateDiagram-v2
+  [*] --> Trialing
+  Trialing --> Active : converted
+  Trialing --> Cancelled : trial ended
+  Active --> PastDue : payment failed
+  PastDue --> Active : payment succeeded
+  PastDue --> Cancelled : gave up
+  Active --> Paused
+  Paused --> Active : resumed
+  Active --> Cancelled
+  Cancelled --> [*]`,
+  },
+  {
+    id: 'state-document-review',
+    diagram: 'stateDiagram',
+    title: { en: 'A document going through review', zh: '一份文档走评审' },
+    intent: {
+      en: 'Who has it, and what it is waiting for.',
+      zh: '它在谁手上,在等什么。',
+    },
+    tags: ['review', 'workflow', 'state'],
+    src: `stateDiagram-v2
+  [*] --> Draft
+  Draft --> Submitted : sent for review
+  Submitted --> ChangesRequested : reviewer asked for edits
+  ChangesRequested --> Draft : author reworked it
+  Submitted --> Approved
+  Approved --> Published
+  Published --> Archived
+  Archived --> [*]`,
+  },
+
+  // ── 更多 C4 ─────────────────────────────────────────────────────────────
+  {
+    id: 'c4-component',
+    diagram: 'c4',
+    title: { en: 'Component view: inside one container', zh: '组件视图:一个容器里面' },
+    intent: {
+      en: 'Zooming in one level further, into a single deployable unit.',
+      zh: '再往里缩一级,进到一个可部署单元的内部。',
+    },
+    tags: ['architecture', 'c4', 'service'],
+    src: `C4Component
+  title Component view for the API service
+
+  Person(dev, "Developer", "Uses the public API")
+  System_Boundary(api, "API service") {
+    Component(router, "Router", "Routes by path")
+    Component(auth, "Auth", "Verifies tokens")
+    Component(orders, "Orders", "Order lifecycle")
+    Component(billing, "Billing", "Charges and invoices")
+    Component(repo, "Repository", "Reads and writes")
+  }
+  System_Ext(mail, "Email provider")
+
+  Rel(dev, router, "Calls", "HTTPS")
+  Rel(router, auth, "Checks the token")
+  Rel(router, orders, "Creates orders")
+  Rel(orders, billing, "Triggers billing")
+  Rel(auth, repo, "Reads users")
+  Rel(orders, repo, "Reads and writes orders")
+  Rel(billing, mail, "Sends invoices")`,
+  },
+  {
+    id: 'c4-dynamic',
+    diagram: 'c4',
+    title: { en: 'Dynamic view: one scenario through the system', zh: '动态视图:一个场景穿过系统' },
+    intent: {
+      en: 'Numbered steps through a real interaction, not the static parts.',
+      zh: '一个真实交互的编号步骤,而不是系统的静态组成。',
+    },
+    tags: ['architecture', 'c4', 'sequence'],
+    src: `C4Dynamic
+  title Dynamic view — placing an order
+
+  Person(cust, "Customer", "Places the order")
+  System(spa, "Storefront", "Web app")
+  System(orders, "Order service", "Owns the order")
+  System(pay, "Payment provider", "Charges the card")
+  System(mail, "Email service", "Sends the receipt")
+
+  Rel(cust, spa, "Submits the order", "HTTPS")
+  Rel(spa, orders, "POST /orders", "HTTPS")
+  Rel(orders, pay, "Charge the card", "HTTPS")
+  Rel(pay, orders, "Charge result", "HTTPS")
+  Rel(orders, mail, "Send the receipt", "HTTPS")`,
+  },
+
+  // ── 更多块图 / 数据包 / 用例 / 泳道 ─────────────────────────────────────
+  {
+    id: 'block-event-pipeline',
+    diagram: 'block',
+    title: { en: 'An event pipeline, stage by stage', zh: '一条事件流水线,一段一段' },
+    intent: {
+      en: 'The stages of a streaming job, in the order the data moves.',
+      zh: '一个流式作业的各个阶段,按数据流动的顺序。',
+    },
+    tags: ['data', 'pipeline', 'block'],
+    src: `block-beta
+  columns 1
+  src(("Source")) --> ingest["Ingest"] --> parse["Parse and validate"] --> enrich["Enrich"] --> sink(("Sink"))`,
+  },
+  {
+    id: 'packet-udp-header',
+    diagram: 'packet',
+    title: { en: 'UDP header', zh: 'UDP 头部' },
+    intent: {
+      en: 'The smallest transport header there is — eight bytes, four fields.',
+      zh: '最小的传输层头部 —— 八个字节,四个字段。',
+    },
+    tags: ['network', 'protocol', 'udp'],
+    src: `packet-beta
+  title "UDP Header"
+  0-15: "Source Port"
+  16-31: "Destination Port"
+  32-47: "Length"
+  48-63: "Checksum"`,
+  },
+  {
+    id: 'usecase-billing',
+    diagram: 'usecase',
+    title: { en: 'Billing use cases', zh: '计费用的例' },
+    intent: {
+      en: 'The money side of the product, with the actor who does each part.',
+      zh: '产品里跟钱有关的部分,以及每件事由谁来做。',
+    },
+    tags: ['billing', 'usecase', 'requirements'],
+    src: `usecase-beta
+  direction LR
+  actor Customer("Customer")
+  actor Finance("Finance agent")
+
+  systemBoundary "Billing"
+    ViewInvoices("View invoices")
+    DownloadInvoice("Download PDF")
+    Dispute("Dispute a charge")
+    Refund("Issue a refund")
+    Reconcile("Reconcile payments")
+  end
+
+  Customer --> ViewInvoices
+  Customer --> DownloadInvoice
+  Customer --> Dispute
+  Finance --> Refund
+  Finance --> Reconcile`,
+  },
+  {
+    id: 'swimlane-release',
+    diagram: 'swimlane',
+    title: { en: 'A release across four teams', zh: '跨四个团队的发布' },
+    intent: {
+      en: 'Who owns which step of shipping — and where the release actually waits.',
+      zh: '发布的每一步归谁 —— 以及它到底在哪儿等着。',
+    },
+    tags: ['release', 'process', 'swimlane'],
+    src: `swimlane-beta LR
+  subgraph Dev
+    Code[Merge the change]
+  end
+  subgraph QA
+    Test[Regression run]
+  end
+  subgraph SRE
+    Deploy[Deploy to staging]
+    Verify[Smoke test]
+  end
+  subgraph Product
+    Announce[Release notes]
+  end
+  Code --> Test
+  Test --> Deploy
+  Deploy --> Verify
+  Verify --> Announce`,
+  },
 ];

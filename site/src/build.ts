@@ -10,6 +10,7 @@ import { editorPage } from './routes/editor.js';
 import { docsPage } from './routes/docs.js';
 import { contrastPage, gapsPage } from './routes/deep.js';
 import { viewsPage, ssrPage, echartsPage } from './routes/views.js';
+import { homePage } from './routes/home.js';
 import { llmsText } from './routes/llms.js';
 import { urlPath, type PageCtx } from './page.js';
 import { altPath } from './i18n.js';
@@ -29,7 +30,7 @@ interface PageDef {
 }
 
 const pages: PageDef[] = [
-  { path: '/', render: (ctx) => landingPage(ctx) },
+  { path: '/', render: (ctx) => homePage(ctx) },
   { path: '/editor', render: (ctx) => editorPage(ctx, new URLSearchParams()) },
   { path: '/gallery', render: (ctx) => galleryPage(ctx, {}) },
   { path: '/gallery/contrast', render: (ctx) => contrastPage(ctx) },
