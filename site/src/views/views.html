@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="{{htmlLang}}" data-theme="dark" data-lang="{{langKey}}">
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{pageTitle}}</title>
+  <meta name="description" content="{{pageDesc}}">
+  <link rel="canonical" href="{{canonical}}">
+  <link rel="alternate" hreflang="{{hreflang}}" href="{{canonical}}">
+  <link rel="alternate" hreflang="{{altHreflang}}" href="{{altCanonical}}">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{pageTitle}}">
+  <meta property="og:description" content="{{pageDesc}}">
+  <meta property="og:url" content="{{canonical}}">
+  <meta property="og:locale" content="{{ogLocale}}">
+  <meta property="og:locale:alternate" content="{{ogLocaleAlt}}">
+  {{css}}
+  {{siteScript}}
+</head>
+<body>
+  {{header}}
+  <main class="wrap docs-page">
+    <h1 class="sec">{{heading}}</h1>
+    {{body}}
+    <p class="editor-foot">{{footNote}}</p>
+  </main>
+  {{footer}}
+  <script src="/js/gallery.js" defer></script>
+</body>
+</html>

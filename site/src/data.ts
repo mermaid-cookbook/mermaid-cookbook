@@ -15,6 +15,7 @@ export const GROUPS = read('groups.json');
 export const EXAMPLES = read('examples.json');
 export const SCENES = read('scenes.json');
 export const CONTRASTS = read('contrasts.json');
+export const VIEWS = read('views.json').views;
 
 const GAPS_JSON = read('gaps.json');
 export const GAP_COUNTS = GAPS_JSON.counts;

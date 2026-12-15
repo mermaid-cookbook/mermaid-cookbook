@@ -9,6 +9,7 @@ import { galleryPage, gallerySelOf } from './routes/gallery.js';
 import { editorPage } from './routes/editor.js';
 import { docsPage } from './routes/docs.js';
 import { contrastPage, gapsPage } from './routes/deep.js';
+import { viewsPage, ssrPage, echartsPage } from './routes/views.js';
 import { llmsText } from './routes/llms.js';
 import { urlPath, type PageCtx } from './page.js';
 import { altPath } from './i18n.js';
@@ -34,6 +35,9 @@ const pages: PageDef[] = [
   { path: '/gallery/contrast', render: (ctx) => contrastPage(ctx) },
   { path: '/gaps', render: (ctx) => gapsPage(ctx) },
   { path: '/docs', render: (ctx) => docsPage(ctx) },
+  { path: '/views', render: (ctx) => viewsPage(ctx) },
+  { path: '/ssr', render: (ctx) => ssrPage(ctx) },
+  { path: '/echarts', render: (ctx) => echartsPage(ctx) },
   ...DIAGRAMS.map((d) => ({ path: `/gallery/${d.id}`, render: (ctx: PageCtx) => galleryPage(ctx, { kind: d.id }) })),
   ...SCENES.map((s) => ({ path: `/gallery/scene/${s.id}`, render: (ctx: PageCtx) => galleryPage(ctx, { scene: s.id }) })),
 ];

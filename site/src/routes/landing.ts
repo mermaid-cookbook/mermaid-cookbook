@@ -31,6 +31,45 @@ export function landingPage(ctx: PageCtx): string {
     })
     .join('');
 
+  // 三个入口 —— 对着三个搜索意图
+  const entries = [
+    {
+      href: link(ctx, '/'),
+      title: l.raw('Mermaid', 'Mermaid'),
+      desc: l.raw(
+        'All 37 diagram types: what each one answers, with a runnable example.',
+        '37 种图:每一种回答什么问题,配一个跑得通的样例。',
+      ),
+      tag: l.raw('the cookbook', '这本 cookbook'),
+    },
+    {
+      href: link(ctx, '/ssr'),
+      title: l.raw('Mermaid SSR', 'Mermaid SSR'),
+      desc: l.raw(
+        'Your page does not render Mermaid. Server-side render the same source into an image URL.',
+        '你的网页不渲染 mermaid。把同一份源码服务端渲染成一个图片 URL。',
+      ),
+      tag: l.raw('for wikis, email, slides', '给 wiki、邮件、幻灯片'),
+    },
+    {
+      href: link(ctx, '/echarts'),
+      title: l.raw('Mermaid + ECharts', 'Mermaid + ECharts'),
+      desc: l.raw(
+        'The quantitative angles Mermaid has no type for — rendered by ECharts, delivered by draw.',
+        'mermaid 没有类型的那类量化角度 —— ECharts 画,draw 交付。',
+      ),
+      tag: l.raw('for numbers', '给数字'),
+    },
+  ]
+    .map(
+      (e) => `<a class="card entry-card" href="${e.href}">
+  <div class="entry-tag">${esc(e.tag)}</div>
+  <div class="entry-title">${esc(e.title)}</div>
+  <p class="entry-desc">${esc(e.desc)}</p>
+</a>`,
+    )
+    .join('');
+
   const kindCards = DIAGRAMS.map((d) => {
     const n = EXAMPLES.filter((e) => e.diagram === d.id).length;
     const via = d.draw?.via ?? 'none';
@@ -109,6 +148,7 @@ export function landingPage(ctx: PageCtx): string {
     tEditorA: l.t('Errors carry a line number — and mermaid\'s own line numbers are often wrong, so they get looked up in your source', '错误带行号 —— mermaid 自己报的号常常是错的,这里会翻回去'),
     tEditorB: l.t('The GitHub gotchas are flagged up front: init directives are ignored, an em dash is not an arrow', 'GitHub 上的坑会提前说:init 指令被忽略、破折号不是箭头'),
     tEditorC: l.t('Code block, draw URL, image URL, SVG, PNG — one click each', '代码块、draw URL、图片 URL、SVG、PNG —— 一键拿走'),
+    entries,
     scenes: sceneCards,
     kinds: kindCards,
     stats,
@@ -129,6 +169,11 @@ const landingCss = `
 .hero-demo{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;overflow:auto}
 .hero-demo .ex-diagram{padding:6px 0}
 .hero-demo-cap{margin:10px 0 0;font-size:12.5px;color:var(--faint)}
+.entry-card{display:block;text-decoration:none;color:inherit}
+.entry-card:hover{border-color:var(--line-hi);text-decoration:none}
+.entry-tag{font-size:11px;color:var(--faint);margin-bottom:8px;letter-spacing:.03em}
+.entry-title{font-size:16px;font-weight:600;margin-bottom:6px}
+.entry-desc{font-size:13px;color:var(--muted);margin:0}
 .scene-card{display:block;text-decoration:none;color:inherit}
 .scene-card:hover{border-color:var(--line-hi);text-decoration:none}
 .scene-card-title{font-size:15px;font-weight:600;margin-bottom:6px}

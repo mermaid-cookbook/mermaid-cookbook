@@ -1,0 +1,275 @@
+{
+  "_note": "多角度可视化 —— 同一个需求,不同引擎各画一遍。mermaid 那一列是结构图,draw 那一列是它自己的图种,echarts 那一列是 ECharts 覆盖层。三列并排看,才看得出「同一个需求不止一张图」。",
+  "views": [
+    {
+      "id": "repo-activity",
+      "title": { "en": "How active is this repository?", "zh": "这个仓库有多活跃?" },
+      "requirement": {
+        "en": "Show the rhythm of work over a year — when people commit, how the stars grew, who contributed.",
+        "zh": "把一年的工作节奏画出来 —— 什么时候有人在提交、star 怎么涨的、谁在贡献。"
+      },
+      "angles": [
+        {
+          "id": "rhythm",
+          "angle": { "en": "The rhythm of commits", "zh": "提交的节奏" },
+          "engine": "mermaid",
+          "src": "timeline\n  title A year of work\n  2026-01 : Schema freeze : v1.0\n  2026-03 : Payments rewrite\n  2026-06 : iOS app\n  2026-09 : Public beta\n  2026-12 : v2.0",
+          "why": {
+            "en": "Structure over time: what happened when. Timeline is the right type when the question is about moments, not magnitudes.",
+            "zh": "时间上的结构:什么时候发生了什么。问的是「时刻」而不是「多少」时,时间线是对的图种。"
+          }
+        },
+        {
+          "id": "contribution-calendar",
+          "angle": { "en": "Every active day", "zh": "每个有提交的日子" },
+          "engine": "draw",
+          "url": "/draw?type=calendar&layout=year&start=2026-01-01&ev=2026-01-08;work;Commit&ev=2026-01-22;work;Commit&ev=2026-02-14;work;Commit&ev=2026-03-03;review;Review&ev=2026-03-19;work;Commit&ev=2026-05-07;release;v1.2&ev=2026-07-11;work;Commit&ev=2026-09-02;work;Commit&ev=2026-11-25;release;v2.0&title=A%20year%20of%20commits",
+          "why": {
+            "en": "Mermaid has no calendar type. A year grid puts every active day in the same frame — the shape of the year becomes visible.",
+            "zh": "mermaid 没有日历这种图。一张年历把每个有动静的日子放进同一个框里 —— 一年的形状就出来了。"
+          }
+        },
+        {
+          "id": "star-history",
+          "angle": { "en": "How the stars grew", "zh": "star 怎么涨的" },
+          "engine": "echarts",
+          "url": "/draw/echarts?d=%7B%22title%22%3A%7B%22text%22%3A%22Stars%22%7D%2C%22tooltip%22%3A%7B%7D%2C%22xAxis%22%3A%7B%22type%22%3A%22category%22%2C%22data%22%3A%5B%22Jan%22%2C%22Mar%22%2C%22May%22%2C%22Jul%22%2C%22Sep%22%2C%22Nov%22%5D%7D%2C%22yAxis%22%3A%7B%22type%22%3A%22value%22%7D%2C%22series%22%3A%5B%7B%22type%22%3A%22line%22%2C%22smooth%22%3Atrue%2C%22data%22%3A%5B120%2C340%2C780%2C1450%2C2600%2C4300%5D%7D%5D%7D",
+          "why": {
+            "en": "A number that moves is a chart, not a diagram. ECharts via draw gives it an axis, a scale and a tooltip.",
+            "zh": "会动的数字是图表,不是示意图。经 draw 的 ECharts 覆盖层有轴、有刻度、有 tooltip。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "release-cadence",
+      "title": { "en": "When do we ship?", "zh": "我们什么时候发版?" },
+      "requirement": {
+        "en": "A release plan with dependencies, and the history of what actually shipped.",
+        "zh": "带依赖的发版计划,以及实际发出去的历史。"
+      },
+      "angles": [
+        {
+          "id": "plan",
+          "angle": { "en": "The plan and its dependencies", "zh": "计划与依赖" },
+          "engine": "mermaid",
+          "src": "gantt\n  title Release 2.4\n  dateFormat YYYY-MM-DD\n  section Design\n  Spec approved        :done, spec, 2026-01-06, 2026-01-17\n  Visual design        :active, design, 2026-01-20, 2026-02-14\n  section Build\n  API implementation   :api, after design, 20d\n  UI implementation   :ui, after design, 15d\n  section Release\n  Beta                 :beta, after api, 10d\n  Public launch       :milestone, launch, after beta, 0d",
+          "why": {
+            "en": "Gantt is the plan: it shows what blocks what, and the shape of the plan is the argument.",
+            "zh": "甘特图是计划:它显示谁卡着谁,而计划本身的形状就是论据。"
+          }
+        },
+        {
+          "id": "shipped",
+          "angle": { "en": "What actually shipped, by month", "zh": "实际发了什么,按月" },
+          "engine": "draw",
+          "url": "/draw?type=bar&labels=Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec&values=2,1,3,1,2,4,2,1,3,2,4,3&title=Releases%20per%20month&unit=releases",
+          "why": {
+            "en": "The plan says what should happen; the bars say what did. Keeping both in the same document is the point.",
+            "zh": "计划说该发生什么,柱子说实际发生了什么。把两张放同一份文档里才是重点。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "code-mix",
+      "title": { "en": "What is this codebase made of?", "zh": "这个代码库是什么做的?" },
+      "requirement": {
+        "en": "The language mix, and how it has shifted over the last few years.",
+        "zh": "语言构成,以及这几年是怎么变的。"
+      },
+      "angles": [
+        {
+          "id": "mix-pie",
+          "angle": { "en": "Share by language", "zh": "各语言占比" },
+          "engine": "mermaid",
+          "src": "pie title Lines of code by language\n  \"TypeScript\" : 48210\n  \"Go\" : 23120\n  \"Shell\" : 6180\n  \"SQL\" : 3940\n  \"Other\" : 2110",
+          "why": {
+            "en": "The simplest question gets the simplest chart. A pie with five slices answers it in one glance.",
+            "zh": "最简单的问题配最简单的图。五块的饼图一眼就答完了。"
+          }
+        },
+        {
+          "id": "mix-hbar",
+          "angle": { "en": "Same data, ranked", "zh": "同样的数据,排个序" },
+          "engine": "draw",
+          "url": "/draw?type=hbar&labels=TypeScript,Go,Shell,SQL,Other&values=48210,23120,6180,3940,2110&title=Lines%20of%20code&unit=lines",
+          "why": {
+            "en": "Same numbers, but the ranking is the message. Draw's bar family adds the unit and the value labels.",
+            "zh": "同样的数字,但排序才是信息。draw 的条形家族多了单位与数值标注。"
+          }
+        },
+        {
+          "id": "mix-shift",
+          "angle": { "en": "The shift over three years", "zh": "三年的变化" },
+          "engine": "echarts",
+          "url": "/draw/echarts?d=%7B%22title%22%3A%7B%22text%22%3A%22TypeScript%20share%22%7D%2C%22tooltip%22%3A%7B%7D%2C%22legend%22%3A%7B%22data%22%3A%5B%22TypeScript%22%2C%22Go%22%2C%22Other%22%5D%7D%2C%22xAxis%22%3A%7B%22type%22%3A%22category%22%2C%22data%22%3A%5B%222023%22%2C%222024%22%2C%222025%22%2C%222026%22%5D%7D%2C%22yAxis%22%3A%7B%22type%22%3A%22value%22%2C%22max%22%3A100%7D%2C%22series%22%3A%5B%7B%22name%22%3A%22TypeScript%22%2C%22type%22%3A%22bar%22%2C%22stack%22%3A%22total%22%2C%22data%22%3A%5B18%2C34%2C52%2C63%5D%7D%2C%7B%22name%22%3A%22Go%22%2C%22type%22%3A%22bar%22%2C%22stack%22%3A%22total%22%2C%22data%22%3A%5B40%2C38%2C30%2C22%5D%7D%2C%7B%22name%22%3A%22Other%22%2C%22type%22%3A%22bar%22%2C%22stack%22%3A%22total%22%2C%22data%22%3A%5B42%2C28%2C18%2C15%5D%7D%5D%7D",
+          "why": {
+            "en": "A single pie cannot show a trend. The stacked bars can — and they are still one URL you can embed.",
+            "zh": "一张饼图看不出趋势。堆叠柱能 —— 而且它仍然是一个能内嵌的 URL。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "request-latency",
+      "title": { "en": "Where does the time go?", "zh": "时间花在哪了?" },
+      "requirement": {
+        "en": "Break a slow request down into its stages and show what each one costs.",
+        "zh": "把一次慢请求拆成若干段,看每一段花了多少。"
+      },
+      "angles": [
+        {
+          "id": "stages",
+          "angle": { "en": "The stages, in order", "zh": "各段,按顺序" },
+          "engine": "mermaid",
+          "src": "sequenceDiagram\n  participant C as Client\n  participant G as Gateway\n  participant S as Service\n  participant D as Database\n  C->>G: GET /orders\n  G->>S: forward\n  S->>D: SELECT\n  D-->>S: rows\n  S-->>G: JSON\n  G-->>C: 200",
+          "why": {
+            "en": "Sequence is the only one of these that shows who is waiting for whom — the thing a latency budget is actually about.",
+            "zh": "这几张里只有时序图能看出「谁在等谁」—— 而延迟预算说的正是这件事。"
+          }
+        },
+        {
+          "id": "budget",
+          "angle": { "en": "The cost of each stage", "zh": "每一段的代价" },
+          "engine": "draw",
+          "url": "/draw?type=hbar&labels=Network,Gateway,App,Database,Serialise&values=18,4,42,138,6&title=p99%20latency%20budget&unit=ms",
+          "why": {
+            "en": "The diagram says where the stages are; the bars say which one hurts. You need both to argue for a fix.",
+            "zh": "图说清有哪几段,柱说清哪段要命。要推动一次优化,两张都要。"
+          }
+        },
+        {
+          "id": "over-time",
+          "angle": { "en": "How that budget changed", "zh": "这个预算怎么变的" },
+          "engine": "echarts",
+          "url": "/draw/echarts?d=%7B%22title%22%3A%7B%22text%22%3A%22p99%20by%20stage%22%7D%2C%22tooltip%22%3A%7B%7D%2C%22legend%22%3A%7B%22data%22%3A%5B%22Network%22%2C%22Gateway%22%2C%22App%22%2C%22Database%22%5D%7D%2C%22xAxis%22%3A%7B%22type%22%3A%22category%22%2C%22data%22%3A%5B%22W1%22%2C%22W2%22%2C%22W3%22%2C%22W4%22%2C%22W5%22%2C%22W6%22%5D%7D%2C%22yAxis%22%3A%7B%22type%22%3A%22value%22%2C%22name%22%3A%22ms%22%7D%2C%22series%22%3A%5B%7B%22name%22%3A%22Network%22%2C%22type%22%3A%22line%22%2C%22data%22%3A%5B22%2C20%2C19%2C21%2C18%2C19%5D%7D%2C%7B%22name%22%3A%22Gateway%22%2C%22type%22%3A%22line%22%2C%22data%22%3A%5B4%2C4%2C5%2C4%2C4%5D%7D%2C%7B%22name%22%3A%22App%22%2C%22type%22%3A%22line%22%2C%22data%22%3A%5B38%2C40%2C41%2C43%2C42%5D%7D%2C%7B%22name%22%3A%22Database%22%2C%22type%22%3A%22line%22%2C%22data%22%3A%5B96%2C104%2C118%2C131%2C138%5D%7D%5D%7D",
+          "why": {
+            "en": "Now you can see the stage that is drifting — the chart turns a static complaint into a trend.",
+            "zh": "这下能看出哪一段在漂 —— 图表把一句静态的抱怨变成了趋势。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "module-dependencies",
+      "title": { "en": "What depends on what?", "zh": "谁依赖谁?" },
+      "requirement": {
+        "en": "The dependency graph of a codebase, and the parts of it that are tangled.",
+        "zh": "一个代码库的依赖图,以及其中纠缠在一起的部分。"
+      },
+      "angles": [
+        {
+          "id": "graph",
+          "angle": { "en": "The graph as written", "zh": "写出来的依赖图" },
+          "engine": "mermaid",
+          "src": "flowchart LR\n  core[core] --> parser[parser]\n  core --> http[http]\n  parser --> lexer[lexer]\n  http --> auth[auth]\n  http --> db[db]\n  auth --> db\n  db --> pool[pool]\n  lexer --> pool",
+          "why": {
+            "en": "The graph is the answer, and mermaid is the shortest way to write it down.",
+            "zh": "依赖关系就是答案,而 mermaid 是把它写下来最短的路。"
+          }
+        },
+        {
+          "id": "clustered",
+          "angle": { "en": "The same graph, grouped", "zh": "同一张图,分组" },
+          "engine": "draw",
+          "url": "/draw/arch2?n=cli;fe;CLI;r0c0&n=core;be;core;r1c0&n=parser;be;parser;r2c0&n=lexer;be;lexer;r3c0&n=http;be;http;r1c1&n=auth;sec;auth;r2c1&n=db;db;db;r2c2&n=pool;db;pool;r3c2&e=cli;core&e=core;parser&e=core;http&e=parser;lexer&e=http;auth&e=http;db&e=auth;db&e=db;pool&e=lexer;pool&b=Edge;cli%20http%20auth&b=Core;core%20parser%20lexer%20db%20pool&title=Module%20dependencies",
+          "why": {
+            "en": "The same edges, but drawn as clusters with routed edges. In a dense graph the lines stop crossing — and the tangling becomes the thing you can point at.",
+            "zh": "同样的边,但画成簇、连线自己绕开。图一密,交叉就没了 —— 纠缠反而变成了能指着说的东西。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "incident-postmortem",
+      "title": { "en": "What happened during the incident?", "zh": "事故期间发生了什么?" },
+      "requirement": {
+        "en": "A timeline of the incident, plus the numbers that show how bad it was.",
+        "zh": "事故的时间线,加上显示有多糟的那几个数。"
+      },
+      "angles": [
+        {
+          "id": "timeline",
+          "angle": { "en": "The sequence of events", "zh": "事件的顺序" },
+          "engine": "mermaid",
+          "src": "timeline\n  title Checkout latency incident\n  0912 : Deploy of pricing service v2.4\n  0931 : p99 latency alert fires\n  0938 : On-call acknowledges\n  0952 : Bad config found\n  1004 : Rollback complete\n  1015 : Latency back to normal\n  1400 : Incident closed",
+          "why": {
+            "en": "Every postmortem is a timeline. The type matches the question exactly.",
+            "zh": "每份复盘都是一条时间线。图种和问题是对上的。"
+          }
+        },
+        {
+          "id": "impact",
+          "angle": { "en": "How bad it was, per 10 minutes", "zh": "每 10 分钟有多糟" },
+          "engine": "echarts",
+          "url": "/draw/echarts?d=%7B%22title%22%3A%7B%22text%22%3A%22p99%20latency%22%7D%2C%22tooltip%22%3A%7B%7D%2C%22xAxis%22%3A%7B%22type%22%3A%22category%22%2C%22data%22%3A%5B%2209%3A10%22%2C%2209%3A20%22%2C%2209%3A30%22%2C%2209%3A40%22%2C%2209%3A50%22%2C%2210%3A00%22%2C%2210%3A10%22%5D%7D%2C%22yAxis%22%3A%7B%22type%22%3A%22value%22%2C%22name%22%3A%22ms%22%7D%2C%22series%22%3A%5B%7B%22type%22%3A%22line%22%2C%22areaStyle%22%3A%7B%7D%2C%22data%22%3A%5B120%2C210%2C480%2C880%2C940%2C420%2C180%5D%7D%5D%7D",
+          "why": {
+            "en": "The timeline says when; the curve says how bad. A postmortem needs both.",
+            "zh": "时间线说「什么时候」,曲线说「有多糟」。复盘两样都要。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "issue-triage",
+      "title": { "en": "What is piling up?", "zh": "什么在堆积?" },
+      "requirement": {
+        "en": "The open backlog, split by kind, and how it is split between new and old.",
+        "zh": "未处理的积压,按类型分,以及新老问题各占多少。"
+      },
+      "angles": [
+        {
+          "id": "split",
+          "angle": { "en": "The split by kind", "zh": "按类型分" },
+          "engine": "mermaid",
+          "src": "pie title Open issues\n  \"Bug\" : 148\n  \"Feature\" : 62\n  \"Docs\" : 27\n  \"Question\" : 91",
+          "why": {
+            "en": "One pie, one question: what kind of work is waiting.",
+            "zh": "一张饼图,一个问题:等着的是哪类活。"
+          }
+        },
+        {
+          "id": "new-vs-old",
+          "angle": { "en": "New against old", "zh": "新的对老的" },
+          "engine": "draw",
+          "url": "/draw?type=butterfly&labels=Bug,Feature,Docs,Question&left=New:104,38,12,55&right=Stale:44,24,15,36&title=Open%20issues%3A%20new%20vs%20stale",
+          "why": {
+            "en": "Mermaid has no butterfly. Two wings make the split readable — and 'stale' is the number that actually matters.",
+            "zh": "mermaid 没有双翼图。两只翅膀把对比摊开 —— 而「陈旧」那一列才是真正要紧的数。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "coverage",
+      "title": { "en": "Is the test suite doing its job?", "zh": "测试套件在干活吗?" },
+      "requirement": {
+        "en": "Coverage per module, and which modules are both important and badly covered.",
+        "zh": "每个模块的覆盖率,以及哪些模块既重要又覆盖得差。"
+      },
+      "angles": [
+        {
+          "id": "quadrant",
+          "angle": { "en": "Important against badly covered", "zh": "重要的对覆盖差的" },
+          "engine": "mermaid",
+          "src": "quadrantChart\n    title Where to write tests next\n    x-axis Low importance --> High importance\n    y-axis Well covered --> Badly covered\n    quadrant-1 Write tests here\n    quadrant-2 Fine\n    quadrant-3 Ignore\n    quadrant-4 Watch it\n    Payments: [0.85, 0.78]\n    Auth: [0.90, 0.35]\n    Docs: [0.20, 0.60]\n    CLI: [0.35, 0.25]",
+          "why": {
+            "en": "Two axes turn a list into a decision. The quadrant labels are the argument you are making.",
+            "zh": "两根轴把一张清单变成一个决定。象限里那几句话就是你的论点。"
+          }
+        },
+        {
+          "id": "bars",
+          "angle": { "en": "Coverage per module", "zh": "每个模块的覆盖率" },
+          "engine": "draw",
+          "url": "/draw?type=bar&labels=Payments,Auth,API,Web,CLI,Docs&series=Coverage:42,88,79,71,95,12&target=80&title=Test%20coverage%20by%20module&unit=%25",
+          "why": {
+            "en": "The same modules, with a target line. The quadrant said where to look; this says by how much.",
+            "zh": "同样的模块,加一条目标线。象限说了去看哪儿,这张说了差多少。"
+          }
+        }
+      ]
+    }
+  ]
+}

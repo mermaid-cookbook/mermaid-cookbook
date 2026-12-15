@@ -12,6 +12,7 @@ const read = (name) => JSON.parse(readFileSync(join(root, 'data', name), 'utf8')
 const examples = read('examples.json');
 const diagrams = read('diagrams.json');
 const contrasts = read('contrasts.json');
+const views = read('views.json').views;
 const offline = process.argv.includes('--offline');
 
 // ── DOM ─────────────────────────────────────────────────────────────────────
@@ -65,6 +66,18 @@ for (const ex of examples) {
   }
 }
 
+for (const v of views) {
+  for (const a of v.angles) {
+    if (a.engine !== 'mermaid' || !a.src) continue;
+    try {
+      await mermaid.parse(a.src);
+    } catch (e) {
+      console.log(`✗ 多角度 ${v.id}/${a.id}: ${String(e?.message ?? e).split('\n')[0]}`);
+      bad++;
+    }
+  }
+}
+
 const covered = new Set(examples.map((e) => e.diagram));
 const missing = diagrams.filter((d) => !covered.has(d.id)).map((d) => d.id);
 console.log(`样例 ${examples.length} 个,解析失败 ${bad} 个,图种覆盖 ${covered.size}/${diagrams.length}`);
@@ -78,6 +91,11 @@ if (!offline) {
     const d = diagrams.find((x) => x.id === ex.diagram);
     if (d?.draw?.via !== 'source') continue;
     links.push({ what: `样例 ${ex.id}`, url: `https://x-cmd.com/draw/mermaid?m=${encodeURIComponent(ex.src)}` });
+  }
+  for (const v of views) {
+    for (const a of v.angles) {
+      if (a.url) links.push({ what: `多角度 ${v.id}/${a.id}`, url: `https://x-cmd.com${a.url}` });
+    }
   }
   let idx = 0;
   let dead = 0;

@@ -30,7 +30,7 @@ export function icon(name: string, size = 16): string {
     `stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
 }
 
-export type NavKey = 'home' | 'gallery' | 'editor' | 'docs' | 'contrast';
+export type NavKey = 'home' | 'gallery' | 'editor' | 'docs' | 'contrast' | 'views';
 
 /** 顶栏。文案按当前语言给;语言切换是一个链接。 */
 export function siteHeader(active: NavKey, lang: Lang, path: string): string {
@@ -48,6 +48,7 @@ export function siteHeader(active: NavKey, lang: Lang, path: string): string {
   </div>
   <nav class="nav-links" aria-label="Navigation">
     <a href="/gallery"${cur('gallery')}>${t('Gallery', '案例库')}</a>
+    <a href="/views"${cur('views')}>${t('Views', '多角度')}</a>
     <a href="/gallery/contrast"${cur('contrast')}>${t('Deep cases', '深度场景')}</a>
     <a href="/docs"${cur('docs')}>${t('Docs', '文档')}</a>
     <a href="/editor"${cur('editor')}>${t('Editor', '编辑器')}</a>

@@ -25,6 +25,10 @@ const PAGES = [
   { name: 'docs-en', path: '/docs', waitFor: '.doc-table' },
   { name: 'editor-en', path: '/editor', waitFor: '#ed-mermaid svg' },
   { name: 'editor-zh', path: '/zh/editor', waitFor: '#ed-mermaid svg' },
+  { name: 'views-en', path: '/views', waitFor: '.view-fig .ex-diagram svg' },
+  { name: 'views-zh', path: '/zh/views', waitFor: '.view-fig .ex-diagram svg' },
+  { name: 'ssr-en', path: '/ssr', waitFor: '.ssr-fig img' },
+  { name: 'echarts-en', path: '/echarts', waitFor: '.ssr-fig img' },
 ];
 
 const browser = await puppeteer.launch({
