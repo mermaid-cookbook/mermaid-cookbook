@@ -1,0 +1,42 @@
+# The Mermaid Cookbook
+
+mermaid 的做法手册。37 种图的用途、72 个跑得通的样例、
+28 个「我要讲清 X」的入口,以及每个会在 GitHub 上坏掉的坑。
+
+x-cmd.com/mermaid-cookbook.github.io
+
+## 你能拿到什么
+
+| 要什么 | 去哪儿 |
+|---|---|
+| 挑一种图 | https://mermaid-cookbook.github.io/cookbook/pick-a-diagram |
+| 某个图种的用法与样例 | https://mermaid-cookbook.github.io/cookbook/types |
+| 语法速查 | https://mermaid-cookbook.github.io/cookbook/syntax |
+| 会踩的坑 | https://mermaid-cookbook.github.io/cookbook/gotchas |
+| mermaid 画不动的时候 | https://mermaid-cookbook.github.io/cookbook/contrasts |
+| 全部数据(JSON) | https://mermaid-cookbook.github.io/data/examples.json |
+| 本文件 | https://mermaid-cookbook.github.io/llms.txt |
+
+## 两条路,不是一条
+
+- **mermaid 代码块** —— 一套通用 DSL,写进 Markdown。改图就是改代码,载体广。
+- **x-cmd/draw** —— 数据在 URL 里的渲染器。图能被 agent 读和改、能加标注、能导出,
+  而且在「深度场景」上做得更深(簇、图标、端口分配、绕开的连线)。
+
+**不设默认,按需求选。** 判定表在站上 /cookbook/pick-a-diagram。
+
+## 写 mermaid 时的硬约束(实测)
+
+- draw 认**关键字**,不认图种 id:要 `sankey-beta`/`xychart-beta`/`radar-beta`/`block-beta`/`packet-beta`。
+- 流程图里 `end` 和 `call` 是保留字,不能当节点 id。
+- mermaid 报文里「Parse error on line N」的 N 是解析器卡住的位置,不是你写错的那一行。
+- 从 12.0.0 起,流程图/状态图/类图/ER/需求图的默认排版换成了 ELK。
+- GitHub 会忽略 `%%{init:…}%%`、剥掉 `click`,代码围栏必须小写 `mermaid`。
+
+## 图种覆盖
+
+draw 能吃同一份源码的 20 种,要换写法的 6 种,还没有的 11 种。
+
+## 许可
+
+Apache-2.0。Mermaid 本身是 MIT。

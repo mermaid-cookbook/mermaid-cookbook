@@ -1,0 +1,659 @@
+{
+  "counts": {
+    "total": 37,
+    "source": 20,
+    "manual": 6,
+    "none": 11,
+    "deeper": 9
+  },
+  "rows": [
+    {
+      "diagram": "flowchart-v2",
+      "title": {
+        "en": "Flowchart",
+        "zh": "流程图"
+      },
+      "keywords": [
+        "graph",
+        "flowchart"
+      ],
+      "via": "source",
+      "depth": "deeper",
+      "endpoint": "/draw/mermaid",
+      "note": {
+        "en": "Same source, different engine: draw places clusters by hand-tuned rules, gives each edge its own port so two lines don't merge into one, routes orthogonally around crossings, and keeps the source in the URL.",
+        "zh": "同一份源码,不同的引擎:draw 按簇摆位、给每条边分配自己的端口让两根线不并成一根、正交绕开交叉,并且源码就写在 URL 里。"
+      }
+    },
+    {
+      "diagram": "flowchart-elk",
+      "title": {
+        "en": "Flowchart (ELK layout)",
+        "zh": "流程图(ELK 布局)"
+      },
+      "keywords": [
+        "flowchart-elk"
+      ],
+      "via": "none",
+      "depth": "none",
+      "endpoint": "/draw/mermaid",
+      "note": {
+        "en": "draw has no ELK. It has its own cluster-aware placement, which solves a different problem: not dense graphs, but grouped ones.",
+        "zh": "draw 没有 ELK。它有自己的簇感知摆位,解决的是另一个问题:不是图密,而是图分了几组。"
+      }
+    },
+    {
+      "diagram": "sequence",
+      "title": {
+        "en": "Sequence diagram",
+        "zh": "时序图"
+      },
+      "keywords": [
+        "sequenceDiagram"
+      ],
+      "via": "source",
+      "depth": "same",
+      "endpoint": "/draw/mermaid",
+      "note": {
+        "en": "Same source, but be honest about the trade: draw drops what it cannot draw faithfully (Note, activate, autonumber, link) rather than fake it. What you gain is branch boxes, a URL, and PNG.",
+        "zh": "同一份源码,但代价要说清楚:draw 会丢掉它画不准的部分(Note、activate、autonumber、link),而不是画个不像的。换来的是分支框、一个 URL,和 PNG。"
+      }
+    },
+    {
+      "diagram": "stateDiagram",
+      "title": {
+        "en": "State diagram",
+        "zh": "状态图"
+      },
+      "keywords": [
+        "stateDiagram",
+        "stateDiagram-v2"
+      ],
+      "via": "source",
+      "depth": "same",
+      "endpoint": "/draw/mermaid",
+      "note": {
+        "en": "Same source. draw keeps composite states and turns <<fork>>/<<join>> into plain decisions — a fair trade for a URL you can put in a ticket.",
+        "zh": "同一份源码。draw 保留组合态,把 <<fork>>/<<join>> 当普通判定 —— 换来的是一个能贴进工单的 URL。"
+      }
+    },
+    {
+      "diagram": "c4",
+      "title": {
+        "en": "C4 diagram",
+        "zh": "C4 图"
+      },
+      "keywords": [
+        "C4Context",
+        "C4Container",
+        "C4Component",
+        "C4Dynamic",
+        "C4Deployment"
+      ],
+      "via": "source",
+      "depth": "same",
+      "endpoint": "/draw/mermaid",
+      "note": {
+        "en": "Same source. draw has its own C4 endpoint with n=/e=/b= — group the boxes, and the source lands in a URL.",
+        "zh": "同一份源码。draw 另有自己的 C4 端点(n=/e=/b=)—— 盒子可以分组,源码落在 URL 里。"
+      }
+    },
+    {
+      "diagram": "architecture",
+      "title": {
+        "en": "Architecture diagram (beta)",
+        "zh": "架构图(beta)"
+      },
+      "keywords": [
+        "architecture",
+        "architecture-beta"
+      ],
+      "via": "manual",
+      "depth": "deeper",
+      "endpoint": "/draw/arch2",
+      "note": {
+        "en": "draw does not read mermaid architecture source. Describe the same system with n=/e=/b= and get clusters, real cloud icons, and edges that route around each other.",
+        "zh": "draw 不读 mermaid 的 architecture 源码 —— 同一个系统要用 n=/e=/b= 描述,换来的是分组、真的云厂商图标,以及互相绕开的连线。"
+      }
+    },
+    {
+      "diagram": "block",
+      "title": {
+        "en": "Block diagram",
+        "zh": "块图"
+      },
+      "keywords": [
+        "block",
+        "block-beta"
+      ],
+      "via": "source",
+      "depth": "same",
+      "endpoint": "/draw/mermaid",
+      "note": {
+        "en": "Same source (note the -beta spelling — draw matches the keyword, not the diagram id). One caveat found while writing the examples: draw's block translator does not read mermaid's nested block form (block:ID … end), and it expects every block to be declared exactly once, with the arrows inline.",
+        "zh": "同一份源码(注意 -beta 的写法 —— draw 认的是关键字,不是图种 id)。写例子时发现一处限制:draw 的方块图翻译器不吃 mermaid 的嵌套块写法(block:ID … end),而且要求每个格子只声明一次、箭头写在同一行。"
+      }
+    },
+    {
+      "diagram": "packet",
+      "title": {
+        "en": "Packet diagram",
+        "zh": "数据包图"
+      },
+      "keywords": [
+        "packet",
+        "packet-beta"
+      ],
+      "via": "source",
+      "depth": "same",
+      "endpoint": "/draw/mermaid",
+      "note": {
+        "en": "Same source, URL-carried.",
+        "zh": "同一份源码,装在 URL 里。"
+      }
+    },
+    {
+      "diagram": "usecase",
+      "title": {
+        "en": "Use case diagram",
+        "zh": "用例图"
+      },
+      "keywords": [
+        "usecase",
+        "usecase-beta"
+      ],
+      "via": "manual",
+      "depth": "deeper",
+      "endpoint": "/draw/uc",
+      "note": {
+        "en": "draw has a native use-case engine: system boundary, actor placement, and case clustering — written with n=/e=, not mermaid source.",
+        "zh": "draw 有原生的用例引擎:系统边界、参与者摆位、用例成组 —— 用 n=/e= 写,不是 mermaid 源码。"
+      }
+    },
+    {
+      "diagram": "swimlane",
+      "title": {
+        "en": "Swimlane diagram",
+        "zh": "泳道图"
+      },
+      "keywords": [
+        "swimlane",
+        "swimlane-beta"
+      ],
+      "via": "manual",
+      "depth": "deeper",
+      "endpoint": "/draw/arch2",
+      "note": {
+        "en": "draw does not read mermaid swimlane source. Describe the same lanes as clusters with n=/e=/b=, and the routing engine keeps a line inside its lane instead of crossing the whole diagram.",
+        "zh": "draw 不读 mermaid 的 swimlane 源码。同样的泳道用 n=/e=/b= 的簇来描述,布线引擎会让线尽量待在自己那条道里,而不是横穿整张图。"
+      }
+    },
+    {
+      "diagram": "agentflow",
+      "title": {
+        "en": "Agent flow",
+        "zh": "Agent 流程"
+      },
+      "keywords": [
+        "agentflow",
+        "agentflow-beta"
+      ],
+      "via": "manual",
+      "depth": "deeper",
+      "endpoint": "/draw/arch2",
+      "note": {
+        "en": "draw has no agent-flow grammar. The same hand-offs become clusters, and cluster routing draws them cleanly.",
+        "zh": "draw 没有 agent-flow 这套语法。同样的交接写成簇,簇布线能把它们画清楚。"
+      }
+    },
+    {
+      "diagram": "eventmodeling",
+      "title": {
+        "en": "Event modeling",
+        "zh": "事件建模"
+      },
+      "keywords": [
+        "eventmodeling",
+        "eventmodeling-beta"
+      ],
+      "via": "manual",
+      "depth": "deeper",
+      "endpoint": "/draw/arch2",
+      "note": {
+        "en": "draw has no event-modeling grammar. The same lanes become clusters — a manual translation, not a syntax the two share.",
+        "zh": "draw 没有 event-modeling 语法。同样的泳道写成簇 —— 是手工翻译,不是两边共用的语法。"
+      }
+    },
+    {
+      "diagram": "kanban",
+      "title": {
+        "en": "Kanban diagram",
+        "zh": "看板图"
+      },
+      "keywords": [
+        "kanban"
+      ],
+      "via": "source",
+      "depth": "same",
+      "endpoint": "/draw/mermaid",
+      "note": {
+        "en": "Same board; draw adds the URL-carried, embeddable form.",
+        "zh": "同一块看板;draw 多的是「装在 URL 里、可内嵌」这个形态。"
+      }
+    },
+    {
+      "diagram": "gantt",
+      "title": {
+        "en": "Gantt chart",
+        "zh": "甘特图"
+      },
+      "keywords": [
+        "gantt"
+      ],
+      "via": "source",
+      "depth": "same",
+      "endpoint": "/draw/mermaid",
+      "note": {
+        "en": "Same source; draw renders a gantt as a URL, so a plan can be embedded in a README and kept current by changing the URL.",
+        "zh": "同一份源码;draw 把甘特图渲染成一个 URL —— 计划可以直接内嵌进 README,改参数就能更新。"
+      }
+    },
+    {
+      "diagram": "timeline",
+      "title": {
+        "en": "Timeline",
+        "zh": "时间线"
+      },
+      "keywords": [
+        "timeline"
+      ],
+      "via": "source",
+      "depth": "same",
+      "endpoint": "/draw/mermaid",
+      "note": {
+        "en": "Same axis; draw adds URL sharing and PNG for slides.",
+        "zh": "同一条轴;draw 多了 URL 分享和给幻灯片用的 PNG。"
+      }
+    },
+    {
+      "diagram": "journey",
+      "title": {
+        "en": "User journey",
+        "zh": "用户旅程"
+      },
+      "keywords": [
+        "journey"
+      ],
+      "via": "source",
+      "depth": "same",
+      "endpoint": "/draw/mermaid",
+      "note": {
+        "en": "Same chart; draw adds URL sharing.",
+        "zh": "同一张图;draw 多了 URL 分享。"
+      }
+    },
+    {
+      "diagram": "pie",
+      "title": {
+        "en": "Pie chart",
+        "zh": "饼图"
+      },
+      "keywords": [
+        "pie"
+      ],
+      "via": "source",
+      "depth": "same",
+      "endpoint": "/draw/mermaid",
+      "note": {
+        "en": "Same pie; draw folds anything past eight slices into \"Other\", and keeps the numbers in the URL so they can be edited later.",
+        "zh": "同一个饼;draw 超过八类会并进「其他」,而且数字留在 URL 里,回头能改。"
+      }
+    },
+    {
+      "diagram": "xychart",
+      "title": {
+        "en": "XY chart",
+        "zh": "XY 图"
+      },
+      "keywords": [
+        "xychart",
+        "xychart-beta"
+      ],
+      "via": "source",
+      "depth": "same",
+      "endpoint": "/draw/mermaid",
+      "note": {
+        "en": "Same source (use the -beta spelling — draw matches the keyword). draw maps it to its bar/line family, which adds axis labels, units and value readouts.",
+        "zh": "同一份源码(用 -beta 的写法 —— draw 认的是关键字)。draw 把它落到自己的柱/线家族里,于是多了轴标签、单位与数值读数。"
+      }
+    },
+    {
+      "diagram": "radar",
+      "title": {
+        "en": "Radar chart",
+        "zh": "雷达图"
+      },
+      "keywords": [
+        "radar-beta"
+      ],
+      "via": "source",
+      "depth": "same",
+      "endpoint": "/draw/mermaid",
+      "note": {
+        "en": "Same polygon; draw adds multi-series overlays and value labels. Its mermaid translator keeps only the first curve, so a two-team radar shows one team on both sides.",
+        "zh": "同样的多边形;draw 能叠多条系列并标出数值。但它的 mermaid 翻译只留第一条 curve —— 两个团队的雷达图在 draw 那边只剩一个。"
+      }
+    },
+    {
+      "diagram": "quadrantChart",
+      "title": {
+        "en": "Quadrant chart",
+        "zh": "四象限图"
+      },
+      "keywords": [
+        "quadrantChart"
+      ],
+      "via": "source",
+      "depth": "same",
+      "endpoint": "/draw/mermaid",
+      "note": {
+        "en": "Same quadrants; draw lets you colour points and label each one.",
+        "zh": "同样的象限;draw 能给每个点配色和加标签。"
+      }
+    },
+    {
+      "diagram": "treemap",
+      "title": {
+        "en": "Treemap",
+        "zh": "矩形树图"
+      },
+      "keywords": [
+        "treemap",
+        "treemap-beta"
+      ],
+      "via": "none",
+      "depth": "none",
+      "endpoint": "/draw/echarts",
+      "note": {
+        "en": "draw has no treemap diagram and does not read mermaid treemap source. You can still get a treemap out of draw via the ECharts overlay — but that means writing an ECharts option, not mermaid.",
+        "zh": "draw 没有 treemap 图种,也不读 mermaid 的 treemap 源码。要在 draw 里画 treemap,只能走 ECharts 覆盖层 —— 那要写 ECharts option,不是 mermaid。"
+      }
+    },
+    {
+      "diagram": "venn",
+      "title": {
+        "en": "Venn diagram",
+        "zh": "韦恩图"
+      },
+      "keywords": [
+        "venn-beta"
+      ],
+      "via": "none",
+      "depth": "none",
+      "endpoint": "/draw/mermaid",
+      "note": {
+        "en": "draw has no Venn diagram yet — a real gap for anyone mapping overlapping scopes.",
+        "zh": "draw 还没有韦恩图 —— 对要画交叠范围的人来说,这是个真缺口。"
+      }
+    },
+    {
+      "diagram": "ishikawa",
+      "title": {
+        "en": "Fishbone diagram",
+        "zh": "鱼骨图"
+      },
+      "keywords": [
+        "ishikawa",
+        "ishikawa-beta"
+      ],
+      "via": "none",
+      "depth": "none",
+      "endpoint": "/draw/mermaid",
+      "note": {
+        "en": "draw has no fishbone renderer yet.",
+        "zh": "draw 还没有鱼骨图渲染器。"
+      }
+    },
+    {
+      "diagram": "er",
+      "title": {
+        "en": "ER diagram",
+        "zh": "ER 图"
+      },
+      "keywords": [
+        "erDiagram"
+      ],
+      "via": "source",
+      "depth": "deeper",
+      "endpoint": "/draw/mermaid",
+      "note": {
+        "en": "Same source. draw's ERD engine routes relationships by foreign key instead of guessing, and it no longer runs a line around the whole canvas to reach one table.",
+        "zh": "同一份源码。draw 的 ERD 引擎按外键关系布线,不再靠猜;也不会为了一张表绕整张画布一圈。"
+      }
+    },
+    {
+      "diagram": "classDiagram",
+      "title": {
+        "en": "Class diagram",
+        "zh": "类图"
+      },
+      "keywords": [
+        "classDiagram"
+      ],
+      "via": "source",
+      "depth": "same",
+      "endpoint": "/draw/mermaid",
+      "note": {
+        "en": "Same relations; draw separates members into compartments and avoids the edge collisions a dense class graph produces.",
+        "zh": "同样的关系;draw 把成员分区,并避开稠密类图常见的连线碰撞。"
+      }
+    },
+    {
+      "diagram": "requirement",
+      "title": {
+        "en": "Requirement diagram",
+        "zh": "需求图"
+      },
+      "keywords": [
+        "requirementDiagram"
+      ],
+      "via": "source",
+      "depth": "same",
+      "endpoint": "/draw/mermaid",
+      "note": {
+        "en": "Same relations; draw adds URL sharing.",
+        "zh": "同样的关系;draw 多了 URL 分享。"
+      }
+    },
+    {
+      "diagram": "sankey",
+      "title": {
+        "en": "Sankey diagram",
+        "zh": "桑基图"
+      },
+      "keywords": [
+        "sankey",
+        "sankey-beta"
+      ],
+      "via": "source",
+      "depth": "same",
+      "endpoint": "/draw/mermaid",
+      "note": {
+        "en": "Same ribbons (use the -beta spelling — draw matches the keyword). draw can annotate a flow to explain what it is.",
+        "zh": "同样的色带(用 -beta 的写法 —— draw 认的是关键字)。draw 能在某条流上加标注来解释它。"
+      }
+    },
+    {
+      "diagram": "gitGraph",
+      "title": {
+        "en": "Git graph",
+        "zh": "Git 分支图"
+      },
+      "keywords": [
+        "gitGraph"
+      ],
+      "via": "source",
+      "depth": "same",
+      "endpoint": "/draw/mermaid",
+      "note": {
+        "en": "Same branches; draw renders it as a URL you can drop into a contributing guide.",
+        "zh": "同样的分支;draw 渲染成一个 URL,可以直接放进贡献指南。"
+      }
+    },
+    {
+      "diagram": "info",
+      "title": {
+        "en": "Info diagram",
+        "zh": "信息图"
+      },
+      "keywords": [
+        "info"
+      ],
+      "via": "none",
+      "depth": "none",
+      "endpoint": "/draw/mermaid",
+      "note": {
+        "en": "draw has no info block; a legend is drawn with the annotation layer instead.",
+        "zh": "draw 没有信息块;图例是用标注层画的。"
+      }
+    },
+    {
+      "diagram": "treeView",
+      "title": {
+        "en": "Tree view",
+        "zh": "树视图"
+      },
+      "keywords": [
+        "treeView-beta"
+      ],
+      "via": "manual",
+      "depth": "deeper",
+      "endpoint": "/draw/mindmap",
+      "note": {
+        "en": "draw's mindmap engine draws a tree in several radial layouts, which covers most tree-view needs — but it takes its own syntax, not mermaid source.",
+        "zh": "draw 的导图引擎有几种径向排版,树视图的大部分需求它都能覆盖 —— 但要用它自己的语法,不是 mermaid 源码。"
+      }
+    },
+    {
+      "diagram": "railroad",
+      "title": {
+        "en": "Railroad diagram",
+        "zh": "铁路图"
+      },
+      "keywords": [
+        "railroad-beta"
+      ],
+      "via": "none",
+      "depth": "none",
+      "endpoint": "/draw/mermaid",
+      "note": {
+        "en": "draw has no railroad renderer. A grammar diagram is a real gap.",
+        "zh": "draw 没有铁路图渲染器。语法图是个真缺口。"
+      }
+    },
+    {
+      "diagram": "railroadEbnf",
+      "title": {
+        "en": "Railroad diagram (EBNF)",
+        "zh": "铁路图(EBNF)"
+      },
+      "keywords": [
+        "railroad-ebnf-beta"
+      ],
+      "via": "none",
+      "depth": "none",
+      "endpoint": "/draw/mermaid",
+      "note": {
+        "en": "Not in draw yet.",
+        "zh": "draw 还没有。"
+      }
+    },
+    {
+      "diagram": "railroadAbnf",
+      "title": {
+        "en": "Railroad diagram (ABNF)",
+        "zh": "铁路图(ABNF)"
+      },
+      "keywords": [
+        "railroad-abnf-beta"
+      ],
+      "via": "none",
+      "depth": "none",
+      "endpoint": "/draw/mermaid",
+      "note": {
+        "en": "Not in draw yet.",
+        "zh": "draw 还没有。"
+      }
+    },
+    {
+      "diagram": "railroadPeg",
+      "title": {
+        "en": "Railroad diagram (PEG)",
+        "zh": "铁路图(PEG)"
+      },
+      "keywords": [
+        "railroad-peg-beta"
+      ],
+      "via": "none",
+      "depth": "none",
+      "endpoint": "/draw/mermaid",
+      "note": {
+        "en": "Not in draw yet.",
+        "zh": "draw 还没有。"
+      }
+    },
+    {
+      "diagram": "mindmap",
+      "title": {
+        "en": "Mindmap",
+        "zh": "思维导图"
+      },
+      "keywords": [
+        "mindmap"
+      ],
+      "via": "source",
+      "depth": "deeper",
+      "endpoint": "/draw/mermaid",
+      "note": {
+        "en": "Same source; draw's mindmap has radial, tree and capsule layouts, and node styling a plain mermaid mindmap cannot do.",
+        "zh": "同一份源码;draw 的导图有径向、树形、胶囊几种排版,节点样式也是 mermaid 导图做不到的。"
+      }
+    },
+    {
+      "diagram": "wardley",
+      "title": {
+        "en": "Wardley map",
+        "zh": "沃德利地图"
+      },
+      "keywords": [
+        "wardley",
+        "wardley-beta"
+      ],
+      "via": "none",
+      "depth": "none",
+      "endpoint": "/draw/mermaid",
+      "note": {
+        "en": "draw has no Wardley map renderer yet.",
+        "zh": "draw 还没有沃德利地图渲染器。"
+      }
+    },
+    {
+      "diagram": "cynefin",
+      "title": {
+        "en": "Cynefin framework",
+        "zh": "Cynefin 框架"
+      },
+      "keywords": [
+        "cynefin",
+        "cynefin-beta"
+      ],
+      "via": "none",
+      "depth": "none",
+      "endpoint": "/draw/mermaid",
+      "note": {
+        "en": "draw has no Cynefin renderer yet.",
+        "zh": "draw 还没有 Cynefin 渲染器。"
+      }
+    }
+  ]
+}

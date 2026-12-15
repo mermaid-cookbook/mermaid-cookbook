@@ -1,0 +1,16 @@
+{
+  "name": "mermaid-cookbook",
+  "private": true,
+  "type": "module",
+  "description": "The Mermaid Cookbook — 37 种图的用途、72 个能跑的样例、按需求的场景索引,以及每个会在 GitHub 上坏掉的坑",
+  "license": "Apache-2.0",
+  "scripts": {
+    "gen": "node scripts/gen.mjs",
+    "check": "node scripts/check.mjs",
+    "check:offline": "node scripts/check.mjs --offline"
+  },
+  "devDependencies": {
+    "jsdom": "^26.0.0",
+    "mermaid": "12.4.1"
+  }
+}
