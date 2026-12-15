@@ -10,7 +10,8 @@
     "check:offline": "node scripts/check.mjs --offline",
     "build": "node scripts/build.mjs",
     "site": "node scripts/build.mjs && node scripts/serve.mjs",
-    "export": "esbuild scripts/export.mts --bundle --platform=node --format=esm --outfile=.tmp/export.mjs && node .tmp/export.mjs"
+    "export": "esbuild scripts/export.mts --bundle --platform=node --format=esm --outfile=.tmp/export.mjs && node .tmp/export.mjs",
+    "publish": "node scripts/publish.mjs"
   },
   "devDependencies": {
     "esbuild": "^0.25.0",
