@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="{{htmlLang}}" data-theme="dark" data-lang="{{langKey}}">
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{pageTitle}}</title>
+  <meta name="description" content="{{pageDesc}}">
+  <link rel="canonical" href="{{canonical}}">
+  <link rel="alternate" hreflang="{{hreflang}}" href="{{canonical}}">
+  <link rel="alternate" hreflang="{{altHreflang}}" href="{{altCanonical}}">
+  <meta property="og:locale" content="{{ogLocale}}">
+  <meta property="og:locale:alternate" content="{{ogLocaleAlt}}">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{pageTitle}}">
+  <meta property="og:description" content="{{pageDesc}}">
+  {{css}}
+  {{siteScript}}
+</head>
+<body>
+  {{header}}
+  <main class="wrap editor-page">
+    <div class="editor-head">
+      <div>
+        <h1 class="sec">{{heading}}</h1>
+        <p class="sec-sub">{{pageDesc}}</p>
+      </div>
+      <div class="editor-modes" role="group" aria-label="Preview mode">
+        <button type="button" class="mode-btn" data-mode="mermaid" aria-pressed="false">{{tMermaid}}</button>
+        <button type="button" class="mode-btn" data-mode="draw" aria-pressed="false">{{tDraw}}</button>
+        <button type="button" class="mode-btn" data-mode="split" aria-pressed="true">{{tSplit}}</button>
+      </div>
+    </div>
+
+    <div class="editor">
+      <section class="ed-left">
+        <div class="ed-bar">
+          <span class="ed-kind" id="ed-kind">—</span>
+          <span class="ed-spacer"></span>
+          <label class="ed-select">
+            <span>{{tTheme}}</span>
+            <select id="ed-theme">
+              <option value="default">Default</option>
+              <option value="dark">Dark</option>
+              <option value="neutral">Neutral</option>
+              <option value="forest">Forest</option>
+              <option value="base">Base</option>
+            </select>
+          </label>
+          <button type="button" class="btn small" id="ed-syntax">{{tSyntax}}</button>
+        </div>
+        <textarea id="ed-src" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" aria-label="{{tSource}}">{{source}}</textarea>
+        <div class="ed-err" id="ed-err" role="status" hidden></div>
+      </section>
+
+      <section class="ed-right">
+        <div class="ed-preview" id="ed-preview" data-mode="split">
+          <div class="pane pane-mermaid">
+            <div class="pane-label">Mermaid</div>
+            <div class="ex-diagram" id="ed-mermaid"></div>
+          </div>
+          <div class="pane pane-draw">
+            <div class="pane-label">x-cmd / draw</div>
+            <div class="ex-diagram" id="ed-draw"></div>
+          </div>
+        </div>
+        <div class="ed-notes" id="ed-notes"></div>
+        <div class="ed-snippets" id="ed-snippets" hidden></div>
+      </section>
+    </div>
+
+    <div class="editor-actions">
+      <button type="button" class="btn small" data-action="copy-block">{{tCopyBlock}}</button>
+      <button type="button" class="btn small" data-action="copy-draw">{{tCopyDraw}}</button>
+      <button type="button" class="btn small" data-action="copy-png">{{tCopyPng}}</button>
+      <button type="button" class="btn small" data-action="copy-link">{{tCopyLink}}</button>
+      <span class="ed-spacer"></span>
+      <button type="button" class="btn small" data-action="svg">{{tSvg}}</button>
+      <button type="button" class="btn small" data-action="png">{{tPng}}</button>
+    </div>
+
+    <p class="editor-foot">{{footNote}}</p>
+  </main>
+  {{footer}}
+  <script type="application/json" id="ed-metas">{{metas}}</script>
+  <script src="/js/editor.js" defer></script>
+</body>
+</html>

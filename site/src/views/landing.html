@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="{{htmlLang}}" data-theme="dark" data-lang="{{langKey}}">
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{pageTitle}}</title>
+  <meta name="description" content="{{pageDesc}}">
+  <link rel="canonical" href="{{canonical}}">
+  <link rel="alternate" hreflang="{{hreflang}}" href="{{canonical}}">
+  <link rel="alternate" hreflang="{{altHreflang}}" href="{{altCanonical}}">
+  <meta property="og:locale" content="{{ogLocale}}">
+  <meta property="og:locale:alternate" content="{{ogLocaleAlt}}">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{pageTitle}}">
+  <meta property="og:description" content="{{pageDesc}}">
+  {{css}}
+  {{siteScript}}
+</head>
+<body>
+  {{header}}
+  <main>
+    <section class="hero wrap">
+      <div class="hero-copy">
+        <h1 class="hero-title">{{heroTitle}}</h1>
+        <p class="hero-sub">{{heroSub}}</p>
+        <div class="hero-cta">
+          <a class="btn primary" href="{{linkEditor}}">{{tEditor}}</a>
+          <a class="btn" href="{{linkGallery}}">{{tGallery}}</a>
+        </div>
+        <p class="hero-note">{{heroNote}}</p>
+      </div>
+      <div class="hero-demo ex">
+        <pre class="code ex-src" hidden>{{heroSrc}}</pre>
+        <div class="ex-diagram" id="hero-diagram"></div>
+        <p class="hero-demo-cap">{{heroCaption}}</p>
+      </div>
+    </section>
+
+    <section class="wrap block" aria-labelledby="scenes-title">
+      <div class="section-heading">
+        <div>
+          <h2 class="sec" id="scenes-title">{{tScenes}}</h2>
+          <p class="sec-sub">{{tScenesSub}}</p>
+        </div>
+        <a class="btn small" href="{{linkGallery}}">{{tAllExamples}}</a>
+      </div>
+      <div class="grid g3">{{scenes}}</div>
+    </section>
+
+    <section class="wrap block" aria-labelledby="kinds-title">
+      <div class="section-heading">
+        <div>
+          <h2 class="sec" id="kinds-title">{{tKinds}}</h2>
+          <p class="sec-sub">{{tKindsSub}}</p>
+        </div>
+      </div>
+      <div class="kind-grid">{{kinds}}</div>
+    </section>
+
+    <section class="wrap block" aria-labelledby="compare-title">
+      <div class="compare-card">
+        <div>
+          <h2 class="sec" id="compare-title">{{tCompare}}</h2>
+          <p class="sec-sub">{{tCompareSub}}</p>
+          <ul class="check-list">
+            <li>{{tCompareA}}</li>
+            <li>{{tCompareB}}</li>
+            <li>{{tCompareC}}</li>
+          </ul>
+          <p><a class="btn primary" href="{{linkContrast}}">{{tCompareCta}}</a></p>
+        </div>
+        <div class="compare-stats">{{stats}}</div>
+      </div>
+    </section>
+
+    <section class="wrap block" aria-labelledby="editor-title">
+      <div class="editor-teaser">
+        <div>
+          <h2 class="sec" id="editor-title">{{tEditorTitle}}</h2>
+          <p class="sec-sub">{{tEditorSub}}</p>
+          <p><a class="btn" href="{{linkEditor}}">{{tEditor}}</a></p>
+        </div>
+        <ul class="check-list">
+          <li>{{tEditorA}}</li>
+          <li>{{tEditorB}}</li>
+          <li>{{tEditorC}}</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+  {{footer}}
+  <script src="/js/gallery.js" defer></script>
+</body>
+</html>

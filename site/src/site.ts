@@ -1,0 +1,118 @@
+// 站点的共用外壳:顶栏、页脚、图标、主题切换脚本。
+//
+// 双语是两个 URL(英文无前缀 / 中文 /zh/),所以顶栏里的语言切换是一个**普通链接**,
+// 不是一个前端按钮 —— 爬虫能顺着它走到另一种语言。
+import siteCss from './styles/site.css';
+import { altPath, esc, type Lang } from './i18n.js';
+
+export const SITE_CSS = siteCss;
+
+/** 内联 SVG 图标(lucide 风格,24 格) */
+const ICONS: Record<string, string> = {
+  'arrow-right': '<path d="M5 12h14M13 6l6 6-6 6"/>',
+  'arrow-left': '<path d="M19 12H5M11 18l-6-6 6-6"/>',
+  'languages': '<path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M22 22l-5-10-5 10M14 18h6"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/>',
+  moon: '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
+  copy: '<rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',
+  download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>',
+  external: '<path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
+  github: '<path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>',
+  code: '<path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/>',
+  split: '<rect width="18" height="18" x="3" y="3" rx="2"/><path d="M12 3v18"/>',
+  check: '<path d="M20 6 9 17l-5-5"/>',
+};
+
+export function icon(name: string, size = 16): string {
+  const body = ICONS[name];
+  if (!body) return '';
+  return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" ` +
+    `stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
+}
+
+export type NavKey = 'home' | 'gallery' | 'editor' | 'docs' | 'contrast';
+
+/** 顶栏。文案按当前语言给;语言切换是一个链接。 */
+export function siteHeader(active: NavKey, lang: Lang, path: string): string {
+  const t = (en: string, zh: string) => esc(lang === 'zh' ? zh : en);
+  const cur = (key: NavKey) => (active === key ? ' aria-current="page"' : '');
+  const other = altPath(path, lang === 'zh' ? 'en' : 'zh');
+  const otherLabel = lang === 'zh' ? 'English' : '中文';
+  return `<div class="site-header">
+<header class="nav wrap">
+<div class="nav-left">
+  <div class="brand">
+    <a href="https://www.x-cmd.com" data-xcmd-home>X-CMD</a>
+    <span class="slash" aria-hidden="true">/</span>
+    <a class="product" href="/">Mermaid Cookbook</a>
+  </div>
+  <nav class="nav-links" aria-label="Navigation">
+    <a href="/gallery"${cur('gallery')}>${t('Gallery', '案例库')}</a>
+    <a href="/gallery/contrast"${cur('contrast')}>${t('Deep cases', '深度场景')}</a>
+    <a href="/docs"${cur('docs')}>${t('Docs', '文档')}</a>
+    <a href="/editor"${cur('editor')}>${t('Editor', '编辑器')}</a>
+  </nav>
+</div>
+<div class="nav-actions">
+  <a class="btn small" href="https://www.x-cmd.com/draw/">${t('Draw', 'Draw')}</a>
+  <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle theme">${icon('sun', 15)}</button>
+  <a class="lang-toggle" id="lang-toggle" href="${esc(other)}" hreflang="${lang === 'zh' ? 'en' : 'zh-CN'}" aria-label="Switch language">${icon('languages', 15)}<span>${esc(otherLabel)}</span></a>
+</div>
+</header>
+</div>`;
+}
+
+export function siteFooter(lang: Lang): string {
+  const t = (en: string, zh: string) => esc(lang === 'zh' ? zh : en);
+  return `<div class="wrap"><footer class="site-footer"><div class="inner">
+<div class="brand"><a href="https://www.x-cmd.com">X-CMD</a><span class="slash">/</span><span class="product">Mermaid Cookbook</span></div>
+<nav aria-label="Links">
+  <a href="https://github.com/mermaid-cookbook/mermaid-cookbook" target="_blank" rel="noopener">GitHub</a>
+  <a href="/llms.txt">llms.txt</a>
+  <a href="https://www.x-cmd.com/draw/">${t('Draw', 'Draw')}</a>
+</nav>
+</div></footer></div>`;
+}
+
+/**
+ * 主题切换脚本。内联在 <head> 里 —— 主题要在首帧之前定下来,不然会闪一下。
+ * 语言不在这里管:两种语言是两个 URL。
+ */
+export const SITE_SCRIPT = `<script>
+(function () {
+  var THEME_KEY = 'x_theme';
+  function readCookie(name) {
+    var hit = document.cookie.split(';').map(function (p) { return p.trim(); })
+      .find(function (p) { return p.indexOf(name + '=') === 0; });
+    return hit ? decodeURIComponent(hit.slice(name.length + 1)) : '';
+  }
+  function writeCookie(name, value) {
+    document.cookie = name + '=' + encodeURIComponent(value) + ';path=/;max-age=31536000;samesite=lax';
+  }
+  var theme = readCookie(THEME_KEY);
+  if (!theme) theme = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', theme);
+
+  function paintTheme() {
+    var btn = document.getElementById('theme-toggle');
+    if (!btn) return;
+    var dark = document.documentElement.getAttribute('data-theme') !== 'light';
+    btn.innerHTML = dark
+      ? '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/></svg>'
+      : '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
+  }
+  paintTheme();
+
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!(t instanceof Element)) return;
+    if (t.closest('#theme-toggle')) {
+      var next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', next);
+      writeCookie(THEME_KEY, next);
+      paintTheme();
+      document.dispatchEvent(new CustomEvent('x-theme', { detail: { theme: next } }));
+    }
+  });
+})();
+</script>`;

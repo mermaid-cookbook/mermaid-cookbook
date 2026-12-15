@@ -7,10 +7,14 @@
   "scripts": {
     "gen": "node scripts/gen.mjs",
     "check": "node scripts/check.mjs",
-    "check:offline": "node scripts/check.mjs --offline"
+    "check:offline": "node scripts/check.mjs --offline",
+    "build": "node scripts/build.mjs",
+    "site": "node scripts/build.mjs && node scripts/serve.mjs"
   },
   "devDependencies": {
+    "esbuild": "^0.25.0",
     "jsdom": "^26.0.0",
-    "mermaid": "12.4.1"
+    "mermaid": "12.4.1",
+    "puppeteer-core": "^26.1.0"
   }
 }
