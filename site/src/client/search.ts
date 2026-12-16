@@ -17,6 +17,7 @@ interface Payload {
     src: string;
     tags: string[];
     drawUrl: string | null;
+    drawAngles: { id: string; requirement: { en: string; zh: string }; angle: { en: string; zh: string }; engine: string; url: string }[];
     related: string[];
   }[];
   scenes: { id: string; title: { en: string; zh: string }; examples: string[] }[];
@@ -91,9 +92,22 @@ function queueRender(card: HTMLElement): void {
   void draw(fig, ex.src);
 }
 
+/**
+ * mermaid 出的 SVG 是响应式的(width="100%" + max-width=原宽)。
+ * 塞进窄框里就等于把一张 2000px 宽的图压成 100px 高的一条 —— 看不清。
+ * 这里把宽度换回原尺寸,框里横向滚动:看得清。
+ */
+function naturalize(svg: string): string {
+  const m = /max-width:\s*([0-9.]+)px/.exec(svg);
+  if (!m) return svg;
+  const w = Math.round(Number(m[1]));
+  if (!Number.isFinite(w) || w < 1) return svg;
+  return svg.replace(/width="100%"/, `width="${w}"`).replace(/\s*style="max-width:[^"]*"/, '');
+}
+
 async function draw(fig: HTMLElement, src: string, priority = false): Promise<void> {
   try {
-    fig.innerHTML = await renderSvg(src, priority);
+    fig.innerHTML = naturalize(await renderSvg(src, priority));
   } catch (e) {
     const loc = locateError(src, e);
     fig.innerHTML = `<p class="fig-err">${loc.line}: ${escapeHtml(loc.message.split('\n')[0])}</p>`;
@@ -137,10 +151,17 @@ async function openPanel(id: string): Promise<void> {
   // 相关:draw 的同一个需求 + 相关的 mermaid 样例
   const related = $('#p-related');
   if (related) {
-    const drawBlock = ex.drawUrl
+    const angles = ex.drawAngles ?? [];
+    const drawBlock = angles.length
       ? `<div class="rel-block">
-  <div class="rel-head">${isZh ? '同一个需求,draw 的版本' : 'The same need, drawn by draw'}</div>
-  <div class="rel-draw"><img alt="draw 渲染的结果" src="${ex.drawUrl}" loading="lazy"></div>
+  <div class="rel-head">${isZh ? '同一个需求,draw 画得更好' : 'The same need, drawn better by draw'}</div>
+  <div class="rel-angles">
+${angles.map((a) => `    <figure class="rel-angle">
+      <div class="rel-angle-label"><span class="rel-engine ${a.engine}">${a.engine === 'echarts' ? 'ECharts' : 'draw'}</span> ${escapeHtml(isZh ? a.angle.zh : a.angle.en)}</div>
+      <div class="rel-angle-img"><img alt="${escapeHtml(isZh ? a.angle.zh : a.angle.en)}" src="${a.url}" loading="lazy"></div>
+      <figcaption>${escapeHtml(isZh ? a.requirement.zh : a.requirement.en)}</figcaption>
+    </figure>`).join('\n')}
+  </div>
 </div>`
       : '';
     const relIds = ex.related ?? [];

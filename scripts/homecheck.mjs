@@ -30,7 +30,7 @@ await new Promise(r => setTimeout(r, 600));
 await page.waitForFunction(() => document.querySelector('.ex .ex-fig svg'), { timeout: 30000 });
 await page.evaluate(() => { document.querySelector('.ex').click(); });
 await page.waitForSelector('.panel.on', { timeout: 10000 });
-await new Promise(r => setTimeout(r, 1500));
+await page.waitForFunction(() => document.querySelector('.panel-fig svg'), { timeout: 30000 });
 await page.screenshot({ path: '.tmp/shots/home-panel.png' });
 const panel = await page.evaluate(() => ({
   title: document.querySelector('#p-title')?.textContent,

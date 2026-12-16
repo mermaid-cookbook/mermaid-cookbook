@@ -143,9 +143,10 @@ body.side-off .side { padding: 0; border-right: 0; opacity: 0; pointer-events: n
 .panel-fig {
   border: 1px solid var(--line); border-radius: 10px;
   background: var(--panel-2); padding: 14px; margin-bottom: 16px;
-  overflow: auto; display: flex; justify-content: center;
+  overflow-x: auto; overflow-y: hidden; text-align: left;
 }
-.panel-fig svg { max-width: 100%; height: auto; }
+/* 原尺寸显示,横向滚动 —— 缩到框里就成一条了 */
+.panel-fig svg { max-width: none; height: auto; display: block; }
 .panel-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 0; }
 .panel-src { max-height: 320px; }
 
@@ -166,8 +167,15 @@ body.side-off .side { padding: 0; border-right: 0; opacity: 0; pointer-events: n
 .panel-related{margin-top:20px;border-top:1px solid var(--line);padding-top:16px}
 .rel-block{margin-bottom:16px}
 .rel-head{font-size:11px;color:var(--faint);letter-spacing:.05em;text-transform:uppercase;margin-bottom:8px}
-.rel-draw{border:1px solid var(--line);border-radius:9px;background:var(--panel-2);padding:10px;overflow:auto}
-.rel-draw img{max-width:100%;height:auto;display:block;margin:0 auto}
+.rel-angles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.rel-angle{margin:0;display:flex;flex-direction:column;gap:6px;min-width:0}
+.rel-angle-label{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.rel-angle-img{border:1px solid var(--line);border-radius:9px;background:var(--panel-2);padding:8px;height:170px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.rel-angle-img img{max-width:100%;max-height:100%;object-fit:contain}
+.rel-angle figcaption{font-size:11.5px;color:var(--faint);line-height:1.4}
+.rel-engine{font-size:10px;font-family:var(--mono);color:var(--faint);border:1px solid var(--line);border-radius:5px;padding:0 5px}
+.rel-engine.draw{color:var(--draw);border-color:var(--draw)}
+.rel-engine.echarts{color:var(--accent);border-color:var(--accent)}
 .rel-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
 .rel-card{display:flex;flex-direction:column;gap:3px;text-align:left;font:inherit;color:var(--ink);
   background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:8px 10px;cursor:pointer;

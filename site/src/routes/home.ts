@@ -7,7 +7,7 @@ import { SITE_CSS, siteScript, siteFooter, siteHeader } from '../site.js';
 import { esc, L } from '../i18n.js';
 import { link, pageSlots, urlPath, type PageCtx } from '../page.js';
 import { htmlResponse } from '../http.js';
-import { DIAGRAMS, EXAMPLES, GROUPS, SCENES, SKINS } from '../data.js';
+import { DIAGRAMS, EXAMPLES, GROUPS, SCENES, SKINS, VIEWS } from '../data.js';
 import homeCss from '../styles/home.css';
 
 /** 一张卡 —— 展开看示例的入口 */
@@ -77,6 +77,34 @@ ${groups}
 <div class="side-items closed">${scenes}</div>`;
 }
 
+/** 源码的图种(按首关键字) */
+function kindOf(src: string): string {
+  // 首行是「关键字 + 方向」(flowchart LR / sequenceDiagram),要的是第一个词
+  const first = (src.split('\n')[0] ?? '').trim().toLowerCase().split(/\s+/)[0];
+  const hit = DIAGRAMS.find((d) => d.keywords.some((k) => k.toLowerCase() === first));
+  return hit?.id ?? '';
+}
+
+/**
+ * draw 上「更好的画法」—— 按图种索引。
+ *
+ * 多角度那批数据里,每个需求都有一张 mermaid 的图和几张 draw / ECharts 的图。
+ * 用户打开一张 mermaid 的图时,把同类的 draw 画法摆出来 —— 那才是「draw 更深」的地方,
+ * 而不是把同一份源码再用 draw 渲染一遍(那只是同一张图,看着像重复)。
+ */
+const drawAnglesByKind = new Map<string, { id: string; requirement: { en: string; zh: string }; angle: { en: string; zh: string }; engine: string; url: string }[]>();
+for (const v of VIEWS) {
+  const kinds = new Set(v.angles.filter((a) => a.engine === 'mermaid').map((a) => kindOf(a.src ?? '')));
+  for (const a of v.angles) {
+    if (a.engine === 'mermaid' || !a.url) continue;
+    for (const k of kinds) {
+      const list = drawAnglesByKind.get(k) ?? [];
+      list.push({ id: v.id, requirement: v.requirement, angle: a.angle, engine: a.engine, url: a.url });
+      drawAnglesByKind.set(k, list);
+    }
+  }
+}
+
 /** 客户端要用的数据 —— 展开面板时用 */
 function clientData(): string {
   const payload = {
@@ -98,6 +126,8 @@ function clientData(): string {
         tags: e.tags,
         // draw 能不能吃同一份源码
         drawUrl: spec?.draw?.via === 'source' ? `https://x-cmd.com/draw/mermaid?m=${encodeURIComponent(e.src)}` : null,
+        // draw 上更好的画法(按图种)
+        drawAngles: drawAnglesByKind.get(e.diagram) ?? [],
         related: [...sameType, ...sameTag].slice(0, 6),
       };
     }),
