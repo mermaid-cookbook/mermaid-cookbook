@@ -1,7 +1,7 @@
 // 落地页:讲清这个站是干什么的,然后把人送进编辑器或案例库。
 import landingView from '../views/landing.html';
 import { fill } from '../fill.js';
-import { SITE_CSS, siteScript, siteFooter, siteHeader } from '../site.js';
+import { SITE_CSS, MERMAID_PRELOAD, siteScript, siteFooter, siteHeader } from '../site.js';
 import { esc, L } from '../i18n.js';
 import { link, pageSlots, urlPath, type PageCtx } from '../page.js';
 import { CONTRASTS, DIAGRAMS, EXAMPLES, GAP_COUNTS, SCENES, SKINS } from '../data.js';
@@ -106,6 +106,7 @@ export function landingPage(ctx: PageCtx): string {
     linkEditor: link(ctx, '/editor'),
     linkGallery: link(ctx, '/gallery'),
     linkContrast: link(ctx, '/gallery/contrast'),
+    preload: MERMAID_PRELOAD,
     css: `<style>${SITE_CSS}\n${landingCss}</style>`,
     siteScript: siteScript(SKINS),
     header: siteHeader('home', l.lang, urlPath(ctx), SKINS),

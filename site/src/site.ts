@@ -3,6 +3,8 @@
 // 双语是两个 URL(英文无前缀 / 中文 /zh/),所以顶栏里的语言切换是一个**普通链接**,
 // 不是一个前端按钮 —— 爬虫能顺着它走到另一种语言。
 import siteCss from './styles/site.css';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { altPath, esc, type Lang } from './i18n.js';
 import type { Skin } from './client/skins.js';
 
@@ -84,6 +86,19 @@ export function siteFooter(lang: Lang): string {
  * 主题切换脚本。内联在 <head> 里 —— 主题要在首帧之前定下来,不然会闪一下。
  * 语言不在这里管:两种语言是两个 URL。
  */
+/**
+ * mermaid 的 core chunk 预加载 —— 首屏画图要等它们,不如并行下。
+ * 清单由 scripts/build.mjs 生成(dist/mermaid/_preload.html)。
+ */
+export const MERMAID_PRELOAD = (() => {
+  try {
+    const f = join(process.cwd(), 'dist', 'mermaid', '_preload.html');
+    return readFileSync(f, 'utf8');
+  } catch {
+    return '  <link rel="modulepreload" href="/mermaid/mermaid.esm.min.mjs">';
+  }
+})();
+
 export function siteScript(skins: Skin[] = []): string {
   return `<script>
 window.__SKINS = ${JSON.stringify(skins).replace(/</g, '\\u003c')};

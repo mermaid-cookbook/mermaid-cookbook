@@ -6,7 +6,7 @@
 //   mermaid echarts —— mermaid 画不了的那类图,用 ECharts 补
 import viewsView from '../views/views.html';
 import { fill } from '../fill.js';
-import { SITE_CSS, siteScript, siteFooter, siteHeader } from '../site.js';
+import { SITE_CSS, MERMAID_PRELOAD, siteScript, siteFooter, siteHeader } from '../site.js';
 import { esc, L } from '../i18n.js';
 import { link, pageSlots, urlPath, type PageCtx } from '../page.js';
 import { htmlResponse } from '../http.js';
@@ -62,6 +62,7 @@ export function viewsPage(ctx: PageCtx): string {
     pageTitle: `${heading} · The Mermaid Cookbook`,
     pageDesc: esc(desc),
     heading: esc(heading),
+    preload: MERMAID_PRELOAD,
     css: `<style>${SITE_CSS}\n${viewsCss}</style>`,
     siteScript: siteScript(SKINS),
     header: siteHeader('views', l.lang, urlPath(ctx), SKINS),
@@ -133,6 +134,7 @@ export function ssrPage(ctx: PageCtx): string {
     pageTitle: `${heading} — server-side Mermaid as a URL | The Mermaid Cookbook`,
     pageDesc: esc(desc),
     heading: esc(heading),
+    preload: MERMAID_PRELOAD,
     css: `<style>${SITE_CSS}\n${viewsCss}</style>`,
     siteScript: siteScript(SKINS),
     header: siteHeader('docs', l.lang, urlPath(ctx), SKINS),
@@ -223,6 +225,7 @@ export function echartsPage(ctx: PageCtx): string {
     pageTitle: `${heading} | The Mermaid Cookbook`,
     pageDesc: esc(desc),
     heading: esc(heading),
+    preload: MERMAID_PRELOAD,
     css: `<style>${SITE_CSS}\n${viewsCss}</style>`,
     siteScript: siteScript(SKINS),
     header: siteHeader('docs', l.lang, urlPath(ctx), SKINS),

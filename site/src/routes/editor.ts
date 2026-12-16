@@ -4,7 +4,7 @@
 // 交给客户端 —— draw 支不支持这一族、官方文档在哪、语法速查有几条。
 import editorView from '../views/editor.html';
 import { fill } from '../fill.js';
-import { SITE_CSS, siteScript, siteFooter, siteHeader } from '../site.js';
+import { SITE_CSS, MERMAID_PRELOAD, siteScript, siteFooter, siteHeader } from '../site.js';
 import { esc, L } from '../i18n.js';
 import { pageSlots, urlPath, type PageCtx } from '../page.js';
 import { DIAGRAMS, DOCS, EXAMPLES, SNIPPETS, SKINS } from '../data.js';
@@ -50,6 +50,7 @@ export function editorPage(ctx: PageCtx, params: URLSearchParams): string {
     pageDesc: esc(desc),
     heading,
     pageDesc2: '',
+    preload: MERMAID_PRELOAD,
     css: `<style>${SITE_CSS}\n${editorCss}</style>`,
     siteScript: siteScript(SKINS),
     header: siteHeader('editor', l.lang, urlPath(ctx), SKINS),

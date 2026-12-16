@@ -4,7 +4,7 @@
 // 既是给人看的源码,也是给机器读的源码。
 import galleryView from '../views/gallery.html';
 import { fill } from '../fill.js';
-import { SITE_CSS, siteScript, siteFooter, siteHeader } from '../site.js';
+import { SITE_CSS, MERMAID_PRELOAD, siteScript, siteFooter, siteHeader } from '../site.js';
 import { esc, L } from '../i18n.js';
 import { link, pageSlots, urlPath, type PageCtx } from '../page.js';
 import { htmlResponse } from '../http.js';
@@ -155,6 +155,7 @@ ${SNIPPETS[kind.id].map((sn) => `    <div class="kind-snip"><div class="kind-sni
     pageSub: esc(sub || desc),
     heading: esc(heading),
     pageDesc2: '',
+    preload: MERMAID_PRELOAD,
     css: `<style>${SITE_CSS}\n${galleryCss}</style>`,
     siteScript: siteScript(SKINS),
     header: siteHeader(sel.scene || sel.kind ? 'gallery' : 'home', l.lang, urlPath(ctx), SKINS),

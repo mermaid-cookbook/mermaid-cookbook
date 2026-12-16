@@ -1,0 +1,11 @@
+import puppeteer from 'puppeteer-core';
+const b = await puppeteer.launch({ executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: true, args: ['--no-sandbox'] });
+const pg = await b.newPage();
+pg.on('console', m => console.log('CONSOLE', m.type(), m.text().slice(0, 300)));
+pg.on('pageerror', e => console.log('PAGEERROR', String(e.stack ?? e).slice(0, 600)));
+await pg.setViewport({ width: 1400, height: 900 });
+await pg.goto(process.argv[2] ?? 'https://mermaid-cookbook.github.io/', { waitUntil: 'networkidle2', timeout: 60000 });
+await new Promise(r => setTimeout(r, 8000));
+console.log('cards with svg:', await pg.evaluate(() => document.querySelectorAll('.ex-fig svg').length), 'of', await pg.evaluate(() => document.querySelectorAll('.ex-fig').length));
+console.log('first fig html:', await pg.evaluate(() => (document.querySelector('.ex-fig')?.innerHTML ?? '').slice(0, 300)));
+await b.close();

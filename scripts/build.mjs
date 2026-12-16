@@ -6,7 +6,7 @@
 //
 // 用法:node scripts/build.mjs
 import { build } from 'esbuild';
-import { cpSync, mkdirSync, rmSync, readFileSync } from 'node:fs';
+import { cpSync, mkdirSync, rmSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
@@ -50,7 +50,16 @@ for (const f of (await import('node:fs')).readdirSync(join(mermaidDist, 'chunks'
   cpSync(join(mermaidDist, 'chunks', 'mermaid.esm.min', f), join(mermaidOut, 'chunks', 'mermaid.esm.min', f));
   chunks++;
 }
-console.log(`  mermaid/ 1 loader + ${chunks} chunks`);
+// 预加载清单:loader 静态依赖的那批 core chunk。
+// 它们是首屏就要用的 —— 不预加载,第一张图得等它们一个个下完才开始画。
+const loaderSrc = readFileSync(join(mermaidOut, 'mermaid.esm.min.mjs'), 'utf8');
+const core = [...loaderSrc.matchAll(/from"\.\/chunks\/mermaid\.esm\.min\/([^"]+)"/g)].map((m) => m[1]);
+writeFileSync(
+  join(mermaidOut, '_preload.html'),
+  ['  <link rel="modulepreload" href="/mermaid/mermaid.esm.min.mjs">',
+   ...core.map((c) => `  <link rel="modulepreload" href="/mermaid/chunks/mermaid.esm.min/${c}">`)].join('\n') + '\n',
+);
+console.log(`  mermaid/ 1 loader + ${chunks} chunks  (预加载 ${core.length} 个 core chunk)`);
 
 // ── 页面生成 ────────────────────────────────────────────────────────────────
 // views/*.html 与 styles/*.css 在构建期内联成字符串 ——

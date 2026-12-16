@@ -3,7 +3,7 @@
 // 打开就是一堆样例 —— 没有介绍段,没有入口卡。所有别的页面收在顶栏导航里。
 import homeView from '../views/home.html';
 import { fill } from '../fill.js';
-import { SITE_CSS, siteScript, siteFooter, siteHeader } from '../site.js';
+import { SITE_CSS, MERMAID_PRELOAD, siteScript, siteFooter, siteHeader } from '../site.js';
 import { esc, L } from '../i18n.js';
 import { link, pageSlots, urlPath, type PageCtx } from '../page.js';
 import { htmlResponse } from '../http.js';
@@ -151,6 +151,7 @@ export function homePage(ctx: PageCtx): string {
     pageTitle: l.raw('Mermaid Cookbook — examples for every diagram type', 'Mermaid Cookbook —— 每种图的样例'),
     pageDesc: esc(desc),
     heading: esc(heading),
+    preload: MERMAID_PRELOAD,
     css: `<style>${SITE_CSS}\n${homeCss}</style>`,
     siteScript: siteScript(SKINS),
     header: siteHeader('home', l.lang, urlPath(ctx), SKINS),

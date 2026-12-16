@@ -45,22 +45,27 @@ interface Job {
   run: () => Promise<void>;
 }
 
+/**
+ * 并发上限 4。
+ *
+ * mermaid.render 不可重入 —— 它往文档里塞临时元素,两个渲染撞在一起会互相踩。
+ * 但全串行更糟:一个慢 chunk(比如 elk)会把后面 100 多张图全堵住。
+ * 所以:并发 4,超出的排队;面板那一次插到队首。
+ */
+const MAX_PARALLEL = 4;
 const queue: Job[] = [];
-let draining = false;
+let running = 0;
 
 async function drain(): Promise<void> {
-  if (draining) return;
-  draining = true;
-  while (queue.length) {
+  while (running < MAX_PARALLEL && queue.length) {
     const job = queue.shift();
     if (!job) break;
-    try {
-      await job.run();
-    } catch {
-      /* 一张图画不出来,不该挡住后面的 */
-    }
+    running++;
+    void job.run().finally(() => {
+      running--;
+      void drain();
+    });
   }
-  draining = false;
 }
 
 function enqueue<T>(fn: () => Promise<T>, priority = false): Promise<T> {
