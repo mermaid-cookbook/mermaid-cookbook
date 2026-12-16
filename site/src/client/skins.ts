@@ -39,7 +39,7 @@ export function allSkins(): Skin[] {
 
 /** 当前配色(cookie 里) */
 export function currentSkin(skins: Skin[]): Skin {
-  let family = 'neon';
+  let family = 'primer';
   try {
     const hit = document.cookie.split(';').map((p) => p.trim()).find((p) => p.startsWith(`${PALETTE_KEY}=`));
     if (hit) family = decodeURIComponent(hit.slice(PALETTE_KEY.length + 1));
@@ -120,7 +120,8 @@ export function mermaidTheme(skin: Skin, dark: boolean): Record<string, unknown>
     git0: s(0), git1: s(1), git2: s(2), git3: s(3), git4: s(4), git5: s(5), git6: s(6), git7: s(0),
     // xy 图的系列色
     xyChart: {
-      plotColorPalette: skin.series.map((d) => n(d)),
+      // mermaid 那边是 split(',') —— 得给字符串,给数组会炸
+      plotColorPalette: skin.series.map((d) => n(d)).join(','),
       backgroundColor: n(skin.neutrals.halo),
       titleColor: n(skin.neutrals.ink),
       xAxisLabelColor: n(skin.neutrals.text),

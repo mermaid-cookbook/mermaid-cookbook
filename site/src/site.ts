@@ -119,18 +119,29 @@ window.__SKINS = ${JSON.stringify(skins).replace(/</g, '\\u003c')};
       return 'rgba(' + ((n >> 16) & 255) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')';
     }
     var r = document.documentElement.style;
+    // 底色、面板、文字、描边 —— 全取自这套皮肤。换一套配色,整个站的性格就变了。
+    r.setProperty('--bg', side(skin.neutrals.halo));
+    r.setProperty('--panel', side(skin.neutrals.card));
+    r.setProperty('--panel-2', rgba(side(skin.neutrals.ink), dark ? 0.07 : 0.045));
+    r.setProperty('--code', rgba(side(skin.neutrals.ink), dark ? 0.05 : 0.03));
+    r.setProperty('--ink', side(skin.neutrals.ink));
+    r.setProperty('--muted', side(skin.neutrals.text));
+    r.setProperty('--faint', side(skin.neutrals.muted));
+    r.setProperty('--line', side(skin.neutrals.border));
+    r.setProperty('--line-hi', side(skin.neutrals.baseline));
+    // 强调色:系列色里最亮的那一个,配同族的中性色
     r.setProperty('--accent', series(0));
     r.setProperty('--accent-ink', '#0a0c12');
-    r.setProperty('--accent-soft', rgba(series(0), dark ? 0.18 : 0.14));
+    r.setProperty('--accent-soft', rgba(series(0), dark ? 0.20 : 0.16));
     r.setProperty('--accent-2', series(1));
     r.setProperty('--accent-3', series(2));
     r.setProperty('--draw', series(3));
-    r.setProperty('--draw-soft', rgba(series(3), 0.16));
+    r.setProperty('--draw-soft', rgba(series(3), 0.18));
     r.setProperty('--skin-ink', side(skin.neutrals.ink));
     r.setProperty('--skin-muted', side(skin.neutrals.muted));
     r.setProperty('--skin-grid', side(skin.neutrals.grid));
   }
-  var family = readCookie(PALETTE_KEY) || 'neon';
+  var family = readCookie(PALETTE_KEY) || 'primer';
   pick(family);
 
   function paintTheme() {
