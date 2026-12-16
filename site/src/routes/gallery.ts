@@ -4,14 +4,14 @@
 // 既是给人看的源码,也是给机器读的源码。
 import galleryView from '../views/gallery.html';
 import { fill } from '../fill.js';
-import { SITE_CSS, SITE_SCRIPT, siteFooter, siteHeader } from '../site.js';
+import { SITE_CSS, siteScript, siteFooter, siteHeader } from '../site.js';
 import { esc, L } from '../i18n.js';
 import { link, pageSlots, urlPath, type PageCtx } from '../page.js';
 import { htmlResponse } from '../http.js';
 
 
 
-import { DIAGRAMS, EXAMPLES, GROUPS, SCENES } from '../data.js';
+import { DIAGRAMS, EXAMPLES, GROUPS, SCENES, SKINS } from '../data.js';
 import type { Example } from '../data/types.js';
 
 const DRAW_ORIGIN = 'https://x-cmd.com';
@@ -126,8 +126,8 @@ export function galleryPage(ctx: PageCtx, sel: GallerySel): string {
     heading: esc(heading),
     pageDesc2: '',
     css: `<style>${SITE_CSS}\n${galleryCss}</style>`,
-    siteScript: SITE_SCRIPT,
-    header: siteHeader(sel.scene || sel.kind ? 'gallery' : 'home', l.lang, urlPath(ctx)),
+    siteScript: siteScript(SKINS),
+    header: siteHeader(sel.scene || sel.kind ? 'gallery' : 'home', l.lang, urlPath(ctx), SKINS),
     footer: siteFooter(l.lang),
     nav: sideNav(ctx, l, sel.kind ?? '', sel.scene ?? ''),
     filters: '',

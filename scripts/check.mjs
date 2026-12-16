@@ -13,6 +13,7 @@ const examples = read('examples.json');
 const diagrams = read('diagrams.json');
 const contrasts = read('contrasts.json');
 const views = read('views.json').views;
+const skins = read('skins.json');
 const offline = process.argv.includes('--offline');
 
 // ── DOM ─────────────────────────────────────────────────────────────────────
@@ -118,6 +119,36 @@ if (!offline) {
   await Promise.all(Array.from({ length: 6 }, worker));
   console.log(`检查了 ${links.length} 个 draw 链接,坏掉 ${dead} 个`);
   if (dead) bad += dead;
+}
+
+// ── 配色跟 draw 对齐 ────────────────────────────────────────────────────────
+// 抄来的色板会过时 —— 拿线上的 draw 渲染结果核对一遍,变了就报出来。
+if (!offline) {
+  let drift = 0;
+  for (const skin of skins) {
+    const url = `https://x-cmd.com/draw?type=pie&labels=a,b&values=1,2&t=${encodeURIComponent(skin.family)}`;
+    try {
+      const res = await fetch(url, { redirect: 'follow' });
+      const svg = await res.text();
+      const live = [];
+      for (let i = 1; i <= skin.series.length; i++) {
+        const m = new RegExp(`--d-s${i}:(#[0-9A-Fa-f]{6})`).exec(svg);
+        if (!m) continue;
+        live.push(m[1].toUpperCase());
+      }
+      // draw 渲染出来的 SVG 是浅底版,所以对的是 light 那面
+      const ours = skin.series.map((d) => d.light.toUpperCase());
+      if (live.length && live.join(',') !== ours.join(',')) {
+        console.log(`✗ 配色 ${skin.family} 与 draw 不一致:线上 ${live.join(',')} / 本地 ${ours.join(',')}`);
+        drift++;
+      }
+    } catch (e) {
+      console.log(`✗ 配色 ${skin.family} 核对失败: ${String(e).slice(0, 80)}`);
+      drift++;
+    }
+  }
+  console.log(`核对了 ${skins.length} 套配色,与 draw 不一致的 ${drift} 套`);
+  if (drift) bad += drift;
 }
 
 process.exit(bad ? 1 : 0);

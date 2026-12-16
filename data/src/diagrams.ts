@@ -18,22 +18,6 @@ import type { DiagramSpec, GroupSpec } from './types.js';
 
 export const GROUPS: GroupSpec[] = [
   {
-    id: 'flow',
-    title: { en: 'Flow & structure', zh: '流程与结构' },
-    desc: {
-      en: 'How things move, who calls whom, and what states exist.',
-      zh: '事情怎么流转、谁调用谁、有哪些状态。',
-    },
-  },
-  {
-    id: 'time',
-    title: { en: 'Time & rhythm', zh: '时间与节奏' },
-    desc: {
-      en: 'Schedules, roadmaps, and how a person feels along the way.',
-      zh: '排期、路线图,以及人在过程中感受。',
-    },
-  },
-  {
     id: 'data',
     title: { en: 'Data & comparison', zh: '数据与比较' },
     desc: {
@@ -47,6 +31,22 @@ export const GROUPS: GroupSpec[] = [
     desc: {
       en: 'Tables, classes, requirements, flows between things.',
       zh: '表、类、需求,以及事物之间的流向。',
+    },
+  },
+  {
+    id: 'flow',
+    title: { en: 'Flow & structure', zh: '流程与结构' },
+    desc: {
+      en: 'How things move, who calls whom, and what states exist.',
+      zh: '事情怎么流转、谁调用谁、有哪些状态。',
+    },
+  },
+  {
+    id: 'time',
+    title: { en: 'Time & rhythm', zh: '时间与节奏' },
+    desc: {
+      en: 'Schedules, roadmaps, and how a person feels along the way.',
+      zh: '排期、路线图,以及人在过程中感受。',
     },
   },
   {

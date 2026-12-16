@@ -1,10 +1,10 @@
 // 文档页:语法速查、mermaid ↔ draw 对照、选型判定表、以及 v12 的坑。
 import docsView from '../views/docs.html';
 import { fill } from '../fill.js';
-import { SITE_CSS, SITE_SCRIPT, siteFooter, siteHeader } from '../site.js';
+import { SITE_CSS, siteScript, siteFooter, siteHeader } from '../site.js';
 import { esc, L } from '../i18n.js';
 import { link, pageSlots, urlPath, type PageCtx } from '../page.js';
-import { CONTRASTS, DIAGRAMS, DOCS, GAPS, GAP_COUNTS, GROUPS, MANUALS, SNIPPETS } from '../data.js';
+import { CONTRASTS, DIAGRAMS, DOCS, GAPS, GAP_COUNTS, GROUPS, MANUALS, SNIPPETS, SKINS } from '../data.js';
 import { htmlResponse } from '../http.js';
 
 
@@ -224,8 +224,8 @@ ${measured}
     )),
     heading: esc(l.raw('Mermaid docs', 'Mermaid 文档')),
     css: `<style>${SITE_CSS}\n${docsCss}</style>`,
-    siteScript: SITE_SCRIPT,
-    header: siteHeader('docs', l.lang, urlPath(ctx)),
+    siteScript: siteScript(SKINS),
+    header: siteHeader('docs', l.lang, urlPath(ctx), SKINS),
     footer: siteFooter(l.lang),
     body,
   });

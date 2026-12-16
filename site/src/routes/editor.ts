@@ -4,10 +4,10 @@
 // 交给客户端 —— draw 支不支持这一族、官方文档在哪、语法速查有几条。
 import editorView from '../views/editor.html';
 import { fill } from '../fill.js';
-import { SITE_CSS, SITE_SCRIPT, siteFooter, siteHeader } from '../site.js';
+import { SITE_CSS, siteScript, siteFooter, siteHeader } from '../site.js';
 import { esc, L } from '../i18n.js';
 import { pageSlots, urlPath, type PageCtx } from '../page.js';
-import { DIAGRAMS, DOCS, EXAMPLES, SNIPPETS } from '../data.js';
+import { DIAGRAMS, DOCS, EXAMPLES, SNIPPETS, SKINS } from '../data.js';
 import { htmlResponse } from '../http.js';
 
 
@@ -51,8 +51,8 @@ export function editorPage(ctx: PageCtx, params: URLSearchParams): string {
     heading,
     pageDesc2: '',
     css: `<style>${SITE_CSS}\n${editorCss}</style>`,
-    siteScript: SITE_SCRIPT,
-    header: siteHeader('editor', l.lang, urlPath(ctx)),
+    siteScript: siteScript(SKINS),
+    header: siteHeader('editor', l.lang, urlPath(ctx), SKINS),
     footer: siteFooter(l.lang),
     source: esc(source),
     metas: metasJson(),

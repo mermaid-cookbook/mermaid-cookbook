@@ -16,6 +16,8 @@ interface Payload {
     intent: { en: string; zh: string };
     src: string;
     tags: string[];
+    drawUrl: string | null;
+    related: string[];
   }[];
   scenes: { id: string; title: { en: string; zh: string }; examples: string[] }[];
 }
@@ -90,9 +92,8 @@ function queueRender(card: HTMLElement): void {
 }
 
 async function draw(fig: HTMLElement, src: string, priority = false): Promise<void> {
-  const theme = document.documentElement.getAttribute('data-theme') === 'light' ? 'default' : 'dark';
   try {
-    fig.innerHTML = await renderSvg(src, theme, priority);
+    fig.innerHTML = await renderSvg(src, priority);
   } catch (e) {
     const loc = locateError(src, e);
     fig.innerHTML = `<p class="fig-err">${loc.line}: ${escapeHtml(loc.message.split('\n')[0])}</p>`;
@@ -133,6 +134,36 @@ async function openPanel(id: string): Promise<void> {
       `<a class="btn small" href="/gallery/${escapeHtml(ex.diagram)}">${isZh ? '这一族的其他样例' : 'More of this type'}</a>` +
       `<span class="panel-kind">${escapeHtml(ex.keyword)}</span>`;
   }
+  // 相关:draw 的同一个需求 + 相关的 mermaid 样例
+  const related = $('#p-related');
+  if (related) {
+    const drawBlock = ex.drawUrl
+      ? `<div class="rel-block">
+  <div class="rel-head">${isZh ? '同一个需求,draw 的版本' : 'The same need, drawn by draw'}</div>
+  <div class="rel-draw"><img alt="draw 渲染的结果" src="${ex.drawUrl}" loading="lazy"></div>
+</div>`
+      : '';
+    const relIds = ex.related ?? [];
+    const relCards = relIds
+      .map((id) => byId.get(id))
+      .filter((x): x is NonNullable<typeof x> => !!x)
+      .map(
+        (x) => `<button type="button" class="rel-card" data-open="${x.id}">
+  <span class="rel-card-title">${escapeHtml(isZh ? x.title.zh : x.title.en)}</span>
+  <span class="rel-card-kind">${escapeHtml(x.keyword)}</span>
+</button>`,
+      )
+      .join('');
+    related.innerHTML =
+      drawBlock +
+      (relCards
+        ? `<div class="rel-block">
+  <div class="rel-head">${isZh ? '相关的 mermaid 样例' : 'Related Mermaid examples'}</div>
+  <div class="rel-cards">${relCards}</div>
+</div>`
+        : '');
+  }
+
   // 面板先开,图后画 —— 让用户立刻看到标题和源码,别等图
   if (fig) fig.innerHTML = '<span class="fig-loading">…</span>';
   scrim?.removeAttribute('hidden');
@@ -214,6 +245,13 @@ function boot(): void {
     if (card?.dataset.id) void openPanel(card.dataset.id);
   });
 
+  // 相关样例:点一下就把面板换成那一张
+  document.addEventListener('click', (e) => {
+    const t = e.target as HTMLElement;
+    const open = t.closest<HTMLElement>('[data-open]');
+    if (open?.dataset.open) void openPanel(open.dataset.open);
+  });
+
   $('#p-close')?.addEventListener('click', closePanel);
   scrim?.addEventListener('click', closePanel);
 
@@ -260,7 +298,15 @@ function boot(): void {
   }, { rootMargin: '400px 0px' });
   for (const c of cards) io.observe(c);
 
-  // 切主题:重画所有已经画过的
+  // 换配色 / 切主题:重画所有已经画过的
+  document.addEventListener('x-palette', () => {
+    for (const card of rendered) {
+      const id = card.dataset.id;
+      const ex = id ? byId.get(id) : undefined;
+      const fig = card.querySelector<HTMLElement>('.ex-diagram');
+      if (ex && fig) void draw(fig, ex.src);
+    }
+  });
   document.addEventListener('x-theme', () => {
     for (const card of rendered) {
       const id = card.dataset.id;

@@ -23,7 +23,6 @@ const $ = <T extends HTMLElement>(sel: string): T | null => document.querySelect
 const state = {
   src: '',
   mode: 'split' as 'mermaid' | 'draw' | 'split',
-  theme: 'default',
   diagram: null as string | null,
   svg: '',
 };
@@ -112,7 +111,7 @@ async function refresh(): Promise<void> {
   }
 
   try {
-    const svg = await renderSvg(src, state.theme);
+    const svg = await renderSvg(src);
     state.svg = svg;
     if (preview) {
       preview.innerHTML = svg;
@@ -311,10 +310,7 @@ function boot(): void {
     const initial = await readInitialSource();
     state.src = initial || ta.value;
     ta.value = state.src;
-    state.theme = document.documentElement.getAttribute('data-theme') === 'light' ? 'default' : 'dark';
     lang = document.documentElement.getAttribute('data-lang') === 'zh' ? 'zh' : 'en';
-    const sel = $<HTMLSelectElement>('#ed-theme');
-    if (sel) sel.value = state.theme;
     setMode('split');
     await refresh();
     syncUrl();
@@ -331,11 +327,6 @@ function boot(): void {
 
   document.querySelectorAll<HTMLElement>('[data-mode]').forEach((b) => {
     b.addEventListener('click', () => setMode(b.dataset.mode as 'mermaid' | 'draw' | 'split'));
-  });
-
-  $<HTMLSelectElement>('#ed-theme')?.addEventListener('change', (e) => {
-    state.theme = (e.target as HTMLSelectElement).value;
-    void refresh();
   });
 
   $('#ed-syntax')?.addEventListener('click', () => {
@@ -366,9 +357,9 @@ function boot(): void {
   });
 
   document.addEventListener('x-theme', () => {
-    state.theme = document.documentElement.getAttribute('data-theme') === 'light' ? 'default' : 'dark';
-    const sel = $<HTMLSelectElement>('#ed-theme');
-    if (sel) sel.value = state.theme;
+    void refresh();
+  });
+  document.addEventListener('x-palette', () => {
     void refresh();
   });
 }

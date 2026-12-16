@@ -15,9 +15,8 @@ function sourceOf(el: Element): string {
 async function draw(el: HTMLElement): Promise<void> {
   const src = sourceOf(el);
   if (!src.trim()) return;
-  const theme = document.documentElement.getAttribute('data-theme') === 'light' ? 'default' : 'dark';
   try {
-    const svg = await renderSvg(src, theme);
+    const svg = await renderSvg(src);
     el.innerHTML = svg;
     el.classList.remove('is-error');
   } catch (e) {
@@ -56,6 +55,9 @@ function boot(): void {
   for (const el of els) io.observe(el);
 
   document.addEventListener('x-theme', () => {
+    void redrawAll();
+  });
+  document.addEventListener('x-palette', () => {
     void redrawAll();
   });
 }

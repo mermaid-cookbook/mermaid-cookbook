@@ -1,10 +1,10 @@
 // 落地页:讲清这个站是干什么的,然后把人送进编辑器或案例库。
 import landingView from '../views/landing.html';
 import { fill } from '../fill.js';
-import { SITE_CSS, SITE_SCRIPT, siteFooter, siteHeader } from '../site.js';
+import { SITE_CSS, siteScript, siteFooter, siteHeader } from '../site.js';
 import { esc, L } from '../i18n.js';
 import { link, pageSlots, urlPath, type PageCtx } from '../page.js';
-import { CONTRASTS, DIAGRAMS, EXAMPLES, GAP_COUNTS, SCENES } from '../data.js';
+import { CONTRASTS, DIAGRAMS, EXAMPLES, GAP_COUNTS, SCENES, SKINS } from '../data.js';
 import { htmlResponse } from '../http.js';
 
 
@@ -107,8 +107,8 @@ export function landingPage(ctx: PageCtx): string {
     linkGallery: link(ctx, '/gallery'),
     linkContrast: link(ctx, '/gallery/contrast'),
     css: `<style>${SITE_CSS}\n${landingCss}</style>`,
-    siteScript: SITE_SCRIPT,
-    header: siteHeader('home', l.lang, urlPath(ctx)),
+    siteScript: siteScript(SKINS),
+    header: siteHeader('home', l.lang, urlPath(ctx), SKINS),
     footer: siteFooter(l.lang),
     heroTitle: esc(heading),
     heroSub: esc(desc),

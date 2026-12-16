@@ -1,0 +1,507 @@
+[
+  {
+    "family": "neon",
+    "label": {
+      "en": "Neon glow",
+      "zh": "霓虹荧光"
+    },
+    "series": [
+      {
+        "light": "#FF2E88",
+        "dark": "#FF2E88"
+      },
+      {
+        "light": "#EFA500",
+        "dark": "#EFA500"
+      },
+      {
+        "light": "#00D5E6",
+        "dark": "#00D5E6"
+      },
+      {
+        "light": "#8FE829",
+        "dark": "#8FE829"
+      },
+      {
+        "light": "#9B5CFF",
+        "dark": "#9B5CFF"
+      }
+    ],
+    "neutrals": {
+      "ink": {
+        "light": "#0B0F14",
+        "dark": "#E6EDF3"
+      },
+      "text": {
+        "light": "#3A424D",
+        "dark": "#B8C4CF"
+      },
+      "muted": {
+        "light": "#6E7B89",
+        "dark": "#8B98A5"
+      },
+      "faint": {
+        "light": "#8B98A5",
+        "dark": "#6E7B89"
+      },
+      "grid": {
+        "light": "#E8ECF0",
+        "dark": "#1B2230"
+      },
+      "baseline": {
+        "light": "#D4DAE2",
+        "dark": "#232B3A"
+      },
+      "border": {
+        "light": "#E4E9EF",
+        "dark": "#1E2530"
+      },
+      "card": {
+        "light": "#FFFFFF",
+        "dark": "#0A0C12"
+      },
+      "halo": {
+        "light": "#FFFFFF",
+        "dark": "#111620"
+      }
+    }
+  },
+  {
+    "family": "macaron",
+    "label": {
+      "en": "Macaron candy",
+      "zh": "马卡龙糖果"
+    },
+    "series": [
+      {
+        "light": "#D83B30",
+        "dark": "#D83B30"
+      },
+      {
+        "light": "#34B373",
+        "dark": "#34B373"
+      },
+      {
+        "light": "#E8A471",
+        "dark": "#E8A471"
+      },
+      {
+        "light": "#DE6092",
+        "dark": "#DE6092"
+      },
+      {
+        "light": "#E6C621",
+        "dark": "#E6C621"
+      },
+      {
+        "light": "#B094E0",
+        "dark": "#B094E0"
+      },
+      {
+        "light": "#B4D8EF",
+        "dark": "#B4D8EF"
+      }
+    ],
+    "neutrals": {
+      "ink": {
+        "light": "#4A4045",
+        "dark": "#FAEEF2"
+      },
+      "text": {
+        "light": "#6B5F66",
+        "dark": "#E8D5DC"
+      },
+      "muted": {
+        "light": "#8C7F84",
+        "dark": "#BCA3AE"
+      },
+      "faint": {
+        "light": "#B6A9AE",
+        "dark": "#93818B"
+      },
+      "grid": {
+        "light": "#F0E2E5",
+        "dark": "#41333B"
+      },
+      "baseline": {
+        "light": "#E5D4D8",
+        "dark": "#4E3F47"
+      },
+      "border": {
+        "light": "#EDDFE2",
+        "dark": "#4A3B43"
+      },
+      "card": {
+        "light": "#FAF3EA",
+        "dark": "#33262D"
+      },
+      "halo": {
+        "light": "#FAF3EA",
+        "dark": "#3C2E36"
+      }
+    }
+  },
+  {
+    "family": "wabi-sabi",
+    "label": {
+      "en": "Wabi-sabi earth",
+      "zh": "侘寂土色"
+    },
+    "series": [
+      {
+        "light": "#879A79",
+        "dark": "#91A385"
+      },
+      {
+        "light": "#587656",
+        "dark": "#668863"
+      },
+      {
+        "light": "#A1795E",
+        "dark": "#AE8C75"
+      },
+      {
+        "light": "#AB9A8C",
+        "dark": "#B6A79A"
+      },
+      {
+        "light": "#CBC1AE",
+        "dark": "#CFC6B4"
+      }
+    ],
+    "neutrals": {
+      "ink": {
+        "light": "#3B342E",
+        "dark": "#EDE7DD"
+      },
+      "text": {
+        "light": "#5C5347",
+        "dark": "#D8CFC2"
+      },
+      "muted": {
+        "light": "#7A7062",
+        "dark": "#ABA08E"
+      },
+      "faint": {
+        "light": "#9C917F",
+        "dark": "#857B6A"
+      },
+      "grid": {
+        "light": "#D8CFC0",
+        "dark": "#3A342B"
+      },
+      "baseline": {
+        "light": "#C9BBA6",
+        "dark": "#453E33"
+      },
+      "border": {
+        "light": "#DDD3C4",
+        "dark": "#3E382F"
+      },
+      "card": {
+        "light": "#E8E0D5",
+        "dark": "#2B241C"
+      },
+      "halo": {
+        "light": "#E8E0D5",
+        "dark": "#332B22"
+      }
+    }
+  },
+  {
+    "family": "primer",
+    "label": {
+      "en": "GitHub Primer",
+      "zh": "GitHub Primer"
+    },
+    "series": [
+      {
+        "light": "#0969DA",
+        "dark": "#0969DA"
+      },
+      {
+        "light": "#1A7F37",
+        "dark": "#1A7F37"
+      },
+      {
+        "light": "#BC4C00",
+        "dark": "#BC4C00"
+      },
+      {
+        "light": "#8250DF",
+        "dark": "#8250DF"
+      },
+      {
+        "light": "#CF222E",
+        "dark": "#CF222E"
+      },
+      {
+        "light": "#BF3989",
+        "dark": "#BF3989"
+      },
+      {
+        "light": "#1B7C83",
+        "dark": "#1B7C83"
+      },
+      {
+        "light": "#9A6700",
+        "dark": "#9A6700"
+      }
+    ],
+    "neutrals": {
+      "ink": {
+        "light": "#1F2328",
+        "dark": "#E6EDF3"
+      },
+      "text": {
+        "light": "#59636E",
+        "dark": "#B0B8C1"
+      },
+      "muted": {
+        "light": "#656D76",
+        "dark": "#8C959F"
+      },
+      "faint": {
+        "light": "#8C959F",
+        "dark": "#6E7681"
+      },
+      "grid": {
+        "light": "#D0D7DE",
+        "dark": "#30363D"
+      },
+      "baseline": {
+        "light": "#AFB8C1",
+        "dark": "#3D444D"
+      },
+      "border": {
+        "light": "#D0D7DE",
+        "dark": "#262C36"
+      },
+      "card": {
+        "light": "#FFFFFF",
+        "dark": "#0D1117"
+      },
+      "halo": {
+        "light": "#FFFFFF",
+        "dark": "#161B22"
+      }
+    }
+  },
+  {
+    "family": "morandi",
+    "label": {
+      "en": "Morandi muted",
+      "zh": "莫兰迪灰调"
+    },
+    "series": [
+      {
+        "light": "#938276",
+        "dark": "#AA9C92"
+      },
+      {
+        "light": "#A8B69A",
+        "dark": "#BDC7B2"
+      },
+      {
+        "light": "#C9C2BA",
+        "dark": "#D7D1CC"
+      },
+      {
+        "light": "#919CAC",
+        "dark": "#A8B1BD"
+      },
+      {
+        "light": "#D1C2CC",
+        "dark": "#DCD0D8"
+      }
+    ],
+    "neutrals": {
+      "ink": {
+        "light": "#3F3A38",
+        "dark": "#E9E5E0"
+      },
+      "text": {
+        "light": "#5C5652",
+        "dark": "#CFC9C3"
+      },
+      "muted": {
+        "light": "#8A817A",
+        "dark": "#A69E96"
+      },
+      "faint": {
+        "light": "#A8A099",
+        "dark": "#8A837B"
+      },
+      "grid": {
+        "light": "#E3DDD3",
+        "dark": "#3A3631"
+      },
+      "baseline": {
+        "light": "#D6CFC5",
+        "dark": "#46413B"
+      },
+      "border": {
+        "light": "#E8E2D9",
+        "dark": "#3F3A35"
+      },
+      "card": {
+        "light": "#F5F2ED",
+        "dark": "#2A2724"
+      },
+      "halo": {
+        "light": "#F5F2ED",
+        "dark": "#332F2B"
+      }
+    }
+  },
+  {
+    "family": "nordic",
+    "label": {
+      "en": "Nordic cool",
+      "zh": "北欧冷调"
+    },
+    "series": [
+      {
+        "light": "#6B91A8",
+        "dark": "#85A4B7"
+      },
+      {
+        "light": "#DBA08F",
+        "dark": "#E2B9AC"
+      },
+      {
+        "light": "#A6C2D2",
+        "dark": "#C2D5DF"
+      },
+      {
+        "light": "#96B57F",
+        "dark": "#AFC89D"
+      },
+      {
+        "light": "#D9C178",
+        "dark": "#EAD08A"
+      },
+      {
+        "light": "#8FACC2",
+        "dark": "#ADBECD"
+      },
+      {
+        "light": "#C25C3D",
+        "dark": "#CE7D64"
+      }
+    ],
+    "neutrals": {
+      "ink": {
+        "light": "#2E3A40",
+        "dark": "#DFE8EC"
+      },
+      "text": {
+        "light": "#4E5E67",
+        "dark": "#B9C7CE"
+      },
+      "muted": {
+        "light": "#6E8290",
+        "dark": "#93A5B0"
+      },
+      "faint": {
+        "light": "#93A5B0",
+        "dark": "#74848E"
+      },
+      "grid": {
+        "light": "#E8EDF0",
+        "dark": "#313E48"
+      },
+      "baseline": {
+        "light": "#D5DEE3",
+        "dark": "#3D4B55"
+      },
+      "border": {
+        "light": "#E2E9ED",
+        "dark": "#2C3842"
+      },
+      "card": {
+        "light": "#F7F9FA",
+        "dark": "#1F2A33"
+      },
+      "halo": {
+        "light": "#F7F9FA",
+        "dark": "#263239"
+      }
+    }
+  },
+  {
+    "family": "salmon",
+    "label": {
+      "en": "Salmon finance",
+      "zh": "三文鱼金融报"
+    },
+    "series": [
+      {
+        "light": "#80855C",
+        "dark": "#ADAF86"
+      },
+      {
+        "light": "#8F1D3E",
+        "dark": "#C75B76"
+      },
+      {
+        "light": "#0E93C9",
+        "dark": "#5FAFD9"
+      },
+      {
+        "light": "#F07F2E",
+        "dark": "#F0A05E"
+      },
+      {
+        "light": "#5A648B",
+        "dark": "#8B96BE"
+      },
+      {
+        "light": "#B48A9E",
+        "dark": "#C9A6B2"
+      },
+      {
+        "light": "#0F6E75",
+        "dark": "#4E9CA3"
+      }
+    ],
+    "neutrals": {
+      "ink": {
+        "light": "#33302E",
+        "dark": "#EFE6D8"
+      },
+      "text": {
+        "light": "#524B44",
+        "dark": "#CFC2B0"
+      },
+      "muted": {
+        "light": "#7A6E64",
+        "dark": "#A99A88"
+      },
+      "faint": {
+        "light": "#9C8E80",
+        "dark": "#8C7E6E"
+      },
+      "grid": {
+        "light": "#E6D8C8",
+        "dark": "#3C332A"
+      },
+      "baseline": {
+        "light": "#D8C6B0",
+        "dark": "#4A3F33"
+      },
+      "border": {
+        "light": "#EADCC8",
+        "dark": "#453A2F"
+      },
+      "card": {
+        "light": "#FBEFE3",
+        "dark": "#2A211B"
+      },
+      "halo": {
+        "light": "#FBEFE3",
+        "dark": "#332921"
+      }
+    }
+  }
+]

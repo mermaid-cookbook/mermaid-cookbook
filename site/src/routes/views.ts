@@ -6,11 +6,11 @@
 //   mermaid echarts —— mermaid 画不了的那类图,用 ECharts 补
 import viewsView from '../views/views.html';
 import { fill } from '../fill.js';
-import { SITE_CSS, SITE_SCRIPT, siteFooter, siteHeader } from '../site.js';
+import { SITE_CSS, siteScript, siteFooter, siteHeader } from '../site.js';
 import { esc, L } from '../i18n.js';
 import { link, pageSlots, urlPath, type PageCtx } from '../page.js';
 import { htmlResponse } from '../http.js';
-import { VIEWS } from '../data.js';
+import { VIEWS, SKINS } from '../data.js';
 
 const DRAW_ORIGIN = 'https://x-cmd.com';
 
@@ -63,8 +63,8 @@ export function viewsPage(ctx: PageCtx): string {
     pageDesc: esc(desc),
     heading: esc(heading),
     css: `<style>${SITE_CSS}\n${viewsCss}</style>`,
-    siteScript: SITE_SCRIPT,
-    header: siteHeader('views', l.lang, urlPath(ctx)),
+    siteScript: siteScript(SKINS),
+    header: siteHeader('views', l.lang, urlPath(ctx), SKINS),
     footer: siteFooter(l.lang),
     kind: 'views',
     body: cards,
@@ -134,8 +134,8 @@ export function ssrPage(ctx: PageCtx): string {
     pageDesc: esc(desc),
     heading: esc(heading),
     css: `<style>${SITE_CSS}\n${viewsCss}</style>`,
-    siteScript: SITE_SCRIPT,
-    header: siteHeader('docs', l.lang, urlPath(ctx)),
+    siteScript: siteScript(SKINS),
+    header: siteHeader('docs', l.lang, urlPath(ctx), SKINS),
     footer: siteFooter(l.lang),
     kind: 'ssr',
     body: `
@@ -224,8 +224,8 @@ export function echartsPage(ctx: PageCtx): string {
     pageDesc: esc(desc),
     heading: esc(heading),
     css: `<style>${SITE_CSS}\n${viewsCss}</style>`,
-    siteScript: SITE_SCRIPT,
-    header: siteHeader('docs', l.lang, urlPath(ctx)),
+    siteScript: siteScript(SKINS),
+    header: siteHeader('docs', l.lang, urlPath(ctx), SKINS),
     footer: siteFooter(l.lang),
     kind: 'echarts',
     body: `

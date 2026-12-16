@@ -4,6 +4,7 @@
 // 不是一个前端按钮 —— 爬虫能顺着它走到另一种语言。
 import siteCss from './styles/site.css';
 import { altPath, esc, type Lang } from './i18n.js';
+import type { Skin } from './client/skins.js';
 
 export const SITE_CSS = siteCss;
 
@@ -33,7 +34,7 @@ export function icon(name: string, size = 16): string {
 export type NavKey = 'home' | 'gallery' | 'editor' | 'docs' | 'contrast' | 'views' | 'ssr' | 'echarts' | 'gaps';
 
 /** 顶栏。文案按当前语言给;语言切换是一个链接。 */
-export function siteHeader(active: NavKey, lang: Lang, path: string): string {
+export function siteHeader(active: NavKey, lang: Lang, path: string, skins: Skin[] = []): string {
   const t = (en: string, zh: string) => esc(lang === 'zh' ? zh : en);
   const cur = (key: NavKey) => (active === key ? ' aria-current="page"' : '');
   const other = altPath(path, lang === 'zh' ? 'en' : 'zh');
@@ -56,6 +57,9 @@ export function siteHeader(active: NavKey, lang: Lang, path: string): string {
   </nav>
 </div>
 <div class="nav-actions">
+  ${skins.length ? `<select class="palette-select" id="palette" aria-label="${t('Palette', '配色')}">
+${skins.map((k) => `    <option value="${esc(k.family)}">${esc(t(k.label.en, k.label.zh))}</option>`).join('\n')}
+  </select>` : ''}
   <button class="side-toggle" id="side-toggle" type="button" aria-label="Toggle categories">${icon('split', 15)}</button>
   <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle theme">${icon('sun', 15)}</button>
   <a class="lang-toggle" id="lang-toggle" href="${esc(other)}" hreflang="${lang === 'zh' ? 'en' : 'zh-CN'}" aria-label="Switch language">${icon('languages', 15)}<span>${esc(otherLabel)}</span></a>
@@ -80,7 +84,9 @@ export function siteFooter(lang: Lang): string {
  * 主题切换脚本。内联在 <head> 里 —— 主题要在首帧之前定下来,不然会闪一下。
  * 语言不在这里管:两种语言是两个 URL。
  */
-export const SITE_SCRIPT = `<script>
+export function siteScript(skins: Skin[] = []): string {
+  return `<script>
+window.__SKINS = ${JSON.stringify(skins).replace(/</g, '\\u003c')};
 (function () {
   var THEME_KEY = 'x_theme';
   function readCookie(name) {
@@ -94,6 +100,38 @@ export const SITE_SCRIPT = `<script>
   var theme = readCookie(THEME_KEY);
   if (!theme) theme = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
   document.documentElement.setAttribute('data-theme', theme);
+
+  // 配色:cookie 里的那套,首帧之前就把 CSS 变量铺好 —— 不闪
+  var PALETTE_KEY = 'x_palette';
+  function pick(family) {
+    var list = window.__SKINS || [];
+    var skin = null;
+    for (var i = 0; i < list.length; i++) if (list[i].family === family) skin = list[i];
+    if (!skin) skin = list[0];
+    if (!skin) return;
+    var dark = document.documentElement.getAttribute('data-theme') !== 'light';
+    function side(d) { return dark ? d.dark : d.light; }
+    function series(i) { var a = skin.series; return side(a[((i % a.length) + a.length) % a.length]); }
+    function rgba(hex, a) {
+      var h = hex.replace('#', '');
+      if (h.length === 3) h = h.split('').map(function (c) { return c + c; }).join('');
+      var n = parseInt(h, 16);
+      return 'rgba(' + ((n >> 16) & 255) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')';
+    }
+    var r = document.documentElement.style;
+    r.setProperty('--accent', series(0));
+    r.setProperty('--accent-ink', '#0a0c12');
+    r.setProperty('--accent-soft', rgba(series(0), dark ? 0.18 : 0.14));
+    r.setProperty('--accent-2', series(1));
+    r.setProperty('--accent-3', series(2));
+    r.setProperty('--draw', series(3));
+    r.setProperty('--draw-soft', rgba(series(3), 0.16));
+    r.setProperty('--skin-ink', side(skin.neutrals.ink));
+    r.setProperty('--skin-muted', side(skin.neutrals.muted));
+    r.setProperty('--skin-grid', side(skin.neutrals.grid));
+  }
+  var family = readCookie(PALETTE_KEY) || 'neon';
+  pick(family);
 
   function paintTheme() {
     var btn = document.getElementById('theme-toggle');
@@ -112,6 +150,15 @@ export const SITE_SCRIPT = `<script>
   if (document.body) paintSide();
   else document.addEventListener('DOMContentLoaded', paintSide);
 
+  document.addEventListener('change', function (e) {
+    var t = e.target;
+    if (t instanceof HTMLSelectElement && t.id === 'palette') {
+      writeCookie(PALETTE_KEY, t.value);
+      pick(t.value);
+      document.dispatchEvent(new CustomEvent('x-palette', { detail: { family: t.value } }));
+    }
+  });
+
   document.addEventListener('click', function (e) {
     var t = e.target;
     if (!(t instanceof Element)) return;
@@ -124,8 +171,10 @@ export const SITE_SCRIPT = `<script>
       document.documentElement.setAttribute('data-theme', next);
       writeCookie(THEME_KEY, next);
       paintTheme();
+      pick(readCookie(PALETTE_KEY) || 'neon');
       document.dispatchEvent(new CustomEvent('x-theme', { detail: { theme: next } }));
     }
   });
 })();
 </script>`;
+}

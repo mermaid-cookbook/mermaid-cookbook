@@ -6,6 +6,8 @@
 //
 // 加载路径写成变量,esbuild 就不会把它当静态依赖打进包里(它会原样留在浏览器端)。
 
+import { allSkins, currentSkin, mermaidTheme } from './skins';
+
 type MermaidApi = {
   initialize: (cfg: Record<string, unknown>) => void;
   render: (id: string, text: string) => Promise<{ svg: string }>;
@@ -78,11 +80,27 @@ function enqueue<T>(fn: () => Promise<T>, priority = false): Promise<T> {
   });
 }
 
-/** 渲染成 SVG 字符串。theme 每次渲染前重设 —— mermaid 的配置是全局的。 */
-export async function renderSvg(src: string, theme: string, priority = false): Promise<string> {
+/**
+ * 渲染成 SVG 字符串。
+ *
+ * 配色用站上当前那套(默认 neon):theme=base 把颜色全交给我们定,
+ * themeVariables 由皮肤翻译而来 —— 图和站的强调色是一套。
+ * mermaid 的配置是全局的,所以每次渲染前都要重设。
+ */
+export async function renderSvg(src: string, priority = false): Promise<string> {
   const m = await loadMermaid();
+  const skin = currentSkin(allSkins());
+  const dark = document.documentElement.getAttribute('data-theme') !== 'light';
   return enqueue(async () => {
-    m.initialize({ startOnLoad: false, securityLevel: 'strict', theme, flowchart: { htmlLabels: true } });
+    m.initialize({
+      startOnLoad: false,
+      securityLevel: 'strict',
+      theme: 'base',
+      // 不开 darkMode —— 开了它会换成 dark 主题,那套自己算 nodeBkg/mainBkg,
+      // 我们给的底色就被覆盖了。要什么颜色,自己给全。
+      themeVariables: mermaidTheme(skin, dark),
+      flowchart: { htmlLabels: true },
+    });
     const { svg } = await m.render(`mmd-${Date.now().toString(36)}-${seq++}`, src);
     return svg;
   }, priority);

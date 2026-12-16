@@ -4,10 +4,10 @@
 // 底下写清楚差在哪。左边是浏览器里现画的 mermaid,右边是 x-cmd.com/draw 的正式产物。
 import galleryView from '../views/gallery.html';
 import { fill } from '../fill.js';
-import { SITE_CSS, SITE_SCRIPT, siteFooter, siteHeader } from '../site.js';
+import { SITE_CSS, siteScript, siteFooter, siteHeader } from '../site.js';
 import { esc, L } from '../i18n.js';
 import { link, pageSlots, urlPath, type PageCtx } from '../page.js';
-import { CONTRASTS, GAP_COUNTS, GAP_ROWS } from '../data.js';
+import { CONTRASTS, GAP_COUNTS, GAP_ROWS, SKINS } from '../data.js';
 import { htmlResponse } from '../http.js';
 
 
@@ -56,8 +56,8 @@ export function contrastPage(ctx: PageCtx): string {
     pageDesc: esc(desc),
     heading: esc(heading),
     css: `<style>${SITE_CSS}\n${cmpCss}</style>`,
-    siteScript: SITE_SCRIPT,
-    header: siteHeader('contrast', l.lang, urlPath(ctx)),
+    siteScript: siteScript(SKINS),
+    header: siteHeader('contrast', l.lang, urlPath(ctx), SKINS),
     footer: siteFooter(l.lang),
     nav: '',
     filters: '',
@@ -134,8 +134,8 @@ export function gapsPage(ctx: PageCtx): string {
     pageDesc: esc(desc),
     heading: esc(heading),
     css: `<style>${SITE_CSS}\n${gapCss}</style>`,
-    siteScript: SITE_SCRIPT,
-    header: siteHeader('docs', l.lang, urlPath(ctx)),
+    siteScript: siteScript(SKINS),
+    header: siteHeader('docs', l.lang, urlPath(ctx), SKINS),
     footer: siteFooter(l.lang),
     nav: '',
     filters: '',

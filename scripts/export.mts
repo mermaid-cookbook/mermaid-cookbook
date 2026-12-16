@@ -12,6 +12,7 @@ import { SCENES } from '../data/src/scenes.js';
 import { CONTRASTS } from '../data/src/contrasts.js';
 import { GAP_ROWS, GAP_COUNTS } from '../data/src/gaps.js';
 import { DOCS, SNIPPETS } from '../data/src/snippets.js';
+import { SKINS } from '../data/src/skins.js';
 
 const out = process.argv[2];
 if (!out) {
@@ -39,6 +40,7 @@ write('diagrams.json', DIAGRAMS.map((d) => ({
 })));
 
 write('groups.json', GROUPS);
+write('skins.json', SKINS);
 
 write('examples.json', EXAMPLES.map((e) => ({
   id: e.id, diagram: e.diagram, title: e.title, intent: e.intent, tags: e.tags, src: e.src,

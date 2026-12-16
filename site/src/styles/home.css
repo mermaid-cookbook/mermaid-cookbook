@@ -162,3 +162,16 @@ body.side-off .side { padding: 0; border-right: 0; opacity: 0; pointer-events: n
 
 .src-head{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:11px;color:var(--faint);letter-spacing:.05em;text-transform:uppercase;margin-bottom:8px}
 .panel-kind{margin-left:auto;font-size:11px;color:var(--faint);font-family:var(--mono)}
+
+.panel-related{margin-top:20px;border-top:1px solid var(--line);padding-top:16px}
+.rel-block{margin-bottom:16px}
+.rel-head{font-size:11px;color:var(--faint);letter-spacing:.05em;text-transform:uppercase;margin-bottom:8px}
+.rel-draw{border:1px solid var(--line);border-radius:9px;background:var(--panel-2);padding:10px;overflow:auto}
+.rel-draw img{max-width:100%;height:auto;display:block;margin:0 auto}
+.rel-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.rel-card{display:flex;flex-direction:column;gap:3px;text-align:left;font:inherit;color:var(--ink);
+  background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:8px 10px;cursor:pointer;
+  transition:border-color .13s ease,background-color .13s ease}
+.rel-card:hover{border-color:var(--accent);background:var(--accent-soft)}
+.rel-card-title{font-size:12.5px;line-height:1.35}
+.rel-card-kind{font-size:10.5px;color:var(--faint);font-family:var(--mono)}

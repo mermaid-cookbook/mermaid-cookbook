@@ -3,11 +3,11 @@
 // 打开就是一堆样例 —— 没有介绍段,没有入口卡。所有别的页面收在顶栏导航里。
 import homeView from '../views/home.html';
 import { fill } from '../fill.js';
-import { SITE_CSS, SITE_SCRIPT, siteFooter, siteHeader } from '../site.js';
+import { SITE_CSS, siteScript, siteFooter, siteHeader } from '../site.js';
 import { esc, L } from '../i18n.js';
 import { link, pageSlots, urlPath, type PageCtx } from '../page.js';
 import { htmlResponse } from '../http.js';
-import { DIAGRAMS, EXAMPLES, GROUPS, SCENES } from '../data.js';
+import { DIAGRAMS, EXAMPLES, GROUPS, SCENES, SKINS } from '../data.js';
 import homeCss from '../styles/home.css';
 
 /** 一张卡 —— 展开看示例的入口 */
@@ -82,6 +82,11 @@ function clientData(): string {
   const payload = {
     examples: EXAMPLES.map((e) => {
       const spec = DIAGRAMS.find((d) => d.id === e.diagram);
+      // 相关的 mermaid 样例:同族优先,再补同标签的
+      const sameType = EXAMPLES.filter((x) => x.diagram === e.diagram && x.id !== e.id).map((x) => x.id);
+      const sameTag = EXAMPLES.filter(
+        (x) => x.id !== e.id && !sameType.includes(x.id) && x.tags.some((t) => e.tags.includes(t)),
+      ).map((x) => x.id);
       return {
         id: e.id,
         diagram: e.diagram,
@@ -91,6 +96,9 @@ function clientData(): string {
         intent: e.intent,
         src: e.src,
         tags: e.tags,
+        // draw 能不能吃同一份源码
+        drawUrl: spec?.draw?.via === 'source' ? `https://x-cmd.com/draw/mermaid?m=${encodeURIComponent(e.src)}` : null,
+        related: [...sameType, ...sameTag].slice(0, 6),
       };
     }),
     scenes: SCENES.map((s) => ({ id: s.id, title: s.title, examples: s.examples })),
@@ -112,8 +120,8 @@ export function homePage(ctx: PageCtx): string {
     pageDesc: esc(desc),
     heading: esc(heading),
     css: `<style>${SITE_CSS}\n${homeCss}</style>`,
-    siteScript: SITE_SCRIPT,
-    header: siteHeader('home', l.lang, urlPath(ctx)),
+    siteScript: siteScript(SKINS),
+    header: siteHeader('home', l.lang, urlPath(ctx), SKINS),
     footer: siteFooter(l.lang),
     navHead: l.raw('Categories', '分类'),
     nav: sideNav(l),
