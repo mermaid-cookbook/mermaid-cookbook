@@ -98,6 +98,7 @@ export function gallerySelOf(path: string): GallerySel {
 export function galleryPage(ctx: PageCtx, sel: GallerySel): string {
   const l = new L(ctx.lang);
   let shown: Example[] = [];
+  let sub = '';
   let heading = l.raw('Example gallery', '案例库');
   let desc = l.raw(
     'Every diagram type mermaid has, with real examples — and what each one is for.',
@@ -113,7 +114,9 @@ export function galleryPage(ctx: PageCtx, sel: GallerySel): string {
     const spec = DIAGRAMS.find((d) => d.id === sel.kind)!;
     shown = EXAMPLES.filter((e) => e.diagram === sel.kind);
     heading = l.raw(spec.title.en, spec.title.zh);
+    // 用途在下面的 lead 块里已经讲过一遍 —— 正文不重复,但 meta 要有
     desc = l.raw(spec.purpose.en, spec.purpose.zh);
+    sub = '';
   } else {
     shown = EXAMPLES;
   }
@@ -149,6 +152,7 @@ ${SNIPPETS[kind.id].map((sn) => `    <div class="kind-snip"><div class="kind-sni
     ...pageSlots(ctx),
     pageTitle: esc(pageTitle),
     pageDesc: esc(desc),
+    pageSub: esc(sub || desc),
     heading: esc(heading),
     pageDesc2: '',
     css: `<style>${SITE_CSS}\n${galleryCss}</style>`,
@@ -193,4 +197,18 @@ const galleryCss = `
 .ex-details .code{margin-top:8px;max-height:280px}
 .ex-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:4px}
 .empty-note{color:var(--muted)}
+
+/* 图种页的首屏 —— 给 SEO,也给读 */
+.kind-lead{margin:0 0 28px;padding:20px 22px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius)}
+.kind-purpose{font-size:15.5px;color:var(--ink);margin:0 0 12px;max-width:70ch}
+.kind-kw{margin:0 0 4px}
+.kind-kw code{font-family:var(--mono);font-size:12px;color:var(--accent);background:var(--accent-soft);border-radius:6px;padding:1px 7px;margin-right:6px}
+.kind-snips{margin:20px 0 6px}
+.kind-snips h2{font-size:12px;color:var(--faint);font-weight:600;letter-spacing:.05em;text-transform:uppercase;margin:0 0 12px}
+.kind-snip{margin-bottom:14px}
+.kind-snip-label{font-size:12px;color:var(--muted);margin-bottom:6px}
+.kind-draw{font-size:13px;color:var(--muted);margin:16px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.kind-draw b{color:var(--draw)}
+.kind-docs{font-size:12.5px;margin:10px 0 0}
+.kind-docs a{color:var(--accent)}
 `;
