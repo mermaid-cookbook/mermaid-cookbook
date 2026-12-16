@@ -194,7 +194,7 @@ const galleryCss = `
 .ex-details summary::-webkit-details-marker{display:none}
 .ex-details summary::before{content:'▸ ';color:var(--faint)}
 .ex-details[open] summary::before{content:'▾ '}
-.ex-details .code{margin-top:8px;max-height:280px}
+.ex-details .code{margin-top:8px;max-height:280px;overflow:auto}
 .ex-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:4px}
 .empty-note{color:var(--muted)}
 
