@@ -1,0 +1,21 @@
+import puppeteer from 'puppeteer-core';
+const base = process.argv[2] ?? 'http://localhost:8936';
+const b = await puppeteer.launch({ executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: true, args: ['--no-sandbox'] });
+const pg = await b.newPage();
+await pg.setViewport({ width: 1400, height: 900 });
+await pg.goto(base + '/', { waitUntil: 'networkidle2' });
+await pg.waitForSelector('.ex-fig svg', { timeout: 30000 });
+await new Promise(r => setTimeout(r, 2500));
+await pg.evaluate(() => document.querySelector('.ex').click());
+await pg.waitForSelector('.panel.on', { timeout: 15000 });
+await new Promise(r => setTimeout(r, 1500));
+const url = await pg.evaluate(() => location.search);
+console.log('点开预览后 URL =', url);
+// 直接访问那个 URL,面板应该自己打开
+const pg2 = await b.newPage();
+await pg2.setViewport({ width: 1400, height: 900 });
+await pg2.goto(base + '/' + url, { waitUntil: 'networkidle2' });
+await pg2.waitForSelector('.panel.on', { timeout: 20000 });
+console.log('直接访问该 URL → 面板已打开:', await pg2.evaluate(() => document.querySelector('#p-title')?.textContent));
+await pg2.screenshot({ path: '.tmp/shots/deeplink.png' });
+await b.close();

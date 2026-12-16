@@ -8,10 +8,11 @@ import { SITE_CSS, siteScript, siteFooter, siteHeader } from '../site.js';
 import { esc, L } from '../i18n.js';
 import { link, pageSlots, urlPath, type PageCtx } from '../page.js';
 import { htmlResponse } from '../http.js';
+import { jsonLd } from '../jsonld.js';
 
 
 
-import { DIAGRAMS, EXAMPLES, GROUPS, SCENES, SKINS } from '../data.js';
+import { DIAGRAMS, EXAMPLES, GROUPS, SCENES, SKINS, SNIPPETS } from '../data.js';
 import type { Example } from '../data/types.js';
 
 const DRAW_ORIGIN = 'https://x-cmd.com';
@@ -34,7 +35,7 @@ export function exampleCard(ctx: PageCtx, ex: Example, l: L): string {
   </div>
   <p class="ex-intent">${esc(l.raw(ex.intent.en, ex.intent.zh))}</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>${l.t('Source', '源码')}</summary>
     <pre class="code ex-src">${esc(ex.src)}</pre>
   </details>
@@ -117,7 +118,32 @@ export function galleryPage(ctx: PageCtx, sel: GallerySel): string {
     shown = EXAMPLES;
   }
 
-  const pageTitle = `${heading} · ${l.raw('Mermaid', 'Mermaid')}`;
+  // 每个图种一个专门的页 —— 给 SEO:标题里带图种名,首屏说清「它是干什么的」
+  const kind = sel.kind ? DIAGRAMS.find((d) => d.id === sel.kind) : undefined;
+  const pageTitle = kind
+    ? l.raw(
+        `Mermaid ${kind.title.en} — ${shown.length} examples, syntax and when to use it`,
+        `Mermaid ${kind.title.zh} —— ${shown.length} 个样例、语法与什么时候用`,
+      )
+    : `${heading} · ${l.raw('Mermaid Cookbook', 'Mermaid Cookbook')}`;
+
+  // 图种页的首屏:用途、关键字、语法速查、什么时候别用
+  const kindLead = kind
+    ? `<section class="kind-lead">
+  <p class="kind-purpose">${esc(l.raw(kind.purpose.en, kind.purpose.zh))}</p>
+  <p class="kind-kw"><code>${esc(kind.keywords[0])}</code>${kind.keywords.length > 1 ? ` <code>${esc(kind.keywords[1])}</code>` : ''}</p>
+  ${SNIPPETS[kind.id]?.length
+      ? `<div class="kind-snips">
+    <h2>${l.raw('Syntax', '语法')}</h2>
+${SNIPPETS[kind.id].map((sn) => `    <div class="kind-snip"><div class="kind-snip-label">${esc(sn.label)}</div><pre class="code">${esc(sn.code)}</pre></div>`).join('\n')}
+  </div>`
+      : ''}
+  ${kind.draw
+      ? `<p class="kind-draw"><b>${l.raw('x-cmd/draw', 'x-cmd/draw')}</b> — ${esc(l.raw(kind.draw.note.en, kind.draw.note.zh))}</p>`
+      : ''}
+  ${kind.docs ? `<p class="kind-docs"><a href="${esc(kind.docs)}" target="_blank" rel="noopener">${l.raw('Official Mermaid docs', 'Mermaid 官方文档')} ↗</a></p>` : ''}
+</section>`
+      : '';
 
   return fill(galleryView, {
     ...pageSlots(ctx),
@@ -130,6 +156,8 @@ export function galleryPage(ctx: PageCtx, sel: GallerySel): string {
     header: siteHeader(sel.scene || sel.kind ? 'gallery' : 'home', l.lang, urlPath(ctx), SKINS),
     footer: siteFooter(l.lang),
     nav: sideNav(ctx, l, sel.kind ?? '', sel.scene ?? ''),
+    lead: kindLead,
+    jsonLd: jsonLd(ctx, { kind, examples: shown.length }),
     filters: '',
     cards: shown.map((e) => exampleCard(ctx, e, l)).join(''),
     emptyText: l.t('No example here yet.', '这一类还没有例子。'),

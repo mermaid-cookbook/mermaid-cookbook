@@ -143,6 +143,13 @@ window.__SKINS = ${JSON.stringify(skins).replace(/</g, '\\u003c')};
   }
   var family = readCookie(PALETTE_KEY) || 'primer';
   pick(family);
+  // 下拉的值要跟 cookie 一致 —— 不然它永远显示第一项
+  function syncSelect() {
+    var sel = document.getElementById('palette');
+    if (sel) sel.value = family;
+  }
+  if (document.body) syncSelect();
+  else document.addEventListener('DOMContentLoaded', syncSelect);
 
   function paintTheme() {
     var btn = document.getElementById('theme-toggle');

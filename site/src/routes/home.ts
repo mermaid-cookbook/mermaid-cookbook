@@ -124,6 +124,8 @@ function clientData(): string {
         intent: e.intent,
         src: e.src,
         tags: e.tags,
+        // 色相:同一个图种里轮着换 —— 整片 gallery 才不是一片同色
+        hue: EXAMPLES.findIndex((x) => x.id === e.id) % 7,
         // draw 能不能吃同一份源码
         drawUrl: spec?.draw?.via === 'source' ? `https://x-cmd.com/draw/mermaid?m=${encodeURIComponent(e.src)}` : null,
         // draw 上更好的画法(按图种)

@@ -16,6 +16,7 @@ interface Payload {
     intent: { en: string; zh: string };
     src: string;
     tags: string[];
+    hue: number;
     drawUrl: string | null;
     drawAngles: { id: string; requirement: { en: string; zh: string }; angle: { en: string; zh: string }; engine: string; url: string }[];
     related: string[];
@@ -89,7 +90,7 @@ function queueRender(card: HTMLElement): void {
   const fig = card.querySelector<HTMLElement>('.ex-diagram');
   if (!fig) return;
   rendered.add(card);
-  void draw(fig, ex.src);
+  void draw(fig, ex.src, false, ex.hue ?? 0);
 }
 
 /**
@@ -105,9 +106,9 @@ function naturalize(svg: string): string {
   return svg.replace(/width="100%"/, `width="${w}"`).replace(/\s*style="max-width:[^"]*"/, '');
 }
 
-async function draw(fig: HTMLElement, src: string, priority = false): Promise<void> {
+async function draw(fig: HTMLElement, src: string, priority = false, hue = 0): Promise<void> {
   try {
-    fig.innerHTML = naturalize(await renderSvg(src, priority));
+    fig.innerHTML = naturalize(await renderSvg(src, priority, hue));
   } catch (e) {
     const loc = locateError(src, e);
     fig.innerHTML = `<p class="fig-err">${loc.line}: ${escapeHtml(loc.message.split('\n')[0])}</p>`;
@@ -124,10 +125,16 @@ const panel = $('#panel');
 const scrim = $('#scrim');
 let lastFocus: HTMLElement | null = null;
 
-async function openPanel(id: string): Promise<void> {
+async function openPanel(id: string, push = true): Promise<void> {
   const ex = byId.get(id);
   if (!ex || !panel) return;
   lastFocus = document.activeElement as HTMLElement | null;
+  // URL 跟着变 —— 这一张图能被分享、能被收藏,后退也能回到上一个
+  if (push && new URLSearchParams(location.search).get('e') !== id) {
+    const url = new URL(location.href);
+    url.searchParams.set('e', id);
+    history.pushState({ e: id }, '', url);
+  }
 
   const t = (v: { en: string; zh: string }) => (isZh ? v.zh : v.en);
   const title = $('#p-title');
@@ -194,11 +201,15 @@ ${angles.map((a) => `    <figure class="rel-angle">
     panel?.classList.add('on');
   });
   document.body.style.overflow = 'hidden';
-  if (fig) void draw(fig, ex.src, true);
+  if (fig) void draw(fig, ex.src, true, ex.hue ?? 0);
 }
 
-function closePanel(): void {
+function closePanel(pop = true): void {
   if (!panel) return;
+  if (pop && new URLSearchParams(location.search).get('e')) {
+    history.back();
+    return;
+  }
   panel.classList.remove('on');
   scrim?.classList.remove('on');
   document.body.style.overflow = '';
@@ -273,8 +284,8 @@ function boot(): void {
     if (open?.dataset.open) void openPanel(open.dataset.open);
   });
 
-  $('#p-close')?.addEventListener('click', closePanel);
-  scrim?.addEventListener('click', closePanel);
+  $('#p-close')?.addEventListener('click', () => closePanel());
+  scrim?.addEventListener('click', () => closePanel());
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
@@ -301,12 +312,32 @@ function boot(): void {
   });
 
   // 首屏:URL 里带着搜索词就先填上
-  const q0 = new URLSearchParams(location.search).get('q');
+  const params0 = new URLSearchParams(location.search);
+  const q0 = params0.get('q');
   if (q0 && input) {
     input.value = q0;
     query = q0.trim().toLowerCase();
   }
   apply();
+
+  // 首屏:URL 里点名了某一张,直接把它打开
+  const e0 = params0.get('e');
+  if (e0 && byId.has(e0)) void openPanel(e0, false);
+
+  // 前进后退:面板跟着 URL 走
+  window.addEventListener('popstate', () => {
+    const id = new URLSearchParams(location.search).get('e');
+    if (id && byId.has(id)) void openPanel(id, false);
+    else if (panel && !panel.hasAttribute('hidden')) {
+      panel.classList.remove('on');
+      scrim?.classList.remove('on');
+      document.body.style.overflow = '';
+      window.setTimeout(() => {
+        panel?.setAttribute('hidden', '');
+        scrim?.setAttribute('hidden', '');
+      }, 240);
+    }
+  });
 
   // 滚到眼前才画
   const io = new IntersectionObserver((entries) => {
@@ -325,7 +356,7 @@ function boot(): void {
       const id = card.dataset.id;
       const ex = id ? byId.get(id) : undefined;
       const fig = card.querySelector<HTMLElement>('.ex-diagram');
-      if (ex && fig) void draw(fig, ex.src);
+      if (ex && fig) void draw(fig, ex.src, false, ex.hue ?? 0);
     }
   });
   document.addEventListener('x-theme', () => {
@@ -333,7 +364,7 @@ function boot(): void {
       const id = card.dataset.id;
       const ex = id ? byId.get(id) : undefined;
       const fig = card.querySelector<HTMLElement>('.ex-diagram');
-      if (ex && fig) void draw(fig, ex.src);
+      if (ex && fig) void draw(fig, ex.src, false, ex.hue ?? 0);
     }
   });
 }

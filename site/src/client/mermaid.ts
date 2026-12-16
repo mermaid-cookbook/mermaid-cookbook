@@ -87,7 +87,7 @@ function enqueue<T>(fn: () => Promise<T>, priority = false): Promise<T> {
  * themeVariables 由皮肤翻译而来 —— 图和站的强调色是一套。
  * mermaid 的配置是全局的,所以每次渲染前都要重设。
  */
-export async function renderSvg(src: string, priority = false): Promise<string> {
+export async function renderSvg(src: string, priority = false, hue = 0): Promise<string> {
   const m = await loadMermaid();
   const skin = currentSkin(allSkins());
   const dark = document.documentElement.getAttribute('data-theme') !== 'light';
@@ -98,7 +98,7 @@ export async function renderSvg(src: string, priority = false): Promise<string> 
       theme: 'base',
       // 不开 darkMode —— 开了它会换成 dark 主题,那套自己算 nodeBkg/mainBkg,
       // 我们给的底色就被覆盖了。要什么颜色,自己给全。
-      themeVariables: mermaidTheme(skin, dark),
+      themeVariables: mermaidTheme(skin, dark, hue),
       flowchart: { htmlLabels: true },
     });
     const { svg } = await m.render(`mmd-${Date.now().toString(36)}-${seq++}`, src);

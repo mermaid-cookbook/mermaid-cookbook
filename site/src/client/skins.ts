@@ -64,13 +64,18 @@ function side(skin: Skin, dark: boolean): (d: Duo) => string {
  * mermaid 的 `base` 主题把所有颜色都交给我们定 —— 不定的地方它会自己算,
  * 所以这里该给的都给全,不然一半颜色是它猜的,一眼就看出来不搭。
  */
-export function mermaidTheme(skin: Skin, dark: boolean): Record<string, unknown> {
+export function mermaidTheme(skin: Skin, dark: boolean, hue = 0): Record<string, unknown> {
   const n = side(skin, dark);
-  const s = (i: number): string => n(skin.series[((i % skin.series.length) + skin.series.length) % skin.series.length]);
   // 节点底色:系列色淡淡地铺在卡片色上 —— 全黑底 + 全黑描边,图看着还是灰的
   const card = n(skin.neutrals.card);
   const halo = n(skin.neutrals.halo);
   const tint = (hex: string, over: string, t: number): string => mix(hex, over, t);
+  // 色相轮着换:整片 gallery 才不会是一片同色;
+  // 再往卡片色上压一压:满饱和的框线太抢眼,压过之后是「柔和但有颜色」。
+  const s = (i: number): string => {
+    const raw = n(skin.series[((i + hue) % skin.series.length + skin.series.length) % skin.series.length]);
+    return mix(raw, card, dark ? 0.34 : 0.26);
+  };
 
   const vars: Record<string, unknown> = {
     background: n(skin.neutrals.halo),
