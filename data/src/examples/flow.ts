@@ -1176,4 +1176,255 @@ export const FLOW_EXAMPLES: Example[] = [
   Deploy --> Verify
   Verify --> Announce`,
   },
+
+  // ── 补齐薄的几类 ────────────────────────────────────────────────────────
+  {
+    id: 'flow-elk-module-graph',
+    diagram: 'flowchart-elk',
+    title: { en: 'A dense module graph', zh: '一张密的模块依赖图' },
+    intent: {
+      en: 'Where ELK earns its keep: a graph with many crossing edges that dagre lays out badly.',
+      zh: 'ELK 什么时候值:边很多交叉、dagre 排得很糟的那种图。',
+    },
+    tags: ['dependencies', 'layout', 'code'],
+    src: `flowchart-elk LR
+  core[core] --> parser[parser]
+  core --> http[http]
+  core --> jobs[jobs]
+  parser --> lexer[lexer]
+  parser --> ast[ast]
+  http --> auth[auth]
+  http --> db[db]
+  http --> render[render]
+  jobs --> queue[queue]
+  jobs --> metrics[metrics]
+  auth --> db
+  render --> ast
+  render --> assets[assets]
+  metrics --> db
+  queue --> worker[worker]
+  worker --> db`,
+  },
+  {
+    id: 'flow-elk-state-machine',
+    diagram: 'flowchart-elk',
+    title: { en: 'A state machine laid out by ELK', zh: '用 ELK 排的状态机' },
+    intent: {
+      en: 'The same states and transitions, with the layout engine picking the placement.',
+      zh: '同样的状态与迁移,位置交给排版引擎定。',
+    },
+    tags: ['state', 'layout'],
+    src: `flowchart-elk TD
+  draft[Draft] --> review[In review]
+  review --> changes[Changes requested]
+  changes --> draft
+  review --> approved[Approved]
+  approved --> published[Published]
+  published --> archived[Archived]`,
+  },
+  {
+    id: 'arch-cloud-and-onprem',
+    diagram: 'architecture',
+    title: { en: 'Cloud and on-premise side by side', zh: '云与本地并排' },
+    intent: {
+      en: 'A hybrid estate: what runs in the cloud, what stays in the data centre, and how they talk.',
+      zh: '混合架构:哪些在云上、哪些留在机房,以及它们怎么说话。',
+    },
+    tags: ['architecture', 'hybrid', 'infra'],
+    src: `architecture-beta
+  group cloud(cloud)[Cloud]
+
+  service cdn(cloud)[CDN] in cloud
+  service api(server)[API gateway] in cloud
+  service store(database)[Object storage] in cloud
+
+  group onprem(server)[On-premise]
+
+  service core(server)[Core services] in onprem
+  service vault(server)[Secrets vault] in onprem
+  service db(database)[Primary database] in onprem
+
+  cdn:R --> L:api
+  api:B --> T:store
+  api:R --> L:core
+  core:L --> R:vault
+  core:B --> T:db`,
+  },
+  {
+    id: 'arch-event-driven',
+    diagram: 'architecture',
+    title: { en: 'An event-driven estate', zh: '一套事件驱动的架构' },
+    intent: {
+      en: 'Who produces events, who consumes them, and where the contracts live.',
+      zh: '谁生产事件、谁消费、契约放在哪。',
+    },
+    tags: ['architecture', 'events', 'async'],
+    src: `architecture-beta
+  group edge(cloud)[Edge]
+
+  service web(server)[Web] in edge
+  service api(server)[API] in edge
+
+  group core(cloud)[Core]
+
+  service bus(server)[Event bus] in core
+  service orders(server)[Order service] in core
+  service billing(server)[Billing service] in core
+  service store(database)[Event store] in core
+
+  web:R --> L:api
+  api:B --> T:bus
+  bus:R --> L:orders
+  bus:B --> T:billing
+  orders:B --> T:store`,
+  },
+  {
+    id: 'block-sensor-pipeline',
+    diagram: 'block',
+    title: { en: 'A sensor pipeline', zh: '一条传感器流水线' },
+    intent: {
+      en: 'Blocks in a row with the signal moving left to right — the shape of an embedded pipeline.',
+      zh: '一排方块,信号从左走到右 —— 嵌入式流水线的形状。',
+    },
+    tags: ['hardware', 'pipeline', 'block'],
+    src: `block-beta
+  columns 1
+  sensor(("Sensor")) --> amp["Amplifier"] --> adc["ADC"] --> mcu["MCU"] --> radio[("Radio")]` ,
+  },
+  {
+    id: 'packet-ipv4-header',
+    diagram: 'packet',
+    title: { en: 'IPv4 header', zh: 'IPv4 头部' },
+    intent: {
+      en: 'The other header everyone has seen in a textbook — field by field.',
+      zh: '另一个教科书里人人见过的头部 —— 一个字段一个字段。',
+    },
+    tags: ['network', 'protocol', 'ip'],
+    src: `packet-beta
+  title "IPv4 Header"
+  0-3: "Version / IHL"
+  4-7: "DSCP / ECN"
+  8-15: "Total Length"
+  16-31: "Identification"
+  32-47: "Flags / Fragment Offset"
+  48-63: "TTL / Protocol"
+  64-79: "Header Checksum"
+  80-95: "Source Address"
+  96-111: "Destination Address"`,
+  },
+  {
+    id: 'usecase-content-publishing',
+    diagram: 'usecase',
+    title: { en: 'Publishing content', zh: '内容发布的用例' },
+    intent: {
+      en: 'The publishing flow, with the reader who only ever sees the published side.',
+      zh: '发布流程,以及只看得到已发布那一面的读者。',
+    },
+    tags: ['usecase', 'content', 'requirements'],
+    src: `usecase-beta
+  direction LR
+  actor Author("Author")
+  actor Editor("Editor")
+  actor Reader("Reader")
+
+  systemBoundary "CMS"
+    Write("Write a draft")
+    Review("Review")
+    Publish("Publish")
+    Subscribe("Subscribe")
+    Notify("Get notified")
+  end
+
+  Author --> Write
+  Author --> Subscribe
+  Editor --> Review
+  Editor --> Publish
+  Reader --> Subscribe
+  Publish ..> : include Notify`,
+  },
+  {
+    id: 'swimlane-support-escalation',
+    diagram: 'swimlane',
+    title: { en: 'Escalating a support ticket', zh: '工单升级' },
+    intent: {
+      en: 'A ticket walking up through support tiers, with the timeout that moves it.',
+      zh: '一张工单在支持层级之间往上走,以及推动它上升的那个超时。',
+    },
+    tags: ['support', 'process', 'swimlane'],
+    src: `swimlane-beta TB
+  subgraph Tier1
+    Triage[First response]
+  end
+  subgraph Tier2
+    Investigate[Reproduce]
+  end
+  subgraph Engineering
+    Fix[Ship the fix]
+  end
+  subgraph Manager
+    Update[Update the customer]
+  end
+  Triage -->|not fixed in 2h| Investigate
+  Investigate -->|not fixed in 4h| Fix
+  Investigate -->|reproduced| Update
+  Fix --> Update`,
+  },
+  {
+    id: 'agentflow-research',
+    diagram: 'agentflow',
+    title: { en: 'A research agent', zh: '一个做调研的 agent' },
+    intent: {
+      en: 'An agent that searches, reads and writes up — the shape most agent tools have.',
+      zh: '一个会搜、会读、会写总结的 agent —— 大多数 agent 工具都是这个形状。',
+    },
+    tags: ['agent', 'ai', 'workflow'],
+    src: `agentflow TB
+  flow researcher["Research agent"]
+    question["Take the question"]@{ shape: input }
+    search["web_search"]@{ shape: tool }
+    read["fetch_page"]@{ shape: tool }
+    notes["Keep notes"]@{ shape: task }
+    enough["Enough sources?"]@{ shape: decision }
+    write["Write the summary"]@{ shape: action }
+
+    question --> search
+    search --> read
+    read --> notes
+    notes --> enough
+    enough --> search
+    enough --> write
+  end`,
+  },
+  {
+    id: 'eventmodeling-order',
+    diagram: 'eventmodeling',
+    title: { en: 'Placing an order', zh: '下一个订单' },
+    intent: {
+      en: 'The commands and events of one order, in the order they happen.',
+      zh: '一个订单的命令与事件,按发生的顺序。',
+    },
+    tags: ['event', 'ddd', 'order'],
+    src: `eventmodeling
+  tf 01 ui Cart
+  tf 02 cmd PlaceOrder { orderId: string }
+  tf 03 evt OrderPlaced { orderId: string }
+  tf 04 cmd ReserveStock { sku: string }
+  tf 05 evt StockReserved { orderId: string }
+  tf 06 cmd ChargeCard { amount: number }
+  tf 07 evt PaymentCaptured { orderId: string }
+  tf 08 evt OrderConfirmed { orderId: string }
+  tf 09 rmo OrderView { status: string }`,
+  },
+  {
+    id: 'info-mermaid-version',
+    diagram: 'info',
+    title: { en: 'Which mermaid is drawing this', zh: '画这张图的是哪个 mermaid' },
+    intent: {
+      en: 'The one diagram type that exists to say something about the diagram itself.',
+      zh: '唯一一种「为了说明图本身」而存在的图种。',
+    },
+    tags: ['info', 'meta'],
+    src: `info
+showInfo`,
+  },
 ];

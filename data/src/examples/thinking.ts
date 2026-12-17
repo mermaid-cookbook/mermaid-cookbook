@@ -206,4 +206,63 @@ note "We own the parts that are evolving fast" [0.45, 0.62]`,
   confusion
     "Not a problem yet — figure out what it is"`,
   },
+
+  {
+    id: 'wardley-build-or-buy-payments',
+    diagram: 'wardley',
+    title: { en: 'Build or buy, from the buying side', zh: '自建还是采购,站在采购这一侧' },
+    intent: {
+      en: 'The same question as the main example, but from the buying side.',
+      zh: '跟主例子同一个问题,但站在采购这一侧。',
+    },
+    tags: ['strategy', 'decision', 'landscape'],
+    src: `wardley-beta
+title Build or buy
+
+anchor Payments [0.72, 0.46]
+component Stripe [0.88, 0.28]
+component Ledger [0.55, 0.22]
+component Reconciliation [0.40, 0.55]
+component Fraud [0.62, 0.72]
+
+Payments -> Stripe
+Payments -> Ledger
+Payments -> Reconciliation
+Payments -> Fraud
+
+evolve Stripe 0.90
+evolve Ledger 0.30
+evolve Fraud 0.55
+
+note "We build what we need to own" [0.36, 0.78]`,
+  },
+  {
+    id: 'cynefin-incident-vs-strategy',
+    diagram: 'cynefin',
+    title: { en: 'Incident or strategy?', zh: '这是事故还是战略问题' },
+    intent: {
+      en: 'The same framework applied to a different question.',
+      zh: '同一个框架,换个问题。',
+    },
+    tags: ['decision', 'framework', 'strategy'],
+    src: `cynefin-beta
+  title Which room are we in
+
+  complex
+    "Run a small bet"
+    "Watch what customers do"
+
+  complicated
+    "Analyse the funnel"
+    "Ask the domain expert"
+
+  clear
+    "Ship the fix"
+
+  chaotic
+    "Stabilise first, then decide"
+
+  confusion
+    "We do not know what kind of problem this is yet"`,
+  },
 ];

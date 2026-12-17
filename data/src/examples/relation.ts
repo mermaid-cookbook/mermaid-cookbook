@@ -885,4 +885,105 @@ Digit <- "0" / "1" / "9" ;
 Attribute <- "[" Identifier "]" ;
 Pseudo <- ":" Identifier ;`,
   },
+
+  {
+    id: 'railroad-ir-log-level',
+    diagram: 'railroad',
+    title: { en: 'A log level expression', zh: '一个日志级别的表达式' },
+    intent: {
+      en: 'The intermediate representation mermaid uses internally, where every construct is written out.',
+      zh: 'mermaid 自己的中间表示 —— 每个构造都写出来。',
+    },
+    tags: ['grammar', 'syntax', 'logging'],
+    src: `railroad-beta
+title "Log level"
+
+level = choice(terminal("debug"), terminal("info"), terminal("warn"), terminal("error")) ;
+prefix = optional(sequence(terminal("["), nonterminal("identifier"), terminal("]"))) ;
+identifier = oneOrMore(choice(nonterminal("letter"), nonterminal("digit"), terminal("_"))) ;
+letter = choice(terminal("a"), terminal("b"), terminal("c"), terminal("x"), terminal("y"), terminal("z")) ;
+digit = choice(terminal("0"), terminal("1"), terminal("9")) ;`,
+  },
+  {
+    id: 'railroad-ebnf-csv',
+    diagram: 'railroadEbnf',
+    title: { en: 'A CSV row grammar', zh: 'CSV 一行的文法' },
+    intent: {
+      en: 'A tiny format, drawn — enough to settle an argument about quoting.',
+      zh: '把一个小格式画出来 —— 够用来把引号那场争论结束掉。',
+    },
+    tags: ['grammar', 'csv', 'config'],
+    src: `railroad-ebnf-beta
+title "CSV row"
+
+row = { field } ;
+field = quoted | plain ;
+quoted = '"' { char | '""' } '"' ;
+plain = { plainchar } ;
+plainchar = letter | digit | "," ;
+letter = "a" | "b" | "z" ;
+digit = "0" | "1" | "9" ;`,
+  },
+  {
+    id: 'railroad-abnf-semver',
+    diagram: 'railroadAbnf',
+    title: { en: 'A semver grammar', zh: 'semver 的文法' },
+    intent: {
+      en: 'The version string everyone parses — as a picture.',
+      zh: '人人都在解析的那个版本号 —— 画成图。',
+    },
+    tags: ['grammar', 'version', 'rfc'],
+    src: `railroad-abnf-beta
+title "Semantic version"
+
+version = major "." minor "." patch ;
+major = 1*DIGIT ;
+minor = 1*DIGIT ;
+patch = 1*DIGIT ;
+pre = "-" 1*( ALPHA / DIGIT ) ;
+build = "+" 1*( ALPHA / DIGIT ) ;`,
+  },
+  {
+    id: 'railroad-peg-http-range',
+    diagram: 'railroadPeg',
+    title: { en: 'An HTTP range header', zh: 'HTTP Range 头' },
+    intent: {
+      en: 'Ranges, offsets and suffixes — the header people get wrong once.',
+      zh: '区间、偏移、后缀 —— 每个人都会错一次的那个头。',
+    },
+    tags: ['grammar', 'http', 'protocol'],
+    src: `railroad-peg-beta
+title "Byte range"
+
+Range <- "bytes=" RangeSpec ( "," RangeSpec )* ;
+RangeSpec <- ( First "-" Last / First "-" / "-" Suffix ) ;
+First <- Digit+ ;
+Last <- Digit+ ;
+Suffix <- Digit+ ;
+Digit <- "0" / "1" / "9" ;`,
+  },
+  {
+    id: 'treeview-service-tree',
+    diagram: 'treeView',
+    title: { en: 'What a service owns', zh: '一个服务拥有什么' },
+    intent: {
+      en: 'A directory-shaped view of ownership — the shape a catalogue page wants.',
+      zh: '归属关系的目录式视图 —— 目录页要的就是这个形状。',
+    },
+    tags: ['structure', 'catalogue', 'ownership'],
+    src: `treeView-beta
+├── api/
+│   ├── http/
+│   ├── grpc/
+│   └── openapi.yaml
+├── worker/
+│   ├── queue/
+│   └── cron/
+├── web/
+│   ├── app/
+│   └── components/
+└── deploy/
+    ├── terraform/
+    └── charts/`,
+  },
 ];

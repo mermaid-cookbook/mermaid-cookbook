@@ -243,4 +243,41 @@ export const TIME_EXAMPLES: Example[] = [
   section Get
     Money arrives: 5: Customer`,
   },
+
+  {
+    id: 'timeline-deprecation',
+    diagram: 'timeline',
+    title: { en: 'A deprecation, end to end', zh: '一次废弃,从头到尾' },
+    intent: {
+      en: 'How a feature is announced, migrated and finally removed — the dates people argue about.',
+      zh: '一个功能怎么公告、怎么迁移、最后怎么删掉 —— 那些被人争论的日期。',
+    },
+    tags: ['lifecycle', 'migration', 'product'],
+    src: `timeline
+  title Deprecating the v1 API
+  2024-03 : v1 marked deprecated
+  2024-09 : v2 released
+  2025-03 : v1 usage below 1%
+  2025-09 : v1 returns a warning header
+  2026-03 : v1 shutdown`,
+  },
+  {
+    id: 'journey-first-week',
+    diagram: 'journey',
+    title: { en: 'The first week of a new job', zh: '新员工的第一周' },
+    intent: {
+      en: 'The slowest, most expensive week a company buys — and where it goes wrong.',
+      zh: '公司买得最贵、也最慢的一周 —— 以及它在哪里出问题。',
+    },
+    tags: ['onboarding', 'ux', 'hiring'],
+    src: `journey
+  title First week
+  section Day one
+    Laptop handover: 4: New hire
+    Meet the team: 3: New hire
+  section First week
+    First real task: 2: New hire
+    Find the docs: 1: New hire
+    Ship something small: 5: New hire`,
+  },
 ];

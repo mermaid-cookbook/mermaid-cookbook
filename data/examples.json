@@ -863,6 +863,202 @@
     "src": "swimlane-beta LR\n  subgraph Dev\n    Code[Merge the change]\n  end\n  subgraph QA\n    Test[Regression run]\n  end\n  subgraph SRE\n    Deploy[Deploy to staging]\n    Verify[Smoke test]\n  end\n  subgraph Product\n    Announce[Release notes]\n  end\n  Code --> Test\n  Test --> Deploy\n  Deploy --> Verify\n  Verify --> Announce"
   },
   {
+    "id": "flow-elk-module-graph",
+    "diagram": "flowchart-elk",
+    "title": {
+      "en": "A dense module graph",
+      "zh": "一张密的模块依赖图"
+    },
+    "intent": {
+      "en": "Where ELK earns its keep: a graph with many crossing edges that dagre lays out badly.",
+      "zh": "ELK 什么时候值:边很多交叉、dagre 排得很糟的那种图。"
+    },
+    "tags": [
+      "dependencies",
+      "layout",
+      "code"
+    ],
+    "src": "flowchart-elk LR\n  core[core] --> parser[parser]\n  core --> http[http]\n  core --> jobs[jobs]\n  parser --> lexer[lexer]\n  parser --> ast[ast]\n  http --> auth[auth]\n  http --> db[db]\n  http --> render[render]\n  jobs --> queue[queue]\n  jobs --> metrics[metrics]\n  auth --> db\n  render --> ast\n  render --> assets[assets]\n  metrics --> db\n  queue --> worker[worker]\n  worker --> db"
+  },
+  {
+    "id": "flow-elk-state-machine",
+    "diagram": "flowchart-elk",
+    "title": {
+      "en": "A state machine laid out by ELK",
+      "zh": "用 ELK 排的状态机"
+    },
+    "intent": {
+      "en": "The same states and transitions, with the layout engine picking the placement.",
+      "zh": "同样的状态与迁移,位置交给排版引擎定。"
+    },
+    "tags": [
+      "state",
+      "layout"
+    ],
+    "src": "flowchart-elk TD\n  draft[Draft] --> review[In review]\n  review --> changes[Changes requested]\n  changes --> draft\n  review --> approved[Approved]\n  approved --> published[Published]\n  published --> archived[Archived]"
+  },
+  {
+    "id": "arch-cloud-and-onprem",
+    "diagram": "architecture",
+    "title": {
+      "en": "Cloud and on-premise side by side",
+      "zh": "云与本地并排"
+    },
+    "intent": {
+      "en": "A hybrid estate: what runs in the cloud, what stays in the data centre, and how they talk.",
+      "zh": "混合架构:哪些在云上、哪些留在机房,以及它们怎么说话。"
+    },
+    "tags": [
+      "architecture",
+      "hybrid",
+      "infra"
+    ],
+    "src": "architecture-beta\n  group cloud(cloud)[Cloud]\n\n  service cdn(cloud)[CDN] in cloud\n  service api(server)[API gateway] in cloud\n  service store(database)[Object storage] in cloud\n\n  group onprem(server)[On-premise]\n\n  service core(server)[Core services] in onprem\n  service vault(server)[Secrets vault] in onprem\n  service db(database)[Primary database] in onprem\n\n  cdn:R --> L:api\n  api:B --> T:store\n  api:R --> L:core\n  core:L --> R:vault\n  core:B --> T:db"
+  },
+  {
+    "id": "arch-event-driven",
+    "diagram": "architecture",
+    "title": {
+      "en": "An event-driven estate",
+      "zh": "一套事件驱动的架构"
+    },
+    "intent": {
+      "en": "Who produces events, who consumes them, and where the contracts live.",
+      "zh": "谁生产事件、谁消费、契约放在哪。"
+    },
+    "tags": [
+      "architecture",
+      "events",
+      "async"
+    ],
+    "src": "architecture-beta\n  group edge(cloud)[Edge]\n\n  service web(server)[Web] in edge\n  service api(server)[API] in edge\n\n  group core(cloud)[Core]\n\n  service bus(server)[Event bus] in core\n  service orders(server)[Order service] in core\n  service billing(server)[Billing service] in core\n  service store(database)[Event store] in core\n\n  web:R --> L:api\n  api:B --> T:bus\n  bus:R --> L:orders\n  bus:B --> T:billing\n  orders:B --> T:store"
+  },
+  {
+    "id": "block-sensor-pipeline",
+    "diagram": "block",
+    "title": {
+      "en": "A sensor pipeline",
+      "zh": "一条传感器流水线"
+    },
+    "intent": {
+      "en": "Blocks in a row with the signal moving left to right — the shape of an embedded pipeline.",
+      "zh": "一排方块,信号从左走到右 —— 嵌入式流水线的形状。"
+    },
+    "tags": [
+      "hardware",
+      "pipeline",
+      "block"
+    ],
+    "src": "block-beta\n  columns 1\n  sensor((\"Sensor\")) --> amp[\"Amplifier\"] --> adc[\"ADC\"] --> mcu[\"MCU\"] --> radio[(\"Radio\")]"
+  },
+  {
+    "id": "packet-ipv4-header",
+    "diagram": "packet",
+    "title": {
+      "en": "IPv4 header",
+      "zh": "IPv4 头部"
+    },
+    "intent": {
+      "en": "The other header everyone has seen in a textbook — field by field.",
+      "zh": "另一个教科书里人人见过的头部 —— 一个字段一个字段。"
+    },
+    "tags": [
+      "network",
+      "protocol",
+      "ip"
+    ],
+    "src": "packet-beta\n  title \"IPv4 Header\"\n  0-3: \"Version / IHL\"\n  4-7: \"DSCP / ECN\"\n  8-15: \"Total Length\"\n  16-31: \"Identification\"\n  32-47: \"Flags / Fragment Offset\"\n  48-63: \"TTL / Protocol\"\n  64-79: \"Header Checksum\"\n  80-95: \"Source Address\"\n  96-111: \"Destination Address\""
+  },
+  {
+    "id": "usecase-content-publishing",
+    "diagram": "usecase",
+    "title": {
+      "en": "Publishing content",
+      "zh": "内容发布的用例"
+    },
+    "intent": {
+      "en": "The publishing flow, with the reader who only ever sees the published side.",
+      "zh": "发布流程,以及只看得到已发布那一面的读者。"
+    },
+    "tags": [
+      "usecase",
+      "content",
+      "requirements"
+    ],
+    "src": "usecase-beta\n  direction LR\n  actor Author(\"Author\")\n  actor Editor(\"Editor\")\n  actor Reader(\"Reader\")\n\n  systemBoundary \"CMS\"\n    Write(\"Write a draft\")\n    Review(\"Review\")\n    Publish(\"Publish\")\n    Subscribe(\"Subscribe\")\n    Notify(\"Get notified\")\n  end\n\n  Author --> Write\n  Author --> Subscribe\n  Editor --> Review\n  Editor --> Publish\n  Reader --> Subscribe\n  Publish ..> : include Notify"
+  },
+  {
+    "id": "swimlane-support-escalation",
+    "diagram": "swimlane",
+    "title": {
+      "en": "Escalating a support ticket",
+      "zh": "工单升级"
+    },
+    "intent": {
+      "en": "A ticket walking up through support tiers, with the timeout that moves it.",
+      "zh": "一张工单在支持层级之间往上走,以及推动它上升的那个超时。"
+    },
+    "tags": [
+      "support",
+      "process",
+      "swimlane"
+    ],
+    "src": "swimlane-beta TB\n  subgraph Tier1\n    Triage[First response]\n  end\n  subgraph Tier2\n    Investigate[Reproduce]\n  end\n  subgraph Engineering\n    Fix[Ship the fix]\n  end\n  subgraph Manager\n    Update[Update the customer]\n  end\n  Triage -->|not fixed in 2h| Investigate\n  Investigate -->|not fixed in 4h| Fix\n  Investigate -->|reproduced| Update\n  Fix --> Update"
+  },
+  {
+    "id": "agentflow-research",
+    "diagram": "agentflow",
+    "title": {
+      "en": "A research agent",
+      "zh": "一个做调研的 agent"
+    },
+    "intent": {
+      "en": "An agent that searches, reads and writes up — the shape most agent tools have.",
+      "zh": "一个会搜、会读、会写总结的 agent —— 大多数 agent 工具都是这个形状。"
+    },
+    "tags": [
+      "agent",
+      "ai",
+      "workflow"
+    ],
+    "src": "agentflow TB\n  flow researcher[\"Research agent\"]\n    question[\"Take the question\"]@{ shape: input }\n    search[\"web_search\"]@{ shape: tool }\n    read[\"fetch_page\"]@{ shape: tool }\n    notes[\"Keep notes\"]@{ shape: task }\n    enough[\"Enough sources?\"]@{ shape: decision }\n    write[\"Write the summary\"]@{ shape: action }\n\n    question --> search\n    search --> read\n    read --> notes\n    notes --> enough\n    enough --> search\n    enough --> write\n  end"
+  },
+  {
+    "id": "eventmodeling-order",
+    "diagram": "eventmodeling",
+    "title": {
+      "en": "Placing an order",
+      "zh": "下一个订单"
+    },
+    "intent": {
+      "en": "The commands and events of one order, in the order they happen.",
+      "zh": "一个订单的命令与事件,按发生的顺序。"
+    },
+    "tags": [
+      "event",
+      "ddd",
+      "order"
+    ],
+    "src": "eventmodeling\n  tf 01 ui Cart\n  tf 02 cmd PlaceOrder { orderId: string }\n  tf 03 evt OrderPlaced { orderId: string }\n  tf 04 cmd ReserveStock { sku: string }\n  tf 05 evt StockReserved { orderId: string }\n  tf 06 cmd ChargeCard { amount: number }\n  tf 07 evt PaymentCaptured { orderId: string }\n  tf 08 evt OrderConfirmed { orderId: string }\n  tf 09 rmo OrderView { status: string }"
+  },
+  {
+    "id": "info-mermaid-version",
+    "diagram": "info",
+    "title": {
+      "en": "Which mermaid is drawing this",
+      "zh": "画这张图的是哪个 mermaid"
+    },
+    "intent": {
+      "en": "The one diagram type that exists to say something about the diagram itself.",
+      "zh": "唯一一种「为了说明图本身」而存在的图种。"
+    },
+    "tags": [
+      "info",
+      "meta"
+    ],
+    "src": "info\nshowInfo"
+  },
+  {
     "id": "gantt-release-plan",
     "diagram": "gantt",
     "title": {
@@ -1059,6 +1255,42 @@
       "refund"
     ],
     "src": "journey\n  title Getting a refund\n  section Ask\n    Find the order: 3: Customer\n    Fill the form: 2: Customer\n    Attach a photo: 1: Customer\n  section Wait\n    Wait for the reply: 1: Customer\n  section Get\n    Money arrives: 5: Customer"
+  },
+  {
+    "id": "timeline-deprecation",
+    "diagram": "timeline",
+    "title": {
+      "en": "A deprecation, end to end",
+      "zh": "一次废弃,从头到尾"
+    },
+    "intent": {
+      "en": "How a feature is announced, migrated and finally removed — the dates people argue about.",
+      "zh": "一个功能怎么公告、怎么迁移、最后怎么删掉 —— 那些被人争论的日期。"
+    },
+    "tags": [
+      "lifecycle",
+      "migration",
+      "product"
+    ],
+    "src": "timeline\n  title Deprecating the v1 API\n  2024-03 : v1 marked deprecated\n  2024-09 : v2 released\n  2025-03 : v1 usage below 1%\n  2025-09 : v1 returns a warning header\n  2026-03 : v1 shutdown"
+  },
+  {
+    "id": "journey-first-week",
+    "diagram": "journey",
+    "title": {
+      "en": "The first week of a new job",
+      "zh": "新员工的第一周"
+    },
+    "intent": {
+      "en": "The slowest, most expensive week a company buys — and where it goes wrong.",
+      "zh": "公司买得最贵、也最慢的一周 —— 以及它在哪里出问题。"
+    },
+    "tags": [
+      "onboarding",
+      "ux",
+      "hiring"
+    ],
+    "src": "journey\n  title First week\n  section Day one\n    Laptop handover: 4: New hire\n    Meet the team: 3: New hire\n  section First week\n    First real task: 2: New hire\n    Find the docs: 1: New hire\n    Ship something small: 5: New hire"
   },
   {
     "id": "pie-traffic-sources",
@@ -1455,6 +1687,60 @@
       "release"
     ],
     "src": "ishikawa-beta\n    Release failed\n    Code\n        Unreviewed migration\n        Flaky test retried into a pass\n    Process\n        No canary window\n        Rollback plan not rehearsed\n    Environment\n        Staging differs from production\n        Certificate expired"
+  },
+  {
+    "id": "treemap-test-files",
+    "diagram": "treemap",
+    "title": {
+      "en": "Where the slow tests are",
+      "zh": "慢测试在哪儿"
+    },
+    "intent": {
+      "en": "Runtime by directory — the picture that decides which suite to fix first.",
+      "zh": "按目录分的耗时 —— 决定先修哪个测试套件的那张图。"
+    },
+    "tags": [
+      "testing",
+      "performance",
+      "hierarchy"
+    ],
+    "src": "treemap-beta\n\"tests\"\n    \"e2e\": 420\n    \"integration\": 260\n    \"unit\": 90\n\"src\"\n    \"core\": 310\n    \"ui\": 240\n    \"api\": 150"
+  },
+  {
+    "id": "venn-platform-team",
+    "diagram": "venn",
+    "title": {
+      "en": "What the platform team owns",
+      "zh": "平台团队负责什么"
+    },
+    "intent": {
+      "en": "Three responsibilities, and the parts of the job that belong to two of them.",
+      "zh": "三样职责,以及其中两样都沾的那部分。"
+    },
+    "tags": [
+      "team",
+      "skills",
+      "ownership"
+    ],
+    "src": "venn-beta\n  title Platform team scope\n  set Infrastructure\n  set Tooling\n  set On-call\n  union Infrastructure,Tooling[\"Build vs run\"]\n  union Tooling,On-call[\"Automate the boring parts\"]\n  union Infrastructure,On-call[\"Keep it up\"]\n  union Infrastructure,Tooling,On-call[\"Everything else\"]"
+  },
+  {
+    "id": "ishikawa-customer-churn",
+    "diagram": "ishikawa",
+    "title": {
+      "en": "Why customers churn",
+      "zh": "客户为什么流失"
+    },
+    "intent": {
+      "en": "One outcome, grouped candidate causes — the shape of a churn review.",
+      "zh": "一个结果,分组的候选原因 —— 流失复盘的形状。"
+    },
+    "tags": [
+      "product",
+      "analysis",
+      "churn"
+    ],
+    "src": "ishikawa-beta\n    Churn\n    Product\n        Missing integrations\n        No self-serve trial\n    Pricing\n        Too many tiers\n        Annual only for small teams\n    Onboarding\n        No templates\n        First value takes a week\n    Support\n        Slow first reply"
   },
   {
     "id": "er-commerce",
@@ -1942,6 +2228,96 @@
     "src": "railroad-peg-beta\ntitle \"CSS selector\"\n\nSelector <- Compound ( Combinator Compound )* ;\nCombinator <- \">\" / \"+\" / \"~\" / Space ;\nCompound <- Simple ( Pseudo / Attribute )* ;\nSimple <- \"*\" / Tag / \"#\" Identifier ;\nTag <- Identifier ;\nIdentifier <- Letter ( Letter / Digit / \"-\" / \"_\" )* ;\nLetter <- \"a\" / \"b\" / \"z\" / \"A\" / \"B\" / \"Z\" ;\nDigit <- \"0\" / \"1\" / \"9\" ;\nAttribute <- \"[\" Identifier \"]\" ;\nPseudo <- \":\" Identifier ;"
   },
   {
+    "id": "railroad-ir-log-level",
+    "diagram": "railroad",
+    "title": {
+      "en": "A log level expression",
+      "zh": "一个日志级别的表达式"
+    },
+    "intent": {
+      "en": "The intermediate representation mermaid uses internally, where every construct is written out.",
+      "zh": "mermaid 自己的中间表示 —— 每个构造都写出来。"
+    },
+    "tags": [
+      "grammar",
+      "syntax",
+      "logging"
+    ],
+    "src": "railroad-beta\ntitle \"Log level\"\n\nlevel = choice(terminal(\"debug\"), terminal(\"info\"), terminal(\"warn\"), terminal(\"error\")) ;\nprefix = optional(sequence(terminal(\"[\"), nonterminal(\"identifier\"), terminal(\"]\"))) ;\nidentifier = oneOrMore(choice(nonterminal(\"letter\"), nonterminal(\"digit\"), terminal(\"_\"))) ;\nletter = choice(terminal(\"a\"), terminal(\"b\"), terminal(\"c\"), terminal(\"x\"), terminal(\"y\"), terminal(\"z\")) ;\ndigit = choice(terminal(\"0\"), terminal(\"1\"), terminal(\"9\")) ;"
+  },
+  {
+    "id": "railroad-ebnf-csv",
+    "diagram": "railroadEbnf",
+    "title": {
+      "en": "A CSV row grammar",
+      "zh": "CSV 一行的文法"
+    },
+    "intent": {
+      "en": "A tiny format, drawn — enough to settle an argument about quoting.",
+      "zh": "把一个小格式画出来 —— 够用来把引号那场争论结束掉。"
+    },
+    "tags": [
+      "grammar",
+      "csv",
+      "config"
+    ],
+    "src": "railroad-ebnf-beta\ntitle \"CSV row\"\n\nrow = { field } ;\nfield = quoted | plain ;\nquoted = '\"' { char | '\"\"' } '\"' ;\nplain = { plainchar } ;\nplainchar = letter | digit | \",\" ;\nletter = \"a\" | \"b\" | \"z\" ;\ndigit = \"0\" | \"1\" | \"9\" ;"
+  },
+  {
+    "id": "railroad-abnf-semver",
+    "diagram": "railroadAbnf",
+    "title": {
+      "en": "A semver grammar",
+      "zh": "semver 的文法"
+    },
+    "intent": {
+      "en": "The version string everyone parses — as a picture.",
+      "zh": "人人都在解析的那个版本号 —— 画成图。"
+    },
+    "tags": [
+      "grammar",
+      "version",
+      "rfc"
+    ],
+    "src": "railroad-abnf-beta\ntitle \"Semantic version\"\n\nversion = major \".\" minor \".\" patch ;\nmajor = 1*DIGIT ;\nminor = 1*DIGIT ;\npatch = 1*DIGIT ;\npre = \"-\" 1*( ALPHA / DIGIT ) ;\nbuild = \"+\" 1*( ALPHA / DIGIT ) ;"
+  },
+  {
+    "id": "railroad-peg-http-range",
+    "diagram": "railroadPeg",
+    "title": {
+      "en": "An HTTP range header",
+      "zh": "HTTP Range 头"
+    },
+    "intent": {
+      "en": "Ranges, offsets and suffixes — the header people get wrong once.",
+      "zh": "区间、偏移、后缀 —— 每个人都会错一次的那个头。"
+    },
+    "tags": [
+      "grammar",
+      "http",
+      "protocol"
+    ],
+    "src": "railroad-peg-beta\ntitle \"Byte range\"\n\nRange <- \"bytes=\" RangeSpec ( \",\" RangeSpec )* ;\nRangeSpec <- ( First \"-\" Last / First \"-\" / \"-\" Suffix ) ;\nFirst <- Digit+ ;\nLast <- Digit+ ;\nSuffix <- Digit+ ;\nDigit <- \"0\" / \"1\" / \"9\" ;"
+  },
+  {
+    "id": "treeview-service-tree",
+    "diagram": "treeView",
+    "title": {
+      "en": "What a service owns",
+      "zh": "一个服务拥有什么"
+    },
+    "intent": {
+      "en": "A directory-shaped view of ownership — the shape a catalogue page wants.",
+      "zh": "归属关系的目录式视图 —— 目录页要的就是这个形状。"
+    },
+    "tags": [
+      "structure",
+      "catalogue",
+      "ownership"
+    ],
+    "src": "treeView-beta\n├── api/\n│   ├── http/\n│   ├── grpc/\n│   └── openapi.yaml\n├── worker/\n│   ├── queue/\n│   └── cron/\n├── web/\n│   ├── app/\n│   └── components/\n└── deploy/\n    ├── terraform/\n    └── charts/"
+  },
+  {
     "id": "mindmap-learning-topic",
     "diagram": "mindmap",
     "title": {
@@ -2066,5 +2442,41 @@
       "product"
     ],
     "src": "cynefin-beta\n  title Choosing a method\n\n  complex\n    \"Run experiments\"\n    \"Empathise with users\"\n\n  complicated\n    \"Analyse the data\"\n    \"Apply the known best practice\"\n\n  clear\n    \"Follow the runbook\"\n    \"Apply the same fix\"\n\n  chaotic\n    \"Act, then stabilise\"\n\n  confusion\n    \"Not a problem yet — figure out what it is\""
+  },
+  {
+    "id": "wardley-build-or-buy-payments",
+    "diagram": "wardley",
+    "title": {
+      "en": "Build or buy, from the buying side",
+      "zh": "自建还是采购,站在采购这一侧"
+    },
+    "intent": {
+      "en": "The same question as the main example, but from the buying side.",
+      "zh": "跟主例子同一个问题,但站在采购这一侧。"
+    },
+    "tags": [
+      "strategy",
+      "decision",
+      "landscape"
+    ],
+    "src": "wardley-beta\ntitle Build or buy\n\nanchor Payments [0.72, 0.46]\ncomponent Stripe [0.88, 0.28]\ncomponent Ledger [0.55, 0.22]\ncomponent Reconciliation [0.40, 0.55]\ncomponent Fraud [0.62, 0.72]\n\nPayments -> Stripe\nPayments -> Ledger\nPayments -> Reconciliation\nPayments -> Fraud\n\nevolve Stripe 0.90\nevolve Ledger 0.30\nevolve Fraud 0.55\n\nnote \"We build what we need to own\" [0.36, 0.78]"
+  },
+  {
+    "id": "cynefin-incident-vs-strategy",
+    "diagram": "cynefin",
+    "title": {
+      "en": "Incident or strategy?",
+      "zh": "这是事故还是战略问题"
+    },
+    "intent": {
+      "en": "The same framework applied to a different question.",
+      "zh": "同一个框架,换个问题。"
+    },
+    "tags": [
+      "decision",
+      "framework",
+      "strategy"
+    ],
+    "src": "cynefin-beta\n  title Which room are we in\n\n  complex\n    \"Run a small bet\"\n    \"Watch what customers do\"\n\n  complicated\n    \"Analyse the funnel\"\n    \"Ask the domain expert\"\n\n  clear\n    \"Ship the fix\"\n\n  chaotic\n    \"Stabilise first, then decide\"\n\n  confusion\n    \"We do not know what kind of problem this is yet\""
   }
 ]

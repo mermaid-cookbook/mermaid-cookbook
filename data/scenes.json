@@ -59,7 +59,9 @@
     ],
     "examples": [
       "state-order-lifecycle",
-      "flow-order-payment"
+      "flow-order-payment",
+      "flow-elk-state-machine",
+      "eventmodeling-order"
     ]
   },
   {
@@ -105,7 +107,9 @@
       "c4-deployment",
       "arch-service-groups",
       "c4-component",
-      "c4-dynamic"
+      "c4-dynamic",
+      "arch-cloud-and-onprem",
+      "arch-event-driven"
     ]
   },
   {
@@ -150,7 +154,8 @@
       "swimlane-incident",
       "state-ticket-lifecycle",
       "seq-payment-webhook",
-      "gantt-security-hardening"
+      "gantt-security-hardening",
+      "swimlane-support-escalation"
     ]
   },
   {
@@ -169,7 +174,8 @@
     ],
     "examples": [
       "ishikawa-latency",
-      "ishikawa-failed-release"
+      "ishikawa-failed-release",
+      "ishikawa-customer-churn"
     ]
   },
   {
@@ -191,7 +197,8 @@
       "gantt-release-plan",
       "gantt-migration-phases",
       "quadrant-roadmap-priorities",
-      "timeline-release-history"
+      "timeline-release-history",
+      "timeline-deprecation"
     ]
   },
   {
@@ -254,7 +261,8 @@
       "journey-signup",
       "journey-support",
       "sankey-signup-funnel",
-      "journey-refund"
+      "journey-refund",
+      "journey-first-week"
     ]
   },
   {
@@ -357,7 +365,8 @@
       "packet-tcp-header",
       "packet-custom-binary",
       "packet-udp-header",
-      "block-event-pipeline"
+      "block-event-pipeline",
+      "packet-ipv4-header"
     ]
   },
   {
@@ -383,7 +392,11 @@
       "railroad-ir-expression",
       "railroad-ebnf-env",
       "railroad-abnf-smtp",
-      "railroad-peg-css"
+      "railroad-peg-css",
+      "railroad-ir-log-level",
+      "railroad-ebnf-csv",
+      "railroad-abnf-semver",
+      "railroad-peg-http-range"
     ]
   },
   {
@@ -425,7 +438,9 @@
       "usecase-checkout",
       "usecase-admin",
       "mindmap-learning-topic",
-      "usecase-billing"
+      "usecase-billing",
+      "usecase-content-publishing",
+      "venn-platform-team"
     ]
   },
   {
@@ -448,7 +463,10 @@
       "class-plugin-system",
       "pie-language-breakdown",
       "treemap-dependency-weight",
-      "class-pricing-engine"
+      "class-pricing-engine",
+      "flow-elk-module-graph",
+      "treemap-test-files",
+      "treeview-service-tree"
     ]
   },
   {
@@ -554,7 +572,9 @@
       "cynefin-incident",
       "mindmap-oncall-checklist",
       "wardley-team-topography",
-      "cynefin-product-decisions"
+      "cynefin-product-decisions",
+      "wardley-build-or-buy-payments",
+      "cynefin-incident-vs-strategy"
     ]
   },
   {
@@ -574,7 +594,8 @@
     ],
     "examples": [
       "agentflow-review",
-      "eventmodeling-cart"
+      "eventmodeling-cart",
+      "agentflow-research"
     ]
   },
   {
@@ -594,7 +615,8 @@
     "examples": [
       "block-signal-chain",
       "block-layered-system",
-      "c4-container"
+      "c4-container",
+      "block-sensor-pipeline"
     ]
   }
 ]

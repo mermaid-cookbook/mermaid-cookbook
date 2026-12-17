@@ -37,7 +37,9 @@ export const SCENES: SceneSpec[] = [
       zh: '订单能处在哪些状态、什么让它迁移 —— 客服和代码都要看。',
     },
     diagrams: ['stateDiagram', 'flowchart-v2'],
-    examples: ['state-order-lifecycle', 'flow-order-payment'],
+    examples: ['state-order-lifecycle', 'flow-order-payment',
+    'flow-elk-state-machine',
+    'eventmodeling-order',],
   },
   {
     id: 'database-schema',
@@ -61,7 +63,9 @@ export const SCENES: SceneSpec[] = [
     diagrams: ['c4', 'architecture', 'flowchart-v2'],
     examples: ['c4-context', 'c4-container', 'c4-deployment', 'arch-service-groups',
     'c4-component',
-    'c4-dynamic'],
+    'c4-dynamic',
+    'arch-cloud-and-onprem',
+    'arch-event-driven',],
   },
   {
     id: 'ci-cd',
@@ -84,7 +88,8 @@ export const SCENES: SceneSpec[] = [
     diagrams: ['timeline', 'swimlane', 'stateDiagram'],
     examples: ['timeline-incident', 'swimlane-incident', 'state-ticket-lifecycle',
     'seq-payment-webhook',
-    'gantt-security-hardening'],
+    'gantt-security-hardening',
+    'swimlane-support-escalation',],
   },
   {
     id: 'root-cause',
@@ -95,7 +100,8 @@ export const SCENES: SceneSpec[] = [
     },
     diagrams: ['ishikawa', 'flowchart-v2'],
     examples: ['ishikawa-latency',
-    'ishikawa-failed-release'],
+    'ishikawa-failed-release',
+    'ishikawa-customer-churn',],
   },
   {
     id: 'roadmap-and-planning',
@@ -105,7 +111,8 @@ export const SCENES: SceneSpec[] = [
       zh: '计划做什么、什么顺序、依赖与截止时间是什么。',
     },
     diagrams: ['gantt', 'quadrantChart', 'timeline'],
-    examples: ['gantt-release-plan', 'gantt-migration-phases', 'quadrant-roadmap-priorities', 'timeline-release-history'],
+    examples: ['gantt-release-plan', 'gantt-migration-phases', 'quadrant-roadmap-priorities', 'timeline-release-history',
+    'timeline-deprecation',],
   },
   {
     id: 'process-and-approvals',
@@ -137,7 +144,8 @@ export const SCENES: SceneSpec[] = [
     },
     diagrams: ['journey', 'sankey'],
     examples: ['journey-signup', 'journey-support', 'sankey-signup-funnel',
-    'journey-refund'],
+    'journey-refund',
+    'journey-first-week',],
   },
   {
     id: 'metrics-and-trends',
@@ -194,7 +202,8 @@ export const SCENES: SceneSpec[] = [
     diagrams: ['packet'],
     examples: ['packet-tcp-header', 'packet-custom-binary',
     'packet-udp-header',
-    'block-event-pipeline'],
+    'block-event-pipeline',
+    'packet-ipv4-header',],
   },
   {
     id: 'grammar-and-syntax',
@@ -207,7 +216,11 @@ export const SCENES: SceneSpec[] = [
     examples: ['railroad-ebnf-json', 'railroad-abnf-url', 'railroad-peg-config', 'railroad-ir-expression',
     'railroad-ebnf-env',
     'railroad-abnf-smtp',
-    'railroad-peg-css'],
+    'railroad-peg-css',
+    'railroad-ir-log-level',
+    'railroad-ebnf-csv',
+    'railroad-abnf-semver',
+    'railroad-peg-http-range',],
   },
   {
     id: 'requirements-traceability',
@@ -229,7 +242,9 @@ export const SCENES: SceneSpec[] = [
     },
     diagrams: ['usecase', 'mindmap'],
     examples: ['usecase-checkout', 'usecase-admin', 'mindmap-learning-topic',
-    'usecase-billing'],
+    'usecase-billing',
+    'usecase-content-publishing',
+    'venn-platform-team',],
   },
   {
     id: 'code-and-structure',
@@ -241,7 +256,10 @@ export const SCENES: SceneSpec[] = [
     diagrams: ['treeView', 'classDiagram', 'pie'],
     examples: ['treeview-project', 'class-plugin-system', 'pie-language-breakdown',
     'treemap-dependency-weight',
-    'class-pricing-engine'],
+    'class-pricing-engine',
+    'flow-elk-module-graph',
+    'treemap-test-files',
+    'treeview-service-tree',],
   },
   {
     id: 'distributed-systems',
@@ -296,7 +314,9 @@ export const SCENES: SceneSpec[] = [
     diagrams: ['wardley', 'cynefin', 'mindmap'],
     examples: ['wardley-build-vs-buy', 'cynefin-incident', 'mindmap-oncall-checklist',
     'wardley-team-topography',
-    'cynefin-product-decisions'],
+    'cynefin-product-decisions',
+    'wardley-build-or-buy-payments',
+    'cynefin-incident-vs-strategy',],
   },
   {
     id: 'ai-and-agents',
@@ -306,7 +326,8 @@ export const SCENES: SceneSpec[] = [
       zh: 'agent 怎么工作、调了哪些工具、做了什么判断。',
     },
     diagrams: ['agentflow', 'eventmodeling', 'flowchart-v2'],
-    examples: ['agentflow-review', 'eventmodeling-cart'],
+    examples: ['agentflow-review', 'eventmodeling-cart',
+    'agentflow-research',],
   },
   {
     id: 'systems-and-hardware',
@@ -316,7 +337,8 @@ export const SCENES: SceneSpec[] = [
       zh: '各个部件,以及信号或请求按什么顺序经过它们。',
     },
     diagrams: ['block', 'c4'],
-    examples: ['block-signal-chain', 'block-layered-system', 'c4-container'],
+    examples: ['block-signal-chain', 'block-layered-system', 'c4-container',
+    'block-sensor-pipeline',],
   },
 ];
 

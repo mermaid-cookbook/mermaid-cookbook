@@ -418,4 +418,66 @@ export const DATA_EXAMPLES: Example[] = [
         Staging differs from production
         Certificate expired`,
   },
+
+  {
+    id: 'treemap-test-files',
+    diagram: 'treemap',
+    title: { en: 'Where the slow tests are', zh: '慢测试在哪儿' },
+    intent: {
+      en: 'Runtime by directory — the picture that decides which suite to fix first.',
+      zh: '按目录分的耗时 —— 决定先修哪个测试套件的那张图。',
+    },
+    tags: ['testing', 'performance', 'hierarchy'],
+    src: `treemap-beta
+"tests"
+    "e2e": 420
+    "integration": 260
+    "unit": 90
+"src"
+    "core": 310
+    "ui": 240
+    "api": 150`,
+  },
+  {
+    id: 'venn-platform-team',
+    diagram: 'venn',
+    title: { en: 'What the platform team owns', zh: '平台团队负责什么' },
+    intent: {
+      en: 'Three responsibilities, and the parts of the job that belong to two of them.',
+      zh: '三样职责,以及其中两样都沾的那部分。',
+    },
+    tags: ['team', 'skills', 'ownership'],
+    src: `venn-beta
+  title Platform team scope
+  set Infrastructure
+  set Tooling
+  set On-call
+  union Infrastructure,Tooling["Build vs run"]
+  union Tooling,On-call["Automate the boring parts"]
+  union Infrastructure,On-call["Keep it up"]
+  union Infrastructure,Tooling,On-call["Everything else"]`,
+  },
+  {
+    id: 'ishikawa-customer-churn',
+    diagram: 'ishikawa',
+    title: { en: 'Why customers churn', zh: '客户为什么流失' },
+    intent: {
+      en: 'One outcome, grouped candidate causes — the shape of a churn review.',
+      zh: '一个结果,分组的候选原因 —— 流失复盘的形状。',
+    },
+    tags: ['product', 'analysis', 'churn'],
+    src: `ishikawa-beta
+    Churn
+    Product
+        Missing integrations
+        No self-serve trial
+    Pricing
+        Too many tiers
+        Annual only for small teams
+    Onboarding
+        No templates
+        First value takes a week
+    Support
+        Slow first reply`,
+  },
 ];
