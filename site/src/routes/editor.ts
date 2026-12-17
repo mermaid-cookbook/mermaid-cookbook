@@ -34,7 +34,7 @@ export function editorPage(ctx: PageCtx, params: URLSearchParams): string {
   const l = new L(ctx.lang);
   const exampleId = params.get('e');
   const fromExample = exampleId ? EXAMPLES.find((e) => e.id === exampleId) : undefined;
-  const source = fromExample?.src ?? params.get('code') ?? DEFAULT_SOURCE;
+  const source = fromExample?.src ?? params.get('code') ?? DEFAULT_SOURCE[l.lang];
 
   const heading = fromExample
     ? l.raw(fromExample.title.en, fromExample.title.zh)
@@ -80,14 +80,25 @@ export function editorHandler(ctx: PageCtx, params: URLSearchParams): Response {
   return htmlResponse(editorPage(ctx, params));
 }
 
-const DEFAULT_SOURCE = `flowchart TD
+/** 默认源码 —— 跟着页面语言走 */
+const DEFAULT_SOURCE = {
+  en: `flowchart TD
+  start([Request arrives]) --> auth{"Authenticated?"}
+  auth -->|no| deny[Return 401]
+  auth -->|yes| work[Handle the request]
+  work --> db[(Read and write)]
+  db --> ok[Return the result]`,
+  zh: `flowchart TD
   start([收到请求]) --> auth{"鉴权通过?"}
   auth -->|否| deny[返回 401]
   auth -->|是| work[处理请求]
   work --> db[(读写数据库)]
-  db --> ok[返回结果]`;
+  db --> ok[返回结果]`,
+};
 
 const editorCss = `
+.pane-draw img{max-width:100%;height:auto;display:block;margin:0 auto}
+
 .editor-page{padding-bottom:56px}
 .editor-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin:30px 0 16px}
 .editor-modes{display:flex;gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:3px}

@@ -12,7 +12,8 @@ import { jsonLd } from '../jsonld.js';
 
 
 
-import { DIAGRAMS, EXAMPLES, GROUPS, SCENES, SKINS, SNIPPETS } from '../data.js';
+import { DIAGRAMS, EXAMPLES, SCENES, SKINS, SNIPPETS } from '../data.js';
+import { sideNav } from '../nav.js';
 import type { Example } from '../data/types.js';
 
 const DRAW_ORIGIN = 'https://x-cmd.com';
@@ -34,7 +35,7 @@ export function exampleCard(ctx: PageCtx, ex: Example, l: L): string {
     <span class="ex-kind">${esc(l.raw(spec?.title.en ?? ex.diagram, spec?.title.zh ?? ex.diagram))}</span>
   </div>
   <p class="ex-intent">${esc(l.raw(ex.intent.en, ex.intent.zh))}</p>
-  <div class="ex-diagram"></div>
+  <div class="ex-fig"><div class="ex-diagram"><span class="fig-loading">…</span></div></div>
   <details class="ex-details" open>
     <summary>${l.t('Source', '源码')}</summary>
     <pre class="code ex-src">${esc(ex.src)}</pre>
@@ -47,37 +48,6 @@ export function exampleCard(ctx: PageCtx, ex: Example, l: L): string {
 }
 
 /** 左侧导航:图种分组 + 场景 */
-function sideNav(ctx: PageCtx, l: L, activeKind: string, activeScene: string): string {
-  const kindLinks = GROUPS.map((g) => {
-    const items = DIAGRAMS.filter((d) => d.group === g.id);
-    const links = items
-      .map((d) => {
-        const n = EXAMPLES.filter((e) => e.diagram === d.id).length;
-        const on = d.id === activeKind ? ' on' : '';
-        return `<a class="tag${on}" href="${link(ctx, `/gallery/${d.id}`)}">${esc(l.raw(d.title.en, d.title.zh))} <span class="tag-n">${n}</span></a>`;
-      })
-      .join('');
-    return `<div class="nav-group"><div class="nav-group-title">${esc(l.raw(g.title.en, g.title.zh))}</div><div class="nav-tags">${links}</div></div>`;
-  }).join('');
-
-  const sceneLinks = SCENES.map((s) => {
-    const on = s.id === activeScene ? ' on' : '';
-    return `<a class="tag${on}" href="${link(ctx, `/gallery/scene/${s.id}`)}">${esc(l.raw(s.title.en, s.title.zh))}</a>`;
-  }).join('');
-
-  return `<nav class="gallery-nav">
-  <div class="nav-group">
-    <div class="nav-group-title">${l.t('All', '全部')}</div>
-    <div class="nav-tags"><a class="tag${!activeKind && !activeScene ? ' on' : ''}" href="${link(ctx, '/gallery')}">${l.t('All examples', '所有样例')}</a>
-    <a class="tag" href="${link(ctx, '/gallery/contrast')}">${l.t('Deep cases', '深度场景对照')}</a></div>
-  </div>
-  ${kindLinks}
-  <div class="nav-group">
-    <div class="nav-group-title">${l.t('By what you need', '按需求找')}</div>
-    <div class="nav-tags">${sceneLinks}</div>
-  </div>
-</nav>`;
-}
 
 export interface GallerySel {
   kind?: string;
@@ -136,10 +106,10 @@ export function galleryPage(ctx: PageCtx, sel: GallerySel): string {
   <p class="kind-purpose">${esc(l.raw(kind.purpose.en, kind.purpose.zh))}</p>
   <p class="kind-kw"><code>${esc(kind.keywords[0])}</code>${kind.keywords.length > 1 ? ` <code>${esc(kind.keywords[1])}</code>` : ''}</p>
   ${SNIPPETS[kind.id]?.length
-      ? `<div class="kind-snips">
-    <h2>${l.raw('Syntax', '语法')}</h2>
-${SNIPPETS[kind.id].map((sn) => `    <div class="kind-snip"><div class="kind-snip-label">${esc(sn.label)}</div><pre class="code">${esc(sn.code)}</pre></div>`).join('\n')}
-  </div>`
+      ? `<details class="kind-snips">
+    <summary>${l.raw('Syntax', '语法')} · ${SNIPPETS[kind.id].length}</summary>
+${SNIPPETS[kind.id].map((sn) => `    <div class="kind-snip"><div class="kind-snip-label">${esc(l.raw(sn.label.en, sn.label.zh))}</div><pre class="code">${esc(sn.code)}</pre></div>`).join('\n')}
+  </details>`
       : ''}
   ${kind.draw
       ? `<p class="kind-draw"><b>${l.raw('x-cmd/draw', 'x-cmd/draw')}</b> — ${esc(l.raw(kind.draw.note.en, kind.draw.note.zh))}</p>`
@@ -160,7 +130,8 @@ ${SNIPPETS[kind.id].map((sn) => `    <div class="kind-snip"><div class="kind-sni
     siteScript: siteScript(SKINS),
     header: siteHeader(sel.scene || sel.kind ? 'gallery' : 'home', l.lang, urlPath(ctx), SKINS),
     footer: siteFooter(l.lang),
-    nav: sideNav(ctx, l, sel.kind ?? '', sel.scene ?? ''),
+    nav: sideNav(l, sel.kind ?? '', sel.scene ?? ''),
+    navHead: l.raw('Categories', '分类'),
     lead: kindLead,
     jsonLd: jsonLd(ctx, { kind, examples: shown.length }),
     filters: '',
@@ -204,8 +175,11 @@ const galleryCss = `
 .kind-purpose{font-size:15.5px;color:var(--ink);margin:0 0 12px;max-width:70ch}
 .kind-kw{margin:0 0 4px}
 .kind-kw code{font-family:var(--mono);font-size:12px;color:var(--accent);background:var(--accent-soft);border-radius:6px;padding:1px 7px;margin-right:6px}
-.kind-snips{margin:20px 0 6px}
-.kind-snips h2{font-size:12px;color:var(--faint);font-weight:600;letter-spacing:.05em;text-transform:uppercase;margin:0 0 12px}
+.kind-snips{margin:18px 0 4px;border-top:1px solid var(--line);padding-top:12px}
+.kind-snips summary{font-size:12px;color:var(--faint);font-weight:600;letter-spacing:.05em;text-transform:uppercase;cursor:pointer;list-style:none}
+.kind-snips summary::-webkit-details-marker{display:none}
+.kind-snips summary::before{content:'▸ ';color:var(--faint)}
+.kind-snips[open] summary::before{content:'▾ '}
 .kind-snip{margin-bottom:14px}
 .kind-snip-label{font-size:12px;color:var(--muted);margin-bottom:6px}
 .kind-draw{font-size:13px;color:var(--muted);margin:16px 0 0;padding-top:14px;border-top:1px solid var(--line)}

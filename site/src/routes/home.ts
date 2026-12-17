@@ -7,8 +7,8 @@ import { SITE_CSS, MERMAID_PRELOAD, siteScript, siteFooter, siteHeader } from '.
 import { esc, L } from '../i18n.js';
 import { link, pageSlots, urlPath, type PageCtx } from '../page.js';
 import { htmlResponse } from '../http.js';
-import { DIAGRAMS, EXAMPLES, GROUPS, SCENES, SKINS, VIEWS } from '../data.js';
-import homeCss from '../styles/home.css';
+import { DIAGRAMS, EXAMPLES, SCENES, SKINS, VIEWS } from '../data.js';
+import { sideNav } from '../nav.js';
 
 /** 一张卡 —— 展开看示例的入口 */
 function card(ex: (typeof EXAMPLES)[number], l: L): string {
@@ -35,47 +35,6 @@ function card(ex: (typeof EXAMPLES)[number], l: L): string {
 </article>`;
 }
 
-/** 左侧导航 —— 分类(可折叠)+ 场景 */
-function sideNav(l: L): string {
-  const all = `<button type="button" class="side-item on" data-diagram="">
-    <span class="side-label">${esc(l.raw('All', '全部'))}</span>
-    <span class="side-count">${EXAMPLES.length}</span>
-  </button>`;
-
-  const groups = GROUPS.map((g, i) => {
-    const items = DIAGRAMS.filter((d) => d.group === g.id);
-    const rows = items
-      .map((d) => {
-        const n = EXAMPLES.filter((e) => e.diagram === d.id).length;
-        return `<button type="button" class="side-item" data-diagram="${esc(d.id)}">
-      <span class="side-label">${esc(l.raw(d.title.en, d.title.zh))}</span>
-      <span class="side-count">${n}</span>
-    </button>`;
-      })
-      .join('');
-    return `<button type="button" class="side-group" aria-expanded="${i < 2 ? 'true' : 'false'}">
-  <span class="side-caret">▾</span>
-  <span class="side-label">${esc(l.raw(g.title.en, g.title.zh))}</span>
-</button>
-<div class="side-items${i < 2 ? '' : ' closed'}">${rows}</div>`;
-  }).join('');
-
-  const scenes = SCENES.map((s) => {
-    const n = s.examples.length;
-    return `<button type="button" class="side-item" data-scene="${esc(s.id)}">
-      <span class="side-label">${esc(l.raw(s.title.en, s.title.zh))}</span>
-      <span class="side-count">${n}</span>
-    </button>`;
-  }).join('');
-
-  return `${all}
-${groups}
-<button type="button" class="side-group" aria-expanded="false">
-  <span class="side-caret">▾</span>
-  <span class="side-label">${esc(l.raw('By scenario', '按需求'))}</span>
-</button>
-<div class="side-items closed">${scenes}</div>`;
-}
 
 /** 源码的图种(按首关键字) */
 function kindOf(src: string): string {
@@ -152,7 +111,7 @@ export function homePage(ctx: PageCtx): string {
     pageDesc: esc(desc),
     heading: esc(heading),
     preload: MERMAID_PRELOAD,
-    css: `<style>${SITE_CSS}\n${homeCss}</style>`,
+    css: `<style>${SITE_CSS}</style>`,
     siteScript: siteScript(SKINS),
     header: siteHeader('home', l.lang, urlPath(ctx), SKINS),
     footer: siteFooter(l.lang),

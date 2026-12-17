@@ -22,19 +22,25 @@
 </head>
 <body>
   {{header}}
-  <main class="wrap gallery-page">
-    <div class="gallery-head">
-      <div>
-        <h1 class="sec">{{heading}}</h1>
-        <p class="sec-sub">{{pageSub}}</p>
+  <div class="shell">
+    <aside class="side" id="side">
+      <div class="side-head">{{navHead}}</div>
+      <nav id="filters" class="side-list">{{nav}}</nav>
+    </aside>
+    <main id="main">
+      <div class="content">
+        <div class="gallery-head">
+          <div>
+            <h1 class="sec">{{heading}}</h1>
+            <p class="sec-sub">{{pageSub}}</p>
+          </div>
+        </div>
+        {{lead}}
+        <div class="gallery-grid" id="gallery">{{cards}}</div>
+        <p class="empty-note" id="empty-note" hidden>{{emptyText}}</p>
       </div>
-      <div class="gallery-filters">{{filters}}</div>
-    </div>
-    {{lead}}
-    {{nav}}
-    <div class="gallery-grid" id="gallery">{{cards}}</div>
-    <p class="empty-note" id="empty-note" hidden>{{emptyText}}</p>
-  </main>
+    </main>
+  </div>
   {{footer}}
   <script src="/js/gallery.js" defer></script>
 </body>

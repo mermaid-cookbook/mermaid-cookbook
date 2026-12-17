@@ -63,9 +63,9 @@ function visibleCards(): HTMLElement[] {
 function apply(): void {
   const shown = new Set(visibleCards().map((c) => c.dataset.id));
   for (const c of cards) {
-    const on = shown.has(c.dataset.id);
-    c.hidden = !on;
-    if (on) queueRender(c);
+    // 只管显不显示 —— 画不画由 IntersectionObserver 决定(滚到眼前才画)。
+    // 在这里画的话,一开页就要画 115 张,慢而且没必要。
+    c.hidden = !shown.has(c.dataset.id);
   }
   if (countEl) countEl.textContent = String(shown.size);
   if (emptyNote) emptyNote.hidden = shown.size > 0;
@@ -90,6 +90,8 @@ function queueRender(card: HTMLElement): void {
   const fig = card.querySelector<HTMLElement>('.ex-diagram');
   if (!fig) return;
   rendered.add(card);
+  // 没画出来之前给个占位 —— 一个空灰框看着像坏了
+  fig.innerHTML = '<span class="fig-loading">…</span>';
   void draw(fig, ex.src, false, ex.hue ?? 0);
 }
 
@@ -106,9 +108,10 @@ function naturalize(svg: string): string {
   return svg.replace(/width="100%"/, `width="${w}"`).replace(/\s*style="max-width:[^"]*"/, '');
 }
 
-async function draw(fig: HTMLElement, src: string, priority = false, hue = 0): Promise<void> {
+async function draw(fig: HTMLElement, src: string, priority = false, hue = 0, natural = false): Promise<void> {
   try {
-    fig.innerHTML = naturalize(await renderSvg(src, priority, hue));
+    const svg = await renderSvg(src, priority, hue);
+    fig.innerHTML = natural ? naturalize(svg) : svg;
   } catch (e) {
     const loc = locateError(src, e);
     fig.innerHTML = `<p class="fig-err">${loc.line}: ${escapeHtml(loc.message.split('\n')[0])}</p>`;
@@ -201,7 +204,7 @@ ${angles.map((a) => `    <figure class="rel-angle">
     panel?.classList.add('on');
   });
   document.body.style.overflow = 'hidden';
-  if (fig) void draw(fig, ex.src, true, ex.hue ?? 0);
+  if (fig) void draw(fig, ex.src, true, ex.hue ?? 0, true);
 }
 
 function closePanel(pop = true): void {

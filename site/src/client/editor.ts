@@ -15,7 +15,7 @@ interface DiagramMeta {
   keywords: string[];
   docs?: string;
   draw?: { endpoint: string; via: 'source' | 'manual' | 'none'; note: { en: string; zh: string } };
-  snippets?: { label: string; code: string }[];
+  snippets?: { label: { en: string; zh: string }; code: string }[];
 }
 
 const $ = <T extends HTMLElement>(sel: string): T | null => document.querySelector<T>(sel);
@@ -167,7 +167,7 @@ function updateDrawPane(): void {
   pane.innerHTML =
     `<p class="ed-note">${t('draw does not have this diagram type yet — that is a gap in draw.', 'draw 里还没有这一类图种 —— 这是它的一个缺口。')}</p>` +
     (meta?.draw?.note ? `<p class="ed-note ed-draw-note">${escapeHtml(lang === 'zh' ? meta.draw.note.zh : meta.draw.note.en)}</p>` : '') +
-    `<p><a class="btn small" href="/mermaid/gaps">${t('See the gap list', '看看缺口清单')}</a></p>`;
+    `<p><a class="btn small" href="/gaps">${t('See the gap list', '看看缺口清单')}</a></p>`;
 }
 
 // ── GitHub 上的坑 ────────────────────────────────────────────────────────────
@@ -276,7 +276,7 @@ function showSnippets(): void {
     box.innerHTML = items
       .map(
         (s) =>
-          `<div class="snip"><div class="snip-head"><span>${escapeHtml(s.label)}</span>` +
+          `<div class="snip"><div class="snip-head"><span>${escapeHtml(lang === 'zh' ? s.label.zh : s.label.en)}</span>` +
           `<button type="button" class="btn small" data-insert="${escapeHtml(s.code)}">插入</button></div>` +
           `<pre class="code">${escapeHtml(s.code)}</pre></div>`,
       )
