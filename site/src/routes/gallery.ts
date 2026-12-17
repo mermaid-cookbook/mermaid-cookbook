@@ -80,6 +80,7 @@ export function galleryPage(ctx: PageCtx, sel: GallerySel): string {
     shown = scene.examples.map((id) => EXAMPLES.find((e) => e.id === id)).filter((e): e is Example => !!e);
     heading = l.raw(scene.title.en, scene.title.zh);
     desc = l.raw(scene.want.en, scene.want.zh);
+    sub = desc;
   } else if (sel.kind) {
     const spec = DIAGRAMS.find((d) => d.id === sel.kind)!;
     shown = EXAMPLES.filter((e) => e.diagram === sel.kind);
@@ -89,6 +90,7 @@ export function galleryPage(ctx: PageCtx, sel: GallerySel): string {
     sub = '';
   } else {
     shown = EXAMPLES;
+    sub = desc;
   }
 
   // 每个图种一个专门的页 —— 给 SEO:标题里带图种名,首屏说清「它是干什么的」
@@ -122,7 +124,7 @@ ${SNIPPETS[kind.id].map((sn) => `    <div class="kind-snip"><div class="kind-sni
     ...pageSlots(ctx),
     pageTitle: esc(pageTitle),
     pageDesc: esc(desc),
-    pageSub: esc(sub || desc),
+    pageSub: esc(sub),
     heading: esc(heading),
     pageDesc2: '',
     preload: MERMAID_PRELOAD,
