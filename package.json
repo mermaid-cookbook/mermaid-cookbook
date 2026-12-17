@@ -11,7 +11,9 @@
     "build": "node scripts/build.mjs",
     "site": "node scripts/build.mjs && node scripts/serve.mjs",
     "export": "esbuild scripts/export.mts --bundle --platform=node --format=esm --outfile=.tmp/export.mjs && node .tmp/export.mjs",
-    "publish": "node scripts/publish.mjs"
+    "publish": "node scripts/publish.mjs",
+    "skill": "node scripts/gen-skill.mjs && node scripts/pack-skill.mjs",
+    "skill:publish": "node scripts/publish-skill.mjs"
   },
   "devDependencies": {
     "esbuild": "^0.25.0",
